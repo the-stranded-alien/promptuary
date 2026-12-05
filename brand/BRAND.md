@@ -10,9 +10,15 @@ This file is the brand source of truth. The machine-readable tokens are in [`tok
 
 ## 1. Brand idea: one cube, many faces
 
+### The name
+
+**Promptuary** (from the Latin *promptuarium*) means a storehouse: a place you draw what you need from, ready to hand. That is the brand promise: your prompts, knowledge and tools, kept ready in one place. Use this line, or a shorter form of it, wherever the name needs explaining (About pages, the hub's "The idea" section, onboarding). Don't add pronunciations or the word's other historical meanings.
+
+### The cube
+
 The logo is an isometric cube folded around a **P**. Five coloured facets meet at one centre.
 
-- **The cube is the hub.** It holds everything in one place, the way a *promptuary* (a store of prompts, a handbook) does.
+- **The cube is the hub.** It holds everything in one place, the way a *promptuary* (a storehouse, ready to hand) does.
 - **Each facet is a part of the product family.** Every app is a different face of the same object, so each app gets **one facet colour** as its working accent, while the logo and the prism gradient stay the same everywhere.
 - **The centre is the user's own data.** Promptuary tools are private by default: nothing leaves the device unless the user sends it.
 
