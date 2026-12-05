@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en" data-facet="magenta" data-style="brutal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promptuary Draw: architecture diagrams that stay on your device</title>
+  <meta name="description" content="Draw cloud and system architecture diagrams in your browser with about 6,000 icons, 128 templates, text to diagram, animation and presenting. Free, private, works offline.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFF4DE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Promptuary">
+  <meta property="og:title" content="Promptuary Draw">
+  <meta property="og:description" content="Architecture diagrams that stay on your device. Cloud icons, templates, animation and presenting, in your browser.">
+  <meta property="og:url" content="https://promptuary.in/draw/">
+  <meta property="og:image" content="https://promptuary.in/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://promptuary.in/draw/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/promptuary.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>
+    // Apply the saved look and theme before first paint (no flash).
+    (function () {
+      var root = document.documentElement
+      var looks = ['glass', 'retro', 'brutal']
+      var store = {}
+      try { store.look = localStorage.getItem('promptuary:look'); store.theme = localStorage.getItem('promptuary:theme') } catch (e) {}
+      var fromUrl = new URLSearchParams(location.search).get('look')
+      var look = looks.indexOf(fromUrl) > -1 ? fromUrl : looks.indexOf(store.look) > -1 ? store.look : 'brutal'
+      root.dataset.style = look
+      root.classList.add('js')
+      root.classList.toggle('dark', store.theme === 'dark')
+      root.classList.toggle('high-contrast', matchMedia('(prefers-contrast: more)').matches)
+    })()
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Promptuary Draw",
+    "url": "https://draw.promptuary.in/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any modern web browser",
+    "description": "Architecture and system diagrams in your browser, with cloud icons, templates, text to diagram, animation and presenting.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Promptuary", "url": "https://promptuary.in/" }
+  }
+  </script>
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-glass"><span></span><span></span><span></span><span></span></div>
+    <div class="bg-retro"><div class="stars"></div><div class="floor"></div></div>
+    <div class="bg-brutal"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Promptuary home">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span class="brand-word">Promptuary</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#highlights">Highlights</a>
+        <a href="#everything">Every feature</a>
+        <a href="#faq">FAQ</a>
+        <a href="/markdown/">Markdown</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="when-light"><i class="i-icon ip ip-outline" data-icon="Moon" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <span class="when-dark"><i class="i-icon ip ip-outline" data-icon="SunOne" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 37C31.1797 37 37 31.1797 37 24C37 16.8203 31.1797 11 24 11C16.8203 11 11 16.8203 11 24C11 31.1797 16.8203 37 24 37Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M24 6C25.3807 6 26.5 4.88071 26.5 3.5C26.5 2.11929 25.3807 1 24 1C22.6193 1 21.5 2.11929 21.5 3.5C21.5 4.88071 22.6193 6 24 6Z" fill="#0a0b01"></path><path d="M38.5 12C39.8807 12 41 10.8807 41 9.5C41 8.11929 39.8807 7 38.5 7C37.1193 7 36 8.11929 36 9.5C36 10.8807 37.1193 12 38.5 12Z" fill="#0a0b01"></path><path d="M44.5 26.5C45.8807 26.5 47 25.3807 47 24C47 22.6193 45.8807 21.5 44.5 21.5C43.1193 21.5 42 22.6193 42 24C42 25.3807 43.1193 26.5 44.5 26.5Z" fill="#0a0b01"></path><path d="M38.5 41C39.8807 41 41 39.8807 41 38.5C41 37.1193 39.8807 36 38.5 36C37.1193 36 36 37.1193 36 38.5C36 39.8807 37.1193 41 38.5 41Z" fill="#0a0b01"></path><path d="M24 47C25.3807 47 26.5 45.8807 26.5 44.5C26.5 43.1193 25.3807 42 24 42C22.6193 42 21.5 43.1193 21.5 44.5C21.5 45.8807 22.6193 47 24 47Z" fill="#0a0b01"></path><path d="M9.5 41C10.8807 41 12 39.8807 12 38.5C12 37.1193 10.8807 36 9.5 36C8.11929 36 7 37.1193 7 38.5C7 39.8807 8.11929 41 9.5 41Z" fill="#0a0b01"></path><path d="M3.5 26.5C4.88071 26.5 6 25.3807 6 24C6 22.6193 4.88071 21.5 3.5 21.5C2.11929 21.5 1 22.6193 1 24C1 25.3807 2.11929 26.5 3.5 26.5Z" fill="#0a0b01"></path><path d="M9.5 12C10.8807 12 12 10.8807 12 9.5C12 8.11929 10.8807 7 9.5 7C8.11929 7 7 8.11929 7 9.5C7 10.8807 8.11929 12 9.5 12Z" fill="#0a0b01"></path></svg></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="tp-hero container" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Promptuary</a><span aria-hidden="true">/</span><a href="/#tools">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Draw</span></nav>
+        <p class="pill reveal"><span class="dot" aria-hidden="true"></span>Available now · Free · Works offline</p>
+        <h1 class="reveal" id="page-title">Architecture diagrams that <span class="hl">stay on your device.</span></h1>
+        <p class="lead reveal">Promptuary Draw puts every official cloud icon, 128 templates, text to diagram, animation and presenting in your browser. No account, and your boards are never uploaded.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" href="https://draw.promptuary.in">Open Draw <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+          <a class="btn btn-ghost" href="#everything">See every feature</a>
+        </div>
+        <ul class="proof reveal">
+          <li><i class="i-icon ip ip-two-tone" data-icon="Lock" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Boards stay in your browser</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="Wifi" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i>Install it, use it offline</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="User" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>No account</li>
+        </ul>
+      </div>
+
+      <div class="tp-visual reveal" aria-hidden="true">
+        <span class="sticker s1"><i class="i-icon ip ip-multi-color" data-icon="Search" data-size="16" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M26.657 14.3431C25.2093 12.8954 23.2093 12 21.0001 12C18.791 12 16.791 12.8954 15.3433 14.3431" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M33.2216 33.2217L41.7069 41.707" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>~6,000 icons</span>
+        <span class="sticker s2"><i class="i-icon ip ip-multi-color" data-icon="PlayOne" data-size="16" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M15 24V11.8756L25.5 17.9378L36 24L25.5 30.0622L15 36.1244V24Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i>Animated flow</span>
+        <div class="mock mock-draw">
+          <div class="mock-bar"><span></span><span></span><span></span><em>checkout-service.pdraw</em></div>
+          <svg viewBox="0 0 340 170" role="presentation">
+            <defs><marker id="h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow-head"/></marker></defs>
+            <rect class="zone" x="96" y="14" width="232" height="142" rx="10"/>
+            <text class="zone-label" x="108" y="32">VPC · eu-west-1</text>
+            <g class="node"><rect x="12" y="66" width="62" height="38" rx="8"/><text x="43" y="90">User</text></g>
+            <g class="node"><rect x="112" y="66" width="62" height="38" rx="8"/><text x="143" y="90">ALB</text></g>
+            <g class="node accent"><rect x="194" y="44" width="58" height="38" rx="8"/><text x="223" y="68">API</text></g>
+            <g class="node"><rect x="194" y="104" width="58" height="34" rx="8"/><text x="223" y="126">Queue</text></g>
+            <g class="node db"><rect x="270" y="66" width="50" height="38" rx="8"/><text x="295" y="90">DB</text></g>
+            <path class="edge flow" d="M74 85H110" marker-end="url(#h1)"/>
+            <path class="edge flow" d="M174 80l18-12" marker-end="url(#h1)"/>
+            <path class="edge dashed" d="M174 92l18 22" marker-end="url(#h1)"/>
+            <path class="edge flow" d="M252 70l16 10" marker-end="url(#h1)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="container" aria-label="Draw in numbers">
+      <ul class="stats">
+        <li class="stat card reveal" style="--fill: #FFB3D4"><b data-count="6000" data-suffix="+">6,000+</b><span>icons: AWS, Google Cloud, Azure, tech logos and more</span></li>
+        <li class="stat card reveal" style="--fill: #FFD98A"><b data-count="128">128</b><span>templates, from cloud architecture to interviews</span></li>
+        <li class="stat card reveal" style="--fill: #9FE3D3"><b data-count="137">137</b><span>core shapes in one consistent family</span></li>
+        <li class="stat card reveal" style="--fill: #E4DBFF"><b data-count="12">12</b><span>export formats, including GIF and video</span></li>
+      </ul>
+    </section>
+
+    <!-- Highlights -->
+    <section class="section container" id="highlights" aria-labelledby="highlights-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Highlights</p>
+        <h2 id="highlights-title">From a blank board to a live walkthrough</h2>
+        <p>Start from text or a template, find any icon in a keystroke, then animate the flow and present it.</p>
+      </header>
+
+      <div class="spots">
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Code" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M16 13L4 25.4322L16 37" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 13L44 25.4322L32 37" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M28 4L21 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round"></path></svg></i></span>
+            <h3>Type it, and it's drawn</h3>
+            <p>Write a line of text and get editable shapes and connectors, with the right service icons, in one undoable step.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Text to diagram, sequence, ER from SQL, table from CSV</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Mind maps and timelines from a simple outline</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Import Mermaid, PlantUML, diagrams.net and Terraform</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>CloudFormation, ARM, Bicep and Kubernetes YAML too</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="t2d">
+              <pre><b>User</b> -&gt; [ALB]
+[ALB] -&gt; [API]
+[API] -&gt; [Kafka]
+[API] -&gt; [Postgres]</pre>
+              <div class="mock mock-draw">
+                <svg viewBox="0 0 220 150" role="presentation">
+                  <defs><marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow-head"/></marker></defs>
+                  <g class="node"><rect x="8" y="56" width="44" height="34" rx="7"/><text x="30" y="78">User</text></g>
+                  <g class="node"><rect x="68" y="56" width="44" height="34" rx="7"/><text x="90" y="78">ALB</text></g>
+                  <g class="node accent"><rect x="128" y="56" width="40" height="34" rx="7"/><text x="148" y="78">API</text></g>
+                  <g class="node"><rect x="176" y="14" width="40" height="30" rx="7"/><text x="196" y="34">Kafka</text></g>
+                  <g class="node db"><rect x="176" y="104" width="40" height="30" rx="7"/><text x="196" y="124">PG</text></g>
+                  <path class="edge" d="M52 73H66" marker-end="url(#h2)"/>
+                  <path class="edge" d="M112 73H126" marker-end="url(#h2)"/>
+                  <path class="edge" d="M160 56l18-12" marker-end="url(#h2)"/>
+                  <path class="edge" d="M160 90l18 14" marker-end="url(#h2)"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CloudStorage" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M44 29H4V42H44V29Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M35.5 38C36.8807 38 38 36.8807 38 35.5C38 34.1193 36.8807 33 35.5 33C34.1193 33 33 34.1193 33 35.5C33 36.8807 34.1193 38 35.5 38Z" fill="#0a0b03"></path><path d="M4 28.9998L9.03837 4.99902H39.0205L44 28.9998" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M19.006 16.0259C16.8635 16.0259 15 17.5124 15 19.5128C15 21.9998 17.0947 22.9998 19.6973 22.9998C20.1437 22.9998 20.5567 22.9998 20.9768 22.9998" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.007 16.0259C31.1039 16.0259 33 16.9994 33 19.5128C33 21.9998 30.8902 22.9998 28.2877 22.9998C27.8412 22.9998 27.4013 22.9998 26.9871 22.9998" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.0069 16.0261C29.0069 13.0423 27.0231 11 23.9998 11C20.9766 11 19.0059 12.9927 19.0059 16.0261" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 23H28" stroke="#0a0b01" stroke-width="4"></path></svg></i></span>
+            <h3>Every icon, one search away</h3>
+            <p>All official AWS, Google Cloud and Azure icons, 1,825 tech logos, about 1,400 generic icons and Kubernetes, behind one ranked search. Add your own SVG or PNG files too.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Press <kbd>/</kbd> to search the whole library</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Favourites and recents for icons, shapes and templates</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Swap a service for its twin on another cloud</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Official artwork, never redrawn</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Library</em></div>
+              <div class="ill-pad">
+                <div class="search-field"><i class="i-icon ip ip-outline" data-icon="Search" data-size="16" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M26.657 14.3431C25.2093 12.8954 23.2093 12 21.0001 12C18.791 12 16.791 12.8954 15.3433 14.3431" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M33.2216 33.2217L41.7069 41.707" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><em>queue</em> · 42 results</div>
+                <div class="icon-grid">
+                  <span class="fav"><i class="i-icon ip ip-multi-color" data-icon="Transfer" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M37 28.3923V35.4066C37 39.048 34.0885 42 30.497 42C26.9054 42 23.9939 39.048 23.9939 35.4066L24.0061 13.1429C24.0061 9.19797 21.0946 6 17.503 6C13.9115 6 11 9.19797 11 13.1429V28.3923" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M43 31L37 25L31 31" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M43 10.7273C43 15.1818 37 19 37 19C37 19 31 15.1818 31 10.7273C31 9.20831 31.6321 7.75155 32.7574 6.67748C33.8826 5.60341 35.4087 5 37 5C38.5913 5 40.1174 5.60341 41.2426 6.67748C42.3679 7.75155 43 9.20831 43 10.7273Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17 34.7273C17 39.1818 11 43 11 43C11 43 5 39.1818 5 34.7273C5 33.2083 5.63214 31.7516 6.75736 30.6775C7.88258 29.6034 9.4087 29 11 29C12.5913 29 14.1174 29.6034 15.2426 30.6775C16.3679 31.7516 17 33.2083 17 34.7273Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="37" cy="11" r="2" fill="#0a0b03"></circle><circle cx="11" cy="35" r="2" fill="#0a0b03"></circle></svg></i>SQS</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="Lightning" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M19 4H37L26 18H41L17 44L22 25H8L19 4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i>Lambda</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="Message" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M44.0001 24C44.0001 35.0457 35.0458 44 24.0001 44C18.0266 44 4.00006 44 4.00006 44C4.00006 44 4.00006 29.0722 4.00006 24C4.00006 12.9543 12.9544 4 24.0001 4C35.0458 4 44.0001 12.9543 44.0001 24Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 18L32 18" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 26H32" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 34H24" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Pub/Sub</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="Server" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M44 4H4V20H44V4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M44 28H4V44H44V28Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M13 10H11C10.4477 10 10 10.4477 10 11V13C10 13.5523 10.4477 14 11 14H13C13.5523 14 14 13.5523 14 13V11C14 10.4477 13.5523 10 13 10Z" fill="#0a0b03"></path><path d="M13 34H11C10.4477 34 10 34.4477 10 35V37C10 37.5523 10.4477 38 11 38H13C13.5523 38 14 37.5523 14 37V35C14 34.4477 13.5523 34 13 34Z" fill="#0a0b03"></path><path d="M21 10H19C18.4477 10 18 10.4477 18 11V13C18 13.5523 18.4477 14 19 14H21C21.5523 14 22 13.5523 22 13V11C22 10.4477 21.5523 10 21 10Z" fill="#0a0b03"></path><path d="M21 34H19C18.4477 34 18 34.4477 18 35V37C18 37.5523 18.4477 38 19 38H21C21.5523 38 22 37.5523 22 37V35C22 34.4477 21.5523 34 21 34Z" fill="#0a0b03"></path></svg></i>Service Bus</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="DataServer" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M41 4H7C5.34315 4 4 5.34315 4 7V41C4 42.6569 5.34315 44 7 44H41C42.6569 44 44 42.6569 44 41V7C44 5.34315 42.6569 4 41 4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 32H44" stroke="#0a0b03" stroke-width="4" stroke-linecap="round"></path><path d="M10 38H11" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M26 38H38" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M44 37V27" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 37V27" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Kafka</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="Api" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M37 22.0001L34 25.0001L23 14.0001L26 11.0001C27.5 9.50002 33 7.00005 37 11.0001C41 15.0001 38.5 20.5 37 22.0001Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M42 6L37 11" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11 25.9999L14 22.9999L25 33.9999L22 36.9999C20.5 38.5 15 41 11 36.9999C7 32.9999 9.5 27.5 11 25.9999Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23 32L27 28" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 42L11 37" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 25L20 21" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Gateway</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="Box" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><rect x="6" y="12" width="36" height="30" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M17.9497 24.0083L29.9497 24.0083" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 13L13 5H35L42 13" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Container</span>
+                  <span><i class="i-icon ip ip-multi-color" data-icon="CloudStorage" data-size="24" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 48 48" fill="none"><path d="M44 29H4V42H44V29Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M35.5 38C36.8807 38 38 36.8807 38 35.5C38 34.1193 36.8807 33 35.5 33C34.1193 33 33 34.1193 33 35.5C33 36.8807 34.1193 38 35.5 38Z" fill="#0a0b03"></path><path d="M4 28.9998L9.03837 4.99902H39.0205L44 28.9998" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M19.006 16.0259C16.8635 16.0259 15 17.5124 15 19.5128C15 21.9998 17.0947 22.9998 19.6973 22.9998C20.1437 22.9998 20.5567 22.9998 20.9768 22.9998" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.007 16.0259C31.1039 16.0259 33 16.9994 33 19.5128C33 21.9998 30.8902 22.9998 28.2877 22.9998C27.8412 22.9998 27.4013 22.9998 26.9871 22.9998" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.0069 16.0261C29.0069 13.0423 27.0231 11 23.9998 11C20.9766 11 19.0059 12.9927 19.0059 16.0261" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 23H28" stroke="#0a0b01" stroke-width="4"></path></svg></i>Storage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="PlayOne" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M15 24V11.8756L25.5 17.9378L36 24L25.5 30.0622L15 36.1244V24Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Diagrams that move</h3>
+            <p>Show how data flows instead of describing it. Animate connectors, build the board step by step, and present it frame by frame.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Flow on arrows: dashes, dots, pulse or particles</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Step-by-step builds by number, frame or your own order</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Zoom, slide or fade transitions and a laser pointer</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Export as animated SVG, GIF or WebM video</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock mock-draw">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Presenting · frame 2 of 5</em></div>
+              <svg viewBox="0 0 340 130" role="presentation">
+                <defs><marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow-head"/></marker></defs>
+                <g class="node"><rect x="14" y="46" width="70" height="38" rx="8"/><text x="49" y="70">Client</text></g>
+                <g class="node accent"><rect x="134" y="46" width="70" height="38" rx="8"/><text x="169" y="70">Service</text></g>
+                <g class="node db"><rect x="254" y="46" width="70" height="38" rx="8"/><text x="289" y="70">Store</text></g>
+                <path class="edge flow" d="M84 65H132" marker-end="url(#h3)"/>
+                <path class="edge flow" d="M204 65H252" marker-end="url(#h3)"/>
+              </svg>
+              <div class="ill-pad" style="padding-top:0"><div class="chips"><span class="on">Zoom</span><span>Slide</span><span>Fade</span><span>Laser</span></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Every feature -->
+    <section class="section container" id="everything" aria-labelledby="everything-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Every feature</p>
+        <h2 id="everything-title">Everything Draw can do</h2>
+        <p>The whole toolbox, free, in your browser.</p>
+      </header>
+
+      <div class="groups">
+        <article class="group wide card reveal" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Platte" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.9601 44 26.3359 35.136 30 31C33.1264 27.4709 44 29.0856 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M28 17C29.6569 17 31 15.6569 31 14C31 12.3431 29.6569 11 28 11C26.3431 11 25 12.3431 25 14C25 15.6569 26.3431 17 28 17Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M16 21C17.6569 21 19 19.6569 19 18C19 16.3431 17.6569 15 16 15C14.3431 15 13 16.3431 13 18C13 19.6569 14.3431 21 16 21Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M17 34C18.6569 34 20 32.6569 20 31C20 29.3431 18.6569 28 17 28C15.3431 28 14 29.3431 14 31C14 32.6569 15.3431 34 17 34Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Drawing, faster</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Quick connect:</b> click a + handle to add a linked shape</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Tidy:</b> auto-layout left to right, top down, tree or grid</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Boundaries</b> that wrap the selection</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Sticky notes, tags and callouts</b> that stay attached</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Numbered steps</b> that renumber themselves</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Find and replace</b> across every label</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Command palette</b> for every action, board and icon</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Precise or Sketch</b> line styles</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CloudStorage" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M44 29H4V42H44V29Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M35.5 38C36.8807 38 38 36.8807 38 35.5C38 34.1193 36.8807 33 35.5 33C34.1193 33 33 34.1193 33 35.5C33 36.8807 34.1193 38 35.5 38Z" fill="#0a0b03"></path><path d="M4 28.9998L9.03837 4.99902H39.0205L44 28.9998" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M19.006 16.0259C16.8635 16.0259 15 17.5124 15 19.5128C15 21.9998 17.0947 22.9998 19.6973 22.9998C20.1437 22.9998 20.5567 22.9998 20.9768 22.9998" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.007 16.0259C31.1039 16.0259 33 16.9994 33 19.5128C33 21.9998 30.8902 22.9998 28.2877 22.9998C27.8412 22.9998 27.4013 22.9998 26.9871 22.9998" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.0069 16.0261C29.0069 13.0423 27.0231 11 23.9998 11C20.9766 11 19.0059 12.9927 19.0059 16.0261" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 23H28" stroke="#0a0b01" stroke-width="4"></path></svg></i></span>
+          <h3>Library</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Every official AWS, Google Cloud and Azure icon</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>1,825 tech logos and ~1,400 generic icons</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Kubernetes icons and your own SVG or PNG</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>137 shapes: flowchart, UML, C4, BPMN, AI and more</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Layers" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M4 11.9143L24 19L44 11.9143L24 5L4 11.9143Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M4 20L24 27L44 20" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 28L24 35L44 28" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 36L24 43L44 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Templates</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>128 starters with large previews</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Cloud, AI and data, software design</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Postmortems, threat models, sprint boards</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>System design interview practice</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Code" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M16 13L4 25.4322L16 37" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 13L44 25.4322L32 37" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M28 4L21 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round"></path></svg></i></span>
+          <h3>Generate and import</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Text to diagram, sequence, ERD, table</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Mind map and timeline generators</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Mermaid, PlantUML, diagrams.net</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Terraform, CloudFormation, ARM, Bicep, Kubernetes</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #FFB4B5">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Theme" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M18 6C18 9.31371 20.6863 12 24 12C27.3137 12 30 9.31371 30 6H35.4545L42 15.8182L36.2727 20.7273V42H11.7273V20.7273L6 15.8182L12.5455 6H18Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Style</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Board kits: Blueprint, Whiteboard, Pastel and more</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Connector meanings with an automatic legend</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Text styles from title to code</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Save and share your own house style</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="PlayOne" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M15 24V11.8756L25.5 17.9378L36 24L25.5 30.0622L15 36.1244V24Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Animate and present</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Connector flow in four styles and three speeds</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Step-by-step builds</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Frames become slides, with transitions</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Frame navigator to reorder and rename</span></li>
+          </ul>
+        </article>
+
+        <article class="group wide card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="ShareTwo" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M26 4L44 22L26 39V28C12 28 6 43 6 43C6 26 11 15 26 15V4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Export and share</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>PNG</b> at 1×, 2× or 4×, or straight to the clipboard</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>SVG</b> with fonts embedded, and Copy as SVG</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Animated SVG, GIF</b> and <b>WebM</b> video</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Frames as PDF</b> or a ZIP of images</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>A read-only HTML page</b> to send anyone</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Mermaid, PlantUML</b> and <b>diagrams.net</b> files</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CheckCorrect" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><g clip-path="url(#icon-21e40aae286b69da)"><path d="M42 20V39C42 40.6569 40.6569 42 39 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6H30" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 20L26 28L41 7" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g><defs><clipPath id="icon-21e40aae286b69da"><rect width="48" height="48" fill="#0a0b03"></rect></clipPath></defs></svg></i></span>
+          <h3>Review and safety</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Architecture review with one-click fixes</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Autosave and version history</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Crash recovery with Undo</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Workspace backups and a 30-day reminder</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="container" aria-labelledby="keys-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Fast keys</p>
+        <h2 id="keys-title">Made for the keyboard</h2>
+      </header>
+      <ul class="keys">
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>K</kbd>Run anything</li>
+        <li class="key card reveal"><kbd>/</kbd>Search the library</li>
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>F</kbd>Find and replace</li>
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>.</kbd>Focus mode</li>
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>S</kbd>Save a .pdraw file</li>
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>O</kbd>Import a diagram</li>
+      </ul>
+    </section>
+
+    <!-- Promises -->
+    <section class="section container" aria-labelledby="promise-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Private by design</p>
+        <h2 id="promise-title">Your boards stay yours</h2>
+      </header>
+      <div class="bento three">
+        <article class="tile card reveal" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Lock" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Stored in your browser</h3>
+          <p>No accounts, servers or tracking. Boards leave your device only when you export them.</p>
+        </article>
+        <article class="tile card reveal" style="--fill: var(--pr-amber)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Wifi" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i></span>
+          <h3>Works offline</h3>
+          <p>Install it from the browser. After the first visit it opens without a connection.</p>
+        </article>
+        <article class="tile card reveal" style="--fill: var(--pr-teal)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="FileCode" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M10 44H38C39.1046 44 40 43.1046 40 42V14H30V4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 4L40 14" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M27 24L32 29L27 34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 24L16 29L21 34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Open formats</h3>
+          <p>Take your diagrams to Mermaid, PlantUML or diagrams.net whenever you like.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container narrow" id="faq" aria-labelledby="faq-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good to know</h2>
+      </header>
+      <div class="faq">
+        <details class="card reveal">
+          <summary>Which browsers does it support?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>The latest two versions of Chrome, Edge, Firefox and Safari, and Safari on iPad. WebM video export needs Chrome, Edge or Firefox; elsewhere, use GIF or animated SVG.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Can I use the cloud icons in my work?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Yes, within each provider's icon terms. Draw ships the official artwork unchanged, and the terms are linked from Settings → About.</p>
+        </details>
+        <details class="card reveal">
+          <summary>How do I move my boards to another computer?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Make a workspace backup in Settings → Data and backup. It holds every board, version and your own icons, and restoring never overwrites what's already there.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Is it really free?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Yes. There are no trials, paid tiers or limits on boards.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section container">
+      <div class="cta-band card reveal">
+        <div>
+          <h2>Draw your next system now.</h2>
+          <p>Open the app and start from text, a template or a blank board.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://draw.promptuary.in">Open Draw <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+          <a class="btn btn-ghost" href="/markdown/">Explore Markdown</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Promptuary home"><img src="/favicon.svg" width="28" height="28" alt=""><span class="brand-word">Promptuary</span></a>
+        <p>The unified hub for AI skills, knowledge, and dev tools.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2>Tools</h2>
+          <ul>
+            <li><span class="fdot" style="--c: var(--pr-violet)"></span><a href="/markdown/">Markdown</a></li>
+            <li><span class="fdot" style="--c: var(--pr-magenta)"></span><a href="/draw/" aria-current="page">Draw</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open the app</h2>
+          <ul>
+            <li><a href="https://markdown.promptuary.in">markdown.promptuary.in</a></li>
+            <li><a href="https://draw.promptuary.in">draw.promptuary.in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="https://github.com/the-stranded-alien/promptuary">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/promptuary/">LinkedIn</a></li>
+            <li><a href="mailto:contact.promptuary@gmail.com">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="container footer-note">© <span data-year>2026</span> Promptuary. Free, private, and runs in your browser.</p>
+  </footer>
+</body>
+</html>

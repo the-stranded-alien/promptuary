@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-facet="violet" data-style="brutal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promptuary Markdown: write, read and present Markdown in your browser</title>
+  <meta name="description" content="A private Markdown editor and reader that runs in your browser. Live preview, slides, on-device AI, PDF and Word export, folder sync and offline use. Free, no account.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFF4DE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Promptuary">
+  <meta property="og:title" content="Promptuary Markdown">
+  <meta property="og:description" content="Write, read and present Markdown, entirely in your browser. Free, private, works offline.">
+  <meta property="og:url" content="https://promptuary.in/markdown/">
+  <meta property="og:image" content="https://promptuary.in/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://promptuary.in/markdown/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/promptuary.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>
+    // Apply the saved look and theme before first paint (no flash).
+    (function () {
+      var root = document.documentElement
+      var looks = ['glass', 'retro', 'brutal']
+      var store = {}
+      try { store.look = localStorage.getItem('promptuary:look'); store.theme = localStorage.getItem('promptuary:theme') } catch (e) {}
+      var fromUrl = new URLSearchParams(location.search).get('look')
+      var look = looks.indexOf(fromUrl) > -1 ? fromUrl : looks.indexOf(store.look) > -1 ? store.look : 'brutal'
+      root.dataset.style = look
+      root.classList.add('js')
+      root.classList.toggle('dark', store.theme === 'dark')
+      root.classList.toggle('high-contrast', matchMedia('(prefers-contrast: more)').matches)
+    })()
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Promptuary Markdown",
+    "url": "https://markdown.promptuary.in/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern web browser",
+    "description": "A private Markdown editor and reader that runs in your browser, with live preview, slides, on-device AI, exports and offline use.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Promptuary", "url": "https://promptuary.in/" }
+  }
+  </script>
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-glass"><span></span><span></span><span></span><span></span></div>
+    <div class="bg-retro"><div class="stars"></div><div class="floor"></div></div>
+    <div class="bg-brutal"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Promptuary home">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span class="brand-word">Promptuary</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#highlights">Highlights</a>
+        <a href="#everything">Every feature</a>
+        <a href="#faq">FAQ</a>
+        <a href="/draw/">Draw</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="when-light"><i class="i-icon ip ip-outline" data-icon="Moon" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <span class="when-dark"><i class="i-icon ip ip-outline" data-icon="SunOne" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 37C31.1797 37 37 31.1797 37 24C37 16.8203 31.1797 11 24 11C16.8203 11 11 16.8203 11 24C11 31.1797 16.8203 37 24 37Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M24 6C25.3807 6 26.5 4.88071 26.5 3.5C26.5 2.11929 25.3807 1 24 1C22.6193 1 21.5 2.11929 21.5 3.5C21.5 4.88071 22.6193 6 24 6Z" fill="#0a0b01"></path><path d="M38.5 12C39.8807 12 41 10.8807 41 9.5C41 8.11929 39.8807 7 38.5 7C37.1193 7 36 8.11929 36 9.5C36 10.8807 37.1193 12 38.5 12Z" fill="#0a0b01"></path><path d="M44.5 26.5C45.8807 26.5 47 25.3807 47 24C47 22.6193 45.8807 21.5 44.5 21.5C43.1193 21.5 42 22.6193 42 24C42 25.3807 43.1193 26.5 44.5 26.5Z" fill="#0a0b01"></path><path d="M38.5 41C39.8807 41 41 39.8807 41 38.5C41 37.1193 39.8807 36 38.5 36C37.1193 36 36 37.1193 36 38.5C36 39.8807 37.1193 41 38.5 41Z" fill="#0a0b01"></path><path d="M24 47C25.3807 47 26.5 45.8807 26.5 44.5C26.5 43.1193 25.3807 42 24 42C22.6193 42 21.5 43.1193 21.5 44.5C21.5 45.8807 22.6193 47 24 47Z" fill="#0a0b01"></path><path d="M9.5 41C10.8807 41 12 39.8807 12 38.5C12 37.1193 10.8807 36 9.5 36C8.11929 36 7 37.1193 7 38.5C7 39.8807 8.11929 41 9.5 41Z" fill="#0a0b01"></path><path d="M3.5 26.5C4.88071 26.5 6 25.3807 6 24C6 22.6193 4.88071 21.5 3.5 21.5C2.11929 21.5 1 22.6193 1 24C1 25.3807 2.11929 26.5 3.5 26.5Z" fill="#0a0b01"></path><path d="M9.5 12C10.8807 12 12 10.8807 12 9.5C12 8.11929 10.8807 7 9.5 7C8.11929 7 7 8.11929 7 9.5C7 10.8807 8.11929 12 9.5 12Z" fill="#0a0b01"></path></svg></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="tp-hero container" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Promptuary</a><span aria-hidden="true">/</span><a href="/#tools">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Markdown</span></nav>
+        <p class="pill reveal"><span class="dot" aria-hidden="true"></span>Available now · Free · Works offline</p>
+        <h1 class="reveal" id="page-title">Write it, read it, <span class="hl">present it.</span></h1>
+        <p class="lead reveal">Promptuary Markdown is a full Markdown workspace in your browser: live preview, slides, on-device AI and exports to PDF, Word and the web. Your documents never leave your device.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" href="https://markdown.promptuary.in">Open Markdown <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+          <a class="btn btn-ghost" href="#everything">See every feature</a>
+        </div>
+        <ul class="proof reveal">
+          <li><i class="i-icon ip ip-two-tone" data-icon="Lock" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Nothing is uploaded</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="Wifi" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i>Install it, use it offline</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="User" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>No account</li>
+        </ul>
+      </div>
+
+      <div class="tp-visual reveal" aria-hidden="true">
+        <span class="sticker s1"><i class="i-icon ip ip-multi-color" data-icon="Magic" data-size="16" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M20.1005 8.1005L24.3431 12.3431M30 4V10V4ZM39.8995 8.1005L35.6569 12.3431L39.8995 8.1005ZM44 18H38H44ZM39.8995 27.8995L35.6569 23.6569L39.8995 27.8995ZM30 32V26V32ZM20.1005 27.8995L24.3431 23.6569L20.1005 27.8995ZM16 18H22H16Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.5856 18.4143L5.54395 42.4559" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>On-device AI</span>
+        <span class="sticker s2"><i class="i-icon ip ip-multi-color" data-icon="Wifi" data-size="16" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i>Works offline</span>
+        <div class="mock mock-md">
+          <div class="mock-bar"><span></span><span></span><span></span><em>launch-plan.md</em></div>
+          <div class="mock-split">
+            <pre class="md-src"><span class="t-m">---</span>
+<span class="t-m">status:</span> draft
+<span class="t-m">---</span>
+<span class="t-h"># Launch plan</span>
+<span class="t-m">-</span> [x] Write the <span class="t-b">**brief**</span>
+<span class="t-m">-</span> [ ] Review with [[Team notes]]
+
+<span class="t-m">| Step   | Due   |</span>
+<span class="t-m">| Draft  | Mon   |</span>
+<span class="t-m">| Ship   | Fri   |</span>
+
+<span class="t-q">&gt; Runs on this device.</span></pre>
+            <div class="md-out">
+              <strong>Launch plan</strong>
+              <span class="chk on">Write the <b>brief</b></span>
+              <span class="chk">Review with <u>Team notes</u></span>
+              <span class="mini-table"><i class="h">Step</i><i class="h">Due</i><i>Draft</i><i>Mon</i><i>Ship</i><i>Fri</i></span>
+              <span class="quote">Runs on this device.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="container" aria-label="Markdown in numbers">
+      <ul class="stats">
+        <li class="stat card reveal" style="--fill: #E4DBFF"><b data-count="15">15</b><span>themes, from Light and Dark to Sepia, Nord and Marble</span></li>
+        <li class="stat card reveal" style="--fill: #FFD98A"><b data-count="11">11</b><span>reading fonts, all bundled with the app</span></li>
+        <li class="stat card reveal" style="--fill: #9FE3D3"><b data-count="6">6</b><span>document styles that carry into every export</span></li>
+        <li class="stat card reveal" style="--fill: #FFB3D4"><b>0</b><span>accounts, servers or uploads</span></li>
+      </ul>
+    </section>
+
+    <!-- Highlights -->
+    <section class="section container" id="highlights" aria-labelledby="highlights-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Highlights</p>
+        <h2 id="highlights-title">One app for the whole life of a document</h2>
+        <p>Draft it, organise it, review it with AI, then hand it over as a PDF, a slide deck or a small website.</p>
+      </header>
+
+      <div class="spots">
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Write" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M5.32497 43.4996L13.81 43.4998L44.9227 12.3871L36.4374 3.90186L5.32471 35.0146L5.32497 43.4996Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M27.9521 12.3872L36.4374 20.8725" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Write on one side, read on the other</h3>
+            <p>Type Markdown and watch it render as you go, or click straight into the preview and edit it like a document.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Split, editor-only, preview-only and reading views</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Slash commands, a formatting bar and a visual table editor</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Mermaid diagrams, KaTeX maths and syntax-coloured code</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Paste from Word, Google Docs or the web as clean Markdown</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock">
+              <div class="mock-bar"><span></span><span></span><span></span><em>architecture.md · Edit in preview</em></div>
+              <div class="ill-pad">
+                <div class="ill-actions"><span class="ill-btn">H2</span><span class="ill-btn"><b>B</b></span><span class="ill-btn"><i>I</i></span><span class="ill-btn">/ table</span><span class="ill-btn primary">Diagram</span></div>
+                <svg class="mock-draw" viewBox="0 0 340 110" role="presentation">
+                  <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow-head"/></marker></defs>
+                  <g class="node"><rect x="10" y="36" width="80" height="38" rx="8"/><text x="50" y="60">Draft</text></g>
+                  <g class="node accent"><rect x="130" y="36" width="80" height="38" rx="8"/><text x="170" y="60">Review</text></g>
+                  <g class="node"><rect x="250" y="36" width="80" height="38" rx="8"/><text x="290" y="60">Publish</text></g>
+                  <path class="edge" d="M90 55H128" marker-end="url(#a1)"/>
+                  <path class="edge" d="M210 55H248" marker-end="url(#a1)"/>
+                </svg>
+                <p class="md-src" style="border:0;border-radius:8px">```mermaid&#10;flowchart LR&#10;  Draft --&gt; Review --&gt; Publish</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Ppt" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M4 8H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8 8H40V34H8V8Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 16L27 21L22 26" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 42L24 34L32 42" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Turn any document into slides</h3>
+            <p>Present from the document you already wrote. Smart split finds the slide breaks, and the presenter tools are built in.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Split by headings, content blocks, word count or Smart split</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Laser pointer, fading or permanent pen, slide list and timer</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Speaker notes under <code>???</code> and a presenter window</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Download the deck as a landscape PDF or PowerPoint</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="ill-pad" style="background:transparent;padding:0">
+              <div class="slide">
+                <strong>Why we ship weekly</strong>
+                <span class="bar"></span><span class="bar mid"></span><span class="bar short"></span>
+                <svg class="ink" viewBox="0 0 120 60"><path d="M6 40 C 24 6, 44 6, 52 30 S 86 58, 114 14"/></svg>
+                <span class="laser"></span>
+              </div>
+              <div class="slide-bar"><span><kbd>L</kbd> laser <kbd>D</kbd> pen <kbd>S</kbd> notes</span><span>3 / 12</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Magic" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M20.1005 8.1005L24.3431 12.3431M30 4V10V4ZM39.8995 8.1005L35.6569 12.3431L39.8995 8.1005ZM44 18H38H44ZM39.8995 27.8995L35.6569 23.6569L39.8995 27.8995ZM30 32V26V32ZM20.1005 27.8995L24.3431 23.6569L20.1005 27.8995ZM16 18H22H16Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.5856 18.4143L5.54395 42.4559" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>AI that runs on your device</h3>
+            <p>Where your browser offers a built-in model, Markdown uses it to write, edit, summarise and review. Nothing goes to an AI service.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Review AI edits as a diff and keep or skip each change</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Ask questions about up to three documents, with sources</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Outline, draft, revise and review workflows you can save</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Your own prompt library, kept with your workspace</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Review AI edits</em></div>
+              <div class="ill-pad">
+                <span class="ai-tag"><i class="i-icon ip ip-two-tone" data-icon="Lock" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>On-device model</span>
+                <div class="diff">
+                  <div class="del">The release was delayed due to the fact that tests failed.</div>
+                  <div class="add">The release slipped because tests failed.</div>
+                  <div>We fixed the flaky suite on Tuesday.</div>
+                  <div class="del">It is believed that it will ship soon.</div>
+                  <div class="add">It ships on Friday.</div>
+                </div>
+                <div class="ill-actions"><span class="ill-btn primary">Keep all</span><span class="ill-btn">Skip</span><span class="ill-btn">Undo</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Every feature -->
+    <section class="section container" id="everything" aria-labelledby="everything-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Every feature</p>
+        <h2 id="everything-title">Everything Markdown can do</h2>
+        <p>Every release so far, in one list. All of it is free, and all of it works in your browser.</p>
+      </header>
+
+      <div class="groups">
+        <article class="group wide card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Write" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M5.32497 43.4996L13.81 43.4998L44.9227 12.3871L36.4374 3.90186L5.32471 35.0146L5.32497 43.4996Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M27.9521 12.3872L36.4374 20.8725" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Writing and editing</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Live preview</b> in split, editor or reading view</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Edit in preview:</b> click a paragraph and type</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Slash commands</b> for headings, tables, callouts and code</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Table editor</b> with row and column menus, sorting and undo</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Clean paste</b> from Word, Google Docs, Confluence and the web</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Web clipper</b> that keeps the title, source link and images</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Mermaid diagrams</b> and <b>KaTeX maths</b></span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Vim and Emacs</b> key bindings for the code editor</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="FolderOpen" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M4 9V41L9 21H39.5V15C39.5 13.8954 38.6046 13 37.5 13H24L19 7H6C4.89543 7 4 7.89543 4 9Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 41L44 21H8.8125L4 41H40Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Organising</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Tabs, folders three levels deep and pinned files</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Library as cards or a table, with saved views</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Front matter edited as simple fields</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Wiki links with <code>[[</code> and a graph of links</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Project dashboards and Daily Notes</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="BookOpen" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M5 7H16C20.4183 7 24 10.5817 24 15V42C24 38.6863 21.3137 36 18 36H5V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M43 7H32C27.5817 7 24 10.5817 24 15V42C24 38.6863 26.6863 36 30 36H43V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Reading</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Outline with collapsible sections and filters</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Section focus, one section at a time</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Font size, width, line height and paper tone</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Read aloud, and resume where you stopped</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Bookmarks, highlights and comments</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #FFB4B5">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="ListCheckbox" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M20 24H44H20Z" fill="#0a0b02"></path><path d="M20 24H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 38H44H20Z" fill="#0a0b02"></path><path d="M20 38H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 10H44H20Z" fill="#0a0b02"></path><path d="M20 10H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="4" y="34" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><rect x="4" y="20" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><rect x="4" y="6" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect></svg></i></span>
+          <h3>Tasks and deadlines</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Every task from every document in one panel</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Due dates, tags and priorities</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Tick tasks straight in the preview</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>A workspace agenda with reminders</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Magic" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M20.1005 8.1005L24.3431 12.3431M30 4V10V4ZM39.8995 8.1005L35.6569 12.3431L39.8995 8.1005ZM44 18H38H44ZM39.8995 27.8995L35.6569 23.6569L39.8995 27.8995ZM30 32V26V32ZM20.1005 27.8995L24.3431 23.6569L20.1005 27.8995ZM16 18H22H16Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.5856 18.4143L5.54395 42.4559" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>On-device AI</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Write a README, guide or reference</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Edit with a reviewable diff</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Summaries, titles and metadata in bulk</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Writing review: passive voice, wordiness, tone</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Ppt" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M4 8H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8 8H40V34H8V8Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 16L27 21L22 26" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 42L24 34L32 42" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Presenting</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Present from any heading or your bookmarks</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Smart split and auto-advance</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Laser, pen and speaker notes</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>PDF and PowerPoint downloads</span></li>
+          </ul>
+        </article>
+
+        <article class="group wide card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="ShareTwo" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M26 4L44 22L26 39V28C12 28 6 43 6 43C6 26 11 15 26 15V4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Export and share</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>PDF</b> with a cover page and page header</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Word, HTML</b> and <b>Markdown</b> downloads</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Confluence</b> pages, copied or exported</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Publish as a website</b> with a sidebar and search</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Share links</b> that carry the whole document, no server</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Document styles</b>: Classic, Modern, Academic, Notebook, Minimal</span></li>
+          </ul>
+        </article>
+
+        <article class="group card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Lock" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Your data, kept safe</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Version history and recovery snapshots</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Sync to a folder on your computer</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Watch files edited in other apps</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Full workspace backup as a .zip</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="container" aria-labelledby="keys-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Fast keys</p>
+        <h2 id="keys-title">Made for the keyboard</h2>
+      </header>
+      <ul class="keys">
+        <li class="key card reveal"><kbd>/</kbd>Insert any block</li>
+        <li class="key card reveal"><kbd>[[</kbd>Link another document</li>
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>S</kbd>Save and sync</li>
+        <li class="key card reveal"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>K</kbd>Tasks and deadlines</li>
+        <li class="key card reveal"><kbd>Alt</kbd><kbd>→</kbd>Next section</li>
+        <li class="key card reveal"><kbd>?</kbd>Every shortcut</li>
+      </ul>
+    </section>
+
+    <!-- Promises -->
+    <section class="section container" aria-labelledby="promise-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Private by design</p>
+        <h2 id="promise-title">Your writing stays yours</h2>
+      </header>
+      <div class="bento three">
+        <article class="tile card reveal" style="--fill: #C9B8FF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Lock" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Stored in your browser</h3>
+          <p>Documents, images and settings live on your device. Nothing is sent anywhere unless you export it.</p>
+        </article>
+        <article class="tile card reveal" style="--fill: var(--pr-amber)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Wifi" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i></span>
+          <h3>Works offline</h3>
+          <p>Install it from the browser and keep writing on a plane, a train or a bad connection.</p>
+        </article>
+        <article class="tile card reveal" style="--fill: var(--pr-teal)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="FileCode" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M10 44H38C39.1046 44 40 43.1046 40 42V14H30V4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 4L40 14" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M27 24L32 29L27 34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 24L16 29L21 34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Plain Markdown</h3>
+          <p>Your files are ordinary .md text. Open them in any editor, today or in ten years.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container narrow" id="faq" aria-labelledby="faq-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good to know</h2>
+      </header>
+      <div class="faq">
+        <details class="card reveal">
+          <summary>Which browsers does it support?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Chrome and other Chromium browsers support every feature. Firefox and Safari handle editing and preview; folder sync, installing the app and on-device AI depend on what the browser offers, and the app tells you when something isn't available.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Does the AI send my documents anywhere?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>No. AI features use the model built into your browser, on your device. If your browser has no such model, the AI features stay hidden and everything else still works.</p>
+        </details>
+        <details class="card reveal">
+          <summary>How do I move my work to another computer?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Back up the workspace as a .zip from Settings and restore it on the other computer, or sync to a folder that both machines can reach.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Is it really free?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Yes. There are no trials, paid tiers or limits on documents.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section container">
+      <div class="cta-band card reveal">
+        <div>
+          <h2>Start writing in seconds.</h2>
+          <p>Open the app and begin. There's nothing to install or sign up for.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://markdown.promptuary.in">Open Markdown <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+          <a class="btn btn-ghost" href="/draw/">Explore Draw</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Promptuary home"><img src="/favicon.svg" width="28" height="28" alt=""><span class="brand-word">Promptuary</span></a>
+        <p>The unified hub for AI skills, knowledge, and dev tools.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2>Tools</h2>
+          <ul>
+            <li><span class="fdot" style="--c: var(--pr-violet)"></span><a href="/markdown/" aria-current="page">Markdown</a></li>
+            <li><span class="fdot" style="--c: var(--pr-magenta)"></span><a href="/draw/">Draw</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open the app</h2>
+          <ul>
+            <li><a href="https://markdown.promptuary.in">markdown.promptuary.in</a></li>
+            <li><a href="https://draw.promptuary.in">draw.promptuary.in</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="https://github.com/the-stranded-alien/promptuary">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/promptuary/">LinkedIn</a></li>
+            <li><a href="mailto:contact.promptuary@gmail.com">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="container footer-note">© <span data-year>2026</span> Promptuary. Free, private, and runs in your browser.</p>
+  </footer>
+</body>
+</html>

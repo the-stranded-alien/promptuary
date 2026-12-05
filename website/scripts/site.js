@@ -56,9 +56,34 @@
   var year = document.querySelector('[data-year]')
   if (year) year.textContent = String(new Date().getFullYear())
 
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // ---- Count-up for stat numbers: the HTML already holds the final value ----
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'))
+  if (counters.length && !reduce && 'IntersectionObserver' in window) {
+    var fmt = function (n) { return n.toLocaleString('en-US') }
+    var countIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return
+        countIo.unobserve(entry.target)
+        var el = entry.target
+        var target = Number(el.dataset.count)
+        var suffix = el.dataset.suffix || ''
+        var start = performance.now()
+        var tick = function (now) {
+          var t = Math.min(1, (now - start) / 900)
+          var eased = 1 - Math.pow(1 - t, 3)
+          el.textContent = fmt(Math.round(target * eased)) + suffix
+          if (t < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })
+    }, { threshold: 0.6 })
+    counters.forEach(function (el) { countIo.observe(el) })
+  }
+
   // ---- Scroll reveal: fade + 14px rise, 40ms stagger within a group ----
   var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'))
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in') })
     return
