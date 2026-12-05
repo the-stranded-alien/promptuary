@@ -939,3 +939,20 @@ kbd { display: inline-flex; align-items: center; min-width: 26px; justify-conten
   [data-style="glass"] .card::after, [data-style="glass"] .card::before { display: none; }
   [data-style="glass"] .nav, [data-style="glass"] .look-switch, [data-style="glass"] .icon-btn { background: var(--surface); }
 }
+
+/* Whole tool card opens its page: the title link stretches over the card;
+   the buttons and links inside sit above it. */
+.tool { position: relative; cursor: pointer; }
+.tool h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--card-radius); }
+.tool h3 a:focus-visible { outline: none; }
+.tool:has(h3 a:focus-visible) { outline: 3px solid var(--accent-ink); outline-offset: 4px; }
+.tool .tool-actions a { position: relative; z-index: 3; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Hero: the main button and both follow buttons fit on one row on desktop */
+@media (min-width: 961px) {
+  .hero .cta { gap: 10px; flex-wrap: nowrap; }
+  .hero .cta .btn { padding: 0 16px; font-size: 15px; gap: 7px; white-space: nowrap; }
+}
+@media (min-width: 961px) and (max-width: 1180px) { .hero .cta { flex-wrap: wrap; } }
