@@ -1,0 +1,28 @@
+# Promptuary root repo: only root content and the hub website live here.
+# Every app/sub-project folder is its own git repo, so this file is an
+# ALLOW-LIST: all top-level folders are ignored except the ones below.
+# A new sub-project folder (newsletter/, prompts/, …) is ignored automatically.
+/*/
+!/.claude/
+!/.github/
+!/assets/
+!/brand/
+!/docs/
+!/scripts/
+!/website/
+
+# Sub-projects with their own repos (listed for clarity; already ignored above)
+/readme/
+/notes/
+/todos/
+/tasks/
+/draw/
+
+# Local and machine files
+.DS_Store
+node_modules/
+.env
+.env.*
+*.local.json
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

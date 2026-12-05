@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-facet="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promptuary: coming soon</title>
+  <meta name="description" content="Promptuary: the unified hub for AI skills, knowledge, and dev tools. Coming soon.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F3FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0C1A" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Promptuary">
+  <meta property="og:description" content="The unified hub for AI skills, knowledge, and dev tools. Coming soon.">
+  <meta property="og:url" content="https://promptuary.in/">
+  <link rel="canonical" href="https://promptuary.in/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/promptuary.css">
+  <script>
+    // Follow the system theme (brand rule: light, dark, high contrast).
+    (function () {
+      var root = document.documentElement
+      var dark = matchMedia('(prefers-color-scheme: dark)')
+      var more = matchMedia('(prefers-contrast: more)')
+      function apply() {
+        root.classList.toggle('dark', dark.matches)
+        root.classList.toggle('high-contrast', more.matches)
+      }
+      apply()
+      dark.addEventListener('change', apply)
+      more.addEventListener('change', apply)
+    })()
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-1);
+      background: var(--bg-app);
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      place-items: center;
+      padding: var(--space-6);
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Soft aurora wash from the facet colours, kept faint so text stays at full contrast */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -1;
+      background:
+        radial-gradient(40% 35% at 20% 25%, color-mix(in srgb, var(--pr-violet) 14%, transparent), transparent 70%),
+        radial-gradient(35% 30% at 80% 20%, color-mix(in srgb, var(--pr-amber) 12%, transparent), transparent 70%),
+        radial-gradient(40% 35% at 75% 80%, color-mix(in srgb, var(--pr-teal) 11%, transparent), transparent 70%),
+        radial-gradient(35% 30% at 25% 85%, color-mix(in srgb, var(--pr-magenta) 10%, transparent), transparent 70%);
+    }
+    .high-contrast body::before { display: none; }
+
+    main {
+      width: 100%;
+      max-width: 640px;
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: var(--space-6);
+    }
+    .mark { width: 96px; height: 96px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      height: 28px;
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-ink);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: var(--tracking-caps);
+      text-transform: uppercase;
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(44px, 9vw, 76px);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-display);
+    }
+    .lead {
+      margin: 0;
+      max-width: 40ch; text-wrap: balance;
+      font-size: clamp(18px, 2.4vw, 20px);
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+    .prism { width: 96px; height: 4px; border-radius: 999px; background: var(--pr-prism); }
+    .soon { margin: 0; font-size: var(--fs-md); color: var(--text-3); }
+
+    .apps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .apps a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      height: 36px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--text-1);
+      font-size: var(--fs-md);
+      font-weight: 500;
+      text-decoration: none;
+      transition: box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .apps a:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: translateY(-1px); }
+    .apps .dot { width: 8px; height: 8px; border-radius: 999px; }
+    .apps-label { margin: var(--space-4) 0 0; font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-3); }
+
+    footer { margin-top: var(--space-6); font-size: var(--fs-sm); color: var(--text-3); }
+
+    /* Entrance: settle into place (skipped under reduced motion by promptuary.css) */
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    main > * { animation: rise var(--dur-slow) var(--ease-out) both; }
+    main > *:nth-child(2) { animation-delay: 40ms; }
+    main > *:nth-child(3) { animation-delay: 80ms; }
+    main > *:nth-child(4) { animation-delay: 120ms; }
+    main > *:nth-child(5) { animation-delay: 160ms; }
+    main > *:nth-child(n+6) { animation-delay: 200ms; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mark" src="favicon.svg" width="96" height="96" alt="Promptuary logo">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Coming soon</span>
+    <h1>Promptuary</h1>
+    <p class="lead">The unified hub for AI skills, knowledge, and dev tools.</p>
+    <div class="prism" aria-hidden="true"></div>
+    <p class="soon">We're building the home for every Promptuary tool. Until then, the tools are already live.</p>
+
+    <p class="apps-label" id="apps-label">Try the tools</p>
+    <ul class="apps" aria-labelledby="apps-label">
+      <li><a href="https://readme.guptasahil.in"><span class="dot" style="background: var(--pr-violet)" aria-hidden="true"></span>ReadMe</a></li>
+      <li><a href="https://notes.guptasahil.in"><span class="dot" style="background: var(--pr-amber)" aria-hidden="true"></span>Notes</a></li>
+      <li><a href="https://todos.guptasahil.in"><span class="dot" style="background: var(--pr-teal)" aria-hidden="true"></span>Todos</a></li>
+      <li><a href="https://tasks.guptasahil.in"><span class="dot" style="background: var(--pr-coral)" aria-hidden="true"></span>Tasks</a></li>
+      <li><a href="https://draw.guptasahil.in"><span class="dot" style="background: var(--pr-magenta)" aria-hidden="true"></span>Draw</a></li>
+    </ul>
+
+    <footer>Free, private, and runs in your browser.</footer>
+  </main>
+</body>
+</html>
