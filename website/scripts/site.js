@@ -2,7 +2,6 @@
 (function () {
   var root = document.documentElement
   var LOOKS = ['glass', 'retro', 'brutal']
-  var darkQuery = matchMedia('(prefers-color-scheme: dark)')
   var moreQuery = matchMedia('(prefers-contrast: more)')
   var themeMeta = document.querySelector('meta[name="theme-color"]')
 
@@ -24,7 +23,7 @@
     syncThemeColor()
   }
 
-  // ---- Theme (light / dark; follows the system until the user picks) ----
+  // ---- Theme: light by default; dark only when the visitor picks it ----
   var themeBtn = document.querySelector('.theme-btn')
   function isDark() { return root.classList.contains('dark') }
   function applyTheme(dark) {
@@ -47,10 +46,6 @@
     var next = !isDark()
     applyTheme(next)
     save('promptuary:theme', next ? 'dark' : 'light')
-  })
-  darkQuery.addEventListener('change', function (e) {
-    var saved = read('promptuary:theme')
-    if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches)
   })
   moreQuery.addEventListener('change', function (e) { root.classList.toggle('high-contrast', e.matches) })
 

@@ -508,6 +508,21 @@ h1 {
 .dark[data-style="brutal"] .tile { border-color: var(--ink-line); box-shadow: 6px 6px 0 #000; }
 .dark[data-style="brutal"] .tile .tile-icon { background: #fff; border-color: #13111F; box-shadow: 3px 3px 0 #13111F; }
 
+/* ---------- Roadmap ---------- */
+.planned { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.plan { display: flex; flex-direction: column; gap: 10px; padding: 24px; transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.plan:hover { box-shadow: var(--card-shadow-hover); }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.plan h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+.plan p { font-size: 15px; color: var(--text-2); }
+[data-style="retro"] .plan h3 { font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; letter-spacing: .06em; }
+[data-style="brutal"] .plan { background: var(--fill); --text-1: #13111F; --text-2: #13111F; color: #13111F; }
+[data-style="brutal"] .plan:hover { transform: translate(-3px, -3px); }
+[data-style="brutal"] .plan .badge { background: #fff; transform: rotate(-2deg); }
+.dark[data-style="brutal"] .plan { border-color: var(--ink-line); box-shadow: 6px 6px 0 #000; }
+.dark[data-style="brutal"] .plan .tile-icon { background: #fff; border-color: #13111F; box-shadow: 3px 3px 0 #13111F; }
+.dark[data-style="brutal"] .plan .badge { border-color: #13111F; color: #13111F; }
+
 /* ---------- Faces ---------- */
 .faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .face { display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--card-radius-sm); }
@@ -611,7 +626,7 @@ h1 {
    ========================================================================== */
 @media (max-width: 1080px) {
   .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento, .planned { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
   .nav-links { display: none; }
@@ -626,7 +641,7 @@ h1 {
   .brand-word { display: none; }
   .look-switch button { padding: 0 10px; font-size: 13px; }
   .section { padding-block: 64px; }
-  .bento, .faces { grid-template-columns: 1fr; }
+  .bento, .faces, .planned { grid-template-columns: 1fr; }
   .tile-wide { grid-column: auto; }
   .tile { min-height: 0; }
   .tool { padding: 20px; }
@@ -637,7 +652,7 @@ h1 {
   .hero-art { max-width: 340px; }
   .chip { font-size: 12px; padding: 6px 10px; }
   .cta-band { padding: 28px 24px; }
-  .footer-cols { gap: 40px; }
+  .footer-cols { gap: 28px 32px; flex-wrap: wrap; }
 }
 
 /* ==========================================================================
