@@ -593,6 +593,9 @@ h1 {
 .cta-band h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: var(--h-weight); letter-spacing: var(--h-tracking); text-transform: var(--h-transform); margin-bottom: 8px; }
 [data-style="retro"] .cta-band h2 { font-style: italic; }
 .cta-band p { color: var(--text-2); font-size: 17px; }
+.cta-band .contact-line { margin-top: 10px; font-size: 15px; }
+.cta-band .contact-line a, .faq details p a { color: var(--accent-ink); font-weight: 600; text-underline-offset: 3px; overflow-wrap: anywhere; }
+[data-style="brutal"] .cta-band .contact-line a { color: #13111F; }
 [data-style="glass"] .cta-band::before { content: ""; position: absolute; inset: auto -10% -60% 30%; height: 120%; background: radial-gradient(closest-side, var(--accent-glow), transparent); z-index: -1; }
 [data-style="brutal"] .cta-band { background: var(--pr-teal); --text-1: #13111F; --text-2: #13111F; color: #13111F; }
 .dark[data-style="brutal"] .cta-band { border-color: var(--ink-line); box-shadow: 8px 8px 0 #000; }
