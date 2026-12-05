@@ -15,7 +15,7 @@ The logo is an isometric cube around a **P**, with five coloured facets. **The c
 
 | Facet | Hex (fills) | Ink (text on light) | Pillar | Apps |
 |---|---|---|---|---|
-| violet | `#581CF9` | `#581CF9` | AI skills, primary brand | hub, ReadMe, **all AI features** |
+| violet | `#581CF9` | `#581CF9` | AI skills, primary brand | hub, Markdown, **all AI features** |
 | amber | `#FEAA02` | `#8A5300` | Knowledge | Notes, Newsletter |
 | teal | `#21A98D` | `#0B7560` | Dev tools | Todos, dev utilities |
 | coral | `#F75153` | `#C42B2E` | Focus | Tasks |

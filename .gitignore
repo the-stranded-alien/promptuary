@@ -12,7 +12,7 @@
 !/website/
 
 # Sub-projects with their own repos (listed for clarity; already ignored above)
-/readme/
+/markdown/
 /notes/
 /todos/
 /tasks/

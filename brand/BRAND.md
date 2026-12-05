@@ -20,7 +20,7 @@ The logo is an isometric cube folded around a **P**. Five coloured facets meet a
 
 | Facet | Logo hex | Pillar | Used by |
 |---|---|---|---|
-| **Violet** | `#581CF9` | **AI skills**. Also the primary brand colour | Hub website, ReadMe, AI features in every app |
+| **Violet** | `#581CF9` | **AI skills**. Also the primary brand colour | Hub website, Markdown, AI features in every app |
 | **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter |
 | **Teal** | `#21A98D` | **Dev tools**: utilities, data, builders | Todos, future dev utilities |
 | **Coral** | `#F75153` | **Focus**: time, tasks, attention | Tasks (Pomodoro) |
@@ -81,7 +81,7 @@ Re-run the check whenever you add a colour (see the `promptuary-ui` skill for th
 ### Themes
 
 - **Base set (every app):** Light, Dark, and **High contrast** as an independent switch that works with both.
-- **Optional extras** (an app may add them, as ReadMe does): Sepia, Nord, Solarized and others. Each must override the **full** token set and pass the same contrast checks.
+- **Optional extras** (an app may add them, as Markdown does): Sepia, Nord, Solarized and others. Each must override the **full** token set and pass the same contrast checks.
 - Theme classes go on `<html>`: `.dark`, `.high-contrast`, plus `data-facet="…"`.
 
 ---
@@ -167,11 +167,11 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 
 | Folder | Product | Facet | Domain | Stack today |
 |---|---|---|---|---|
-| `readme/` | ReadMe (Markdown reader and editor) | violet | readme.guptasahil.in | React 19 + Vite PWA, IconPark |
+| `markdown/` | Markdown (Markdown reader and editor) | violet | markdown.promptuary.in | React 19 + Vite PWA, IconPark |
 | `todos/` | Todos | teal | todos.guptasahil.in | React 19 + Vite, IconPark |
 | `notes/` | Notes | amber | notes.guptasahil.in | Next.js 16, lucide |
 | `tasks/` | Tasks (Pomodoro) | coral | tasks.guptasahil.in | Next.js 15, lucide |
-| `draw/` | Draw (diagramming) | magenta | draw.guptasahil.in | Next.js 16 + Excalidraw, lucide |
+| `draw/` | Draw (diagramming) | magenta | draw.promptuary.in | Next.js 16 + Excalidraw, IconPark |
 | `website/` (in the root repo) | Promptuary hub site | violet | promptuary.in | Static HTML + CSS, no build (Glass / Retro / Brutal looks) |
 | *(planned)* `newsletter/` | Newsletter | amber | TBD | see `promptuary-email` skill |
 | *(planned)* | AI Vault (prompts, skills, agent instructions) | violet | TBD | not started |

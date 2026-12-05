@@ -1,6 +1,6 @@
 # Promptuary engineering standards
 
-These are the defaults for **every** Promptuary app. They are distilled from [`readme/Guidelines.md`](../readme/Guidelines.md), the full, battle-tested reference written while building ReadMe. When this file is short on detail, that one is the deeper source.
+These are the defaults for **every** Promptuary app. They are distilled from [`markdown/Guidelines.md`](../markdown/Guidelines.md), the full, battle-tested reference written while building ReadMe. When this file is short on detail, that one is the deeper source.
 
 ## 1. Principles
 

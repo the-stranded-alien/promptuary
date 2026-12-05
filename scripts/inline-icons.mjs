@@ -13,7 +13,7 @@
  * re-running replaces what is already inside each placeholder.
  *
  * Needs @icon-park/react, react and react-dom from any node_modules folder:
- * ICONPARK_NODE_MODULES=/path/to/node_modules (default: readme/node_modules).
+ * ICONPARK_NODE_MODULES=/path/to/node_modules (default: markdown/node_modules).
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -21,7 +21,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const modules = process.env.ICONPARK_NODE_MODULES || join(root, 'readme', 'node_modules')
+const modules = process.env.ICONPARK_NODE_MODULES || join(root, 'markdown', 'node_modules')
 const require = createRequire(join(modules, 'noop.js'))
 const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')

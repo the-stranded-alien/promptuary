@@ -23,14 +23,14 @@ Promptuary/
 │       ├── icons.jsx           ← IconPark wrapper (the only way to use icons)
 │       └── components.json     ← shadcn config with @react-bits and @kokonutui registries
 ├── docs/
-│   ├── ENGINEERING.md      ← standards for every app (distilled from readme/Guidelines.md)
+│   ├── ENGINEERING.md      ← standards for every app (distilled from markdown/Guidelines.md)
 │   ├── UI-LIBRARIES.md     ← IconPark, Watermelon UI, Kokonut UI, React Bits, ECharts, anime.js, uistyleguide.com
 │   └── SKILLS.md           ← every skill, when to use it, precedence, security notes
 ├── skills-lock.json        ← pinned versions of community skills (npx skills)
 ├── scripts/link-skills.sh  ← makes the root skills available inside an app folder
 ├── .claude/skills/         ← promptuary-* skills (below)
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
-└── readme/ notes/ todos/ tasks/ draw/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
+└── markdown/ notes/ todos/ tasks/ draw/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
 ```
 
 ## Skills

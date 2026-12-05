@@ -5,7 +5,7 @@ description: Verify and release a change in any Promptuary app. Covers lint, uni
 
 # Ship a Promptuary change
 
-The full rules are in `docs/ENGINEERING.md` §8–10 at the Promptuary root. The deeper reference is `readme/Guidelines.md` §12. **A failing check blocks the release until it is fixed and rerun.**
+The full rules are in `docs/ENGINEERING.md` §8–10 at the Promptuary root. The deeper reference is `markdown/Guidelines.md` §12. **A failing check blocks the release until it is fixed and rerun.**
 
 ## 1. Static checks (in the app folder)
 

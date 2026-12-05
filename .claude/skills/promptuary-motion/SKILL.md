@@ -51,7 +51,7 @@ export function Grid({ items }) {
 4. **Don't animate on every render.** Run entrances once per mount, not on data refresh.
 5. Elements start in their final visible state in HTML/SSR and animate *from* the hidden state, so nothing stays invisible if JS fails.
 6. Clean up: `scope.revert()` in React, and pause off-screen loops with `IntersectionObserver`.
-7. Each app gets at most **one signature moment** (e.g. ReadMe's slide transitions, Tasks' timer ring). Keep everything else quiet.
+7. Each app gets at most **one signature moment** (e.g. Markdown's slide transitions, Tasks' timer ring). Keep everything else quiet.
 
 ## Pair with
 
