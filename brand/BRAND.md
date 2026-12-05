@@ -122,7 +122,9 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | **Dashboards and analytics** | **BI / data-dense clean** | ECharts with the Promptuary theme. Numbers in tabular mono. Max 5 series per chart. |
 | **Newsletter / email** | **Editorial minimal** | Single column, 600px, system fonts, one prism rule, no background images. |
 
-**Avoid:** neumorphism (fails contrast), brutalism and neubrutalism (off-brand), skeuomorphism, heavy 3D on work surfaces, and dark-pattern urgency UI.
+**Hub site looks.** promptuary.in lets visitors switch between three looks (`<html data-style="glass | retro | brutal">`, each with light and dark): **Glass** (default: glassmorphism over the facet aurora), **Retro** (retro-futurism: neon horizon, grid floor, mono labels) and **Brutal** (neubrutalism: 3px ink lines, flat facet fills, hard offset shadows). They are a hub-site feature and live in `website/styles/site.css`. Every look uses the same tokens, logo, icons and copy, and drops its decoration under high contrast, reduced motion and reduced transparency.
+
+**Avoid:** neumorphism (fails contrast), brutalism and neubrutalism outside the hub's opt-in Brutal look, skeuomorphism, heavy 3D on work surfaces, and dark-pattern urgency UI.
 
 ---
 
@@ -170,7 +172,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | `notes/` | Notes | amber | notes.guptasahil.in | Next.js 16, lucide |
 | `tasks/` | Tasks (Pomodoro) | coral | tasks.guptasahil.in | Next.js 15, lucide |
 | `draw/` | Draw (diagramming) | magenta | draw.guptasahil.in | Next.js 16 + Excalidraw, lucide |
-| `website/` (in the root repo) | Promptuary hub site | violet | promptuary.in | Static HTML today (coming soon) |
+| `website/` (in the root repo) | Promptuary hub site | violet | promptuary.in | Static HTML + CSS, no build (Glass / Retro / Brutal looks) |
 | *(planned)* `newsletter/` | Newsletter | amber | TBD | see `promptuary-email` skill |
 
 **Domains:** the hub is `promptuary.in`. Apps will move to `<app>.promptuary.in` subdomains, one repo each, each migrated only when asked (with an export/import notice on the old `*.guptasahil.in` address, since browser data doesn't follow a domain change). The facet assignments are the brand's recommendation. Existing apps adopt them only when someone asks to migrate that app.

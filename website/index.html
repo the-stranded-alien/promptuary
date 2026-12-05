@@ -1,166 +1,346 @@
 <!doctype html>
-<html lang="en" data-facet="violet">
+<html lang="en" data-facet="violet" data-style="glass">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Promptuary: coming soon</title>
-  <meta name="description" content="Promptuary: the unified hub for AI skills, knowledge, and dev tools. Coming soon.">
+  <title>Promptuary: AI skills, knowledge and dev tools in one place</title>
+  <meta name="description" content="Promptuary is a family of small, private tools that run in your browser. MarkDown and Draw are coming soon to promptuary.in.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F4F3FA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0E0C1A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F3FA">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Promptuary">
   <meta property="og:title" content="Promptuary">
-  <meta property="og:description" content="The unified hub for AI skills, knowledge, and dev tools. Coming soon.">
+  <meta property="og:description" content="The unified hub for AI skills, knowledge, and dev tools. MarkDown and Draw are coming soon.">
   <meta property="og:url" content="https://promptuary.in/">
+  <meta property="og:image" content="https://promptuary.in/logo.png">
+  <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://promptuary.in/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/promptuary.css">
+  <link rel="stylesheet" href="styles/site.css">
   <script>
-    // Follow the system theme (brand rule: light, dark, high contrast).
+    // Apply the saved look and theme before first paint (no flash).
     (function () {
       var root = document.documentElement
-      var dark = matchMedia('(prefers-color-scheme: dark)')
-      var more = matchMedia('(prefers-contrast: more)')
-      function apply() {
-        root.classList.toggle('dark', dark.matches)
-        root.classList.toggle('high-contrast', more.matches)
-      }
-      apply()
-      dark.addEventListener('change', apply)
-      more.addEventListener('change', apply)
+      var looks = ['glass', 'retro', 'brutal']
+      var store = {}
+      try { store.look = localStorage.getItem('promptuary:look'); store.theme = localStorage.getItem('promptuary:theme') } catch (e) {}
+      var fromUrl = new URLSearchParams(location.search).get('look')
+      var look = looks.indexOf(fromUrl) > -1 ? fromUrl : looks.indexOf(store.look) > -1 ? store.look : 'glass'
+      root.dataset.style = look
+      root.classList.add('js')
+      var dark = store.theme === 'dark' || (store.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+      root.classList.toggle('dark', dark)
+      root.classList.toggle('high-contrast', matchMedia('(prefers-contrast: more)').matches)
     })()
   </script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      color: var(--text-1);
-      background: var(--bg-app);
-      -webkit-font-smoothing: antialiased;
-      display: grid;
-      place-items: center;
-      padding: var(--space-6);
-      position: relative;
-      overflow-x: hidden;
-    }
-    /* Soft aurora wash from the facet colours, kept faint so text stays at full contrast */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20%;
-      z-index: -1;
-      background:
-        radial-gradient(40% 35% at 20% 25%, color-mix(in srgb, var(--pr-violet) 14%, transparent), transparent 70%),
-        radial-gradient(35% 30% at 80% 20%, color-mix(in srgb, var(--pr-amber) 12%, transparent), transparent 70%),
-        radial-gradient(40% 35% at 75% 80%, color-mix(in srgb, var(--pr-teal) 11%, transparent), transparent 70%),
-        radial-gradient(35% 30% at 25% 85%, color-mix(in srgb, var(--pr-magenta) 10%, transparent), transparent 70%);
-    }
-    .high-contrast body::before { display: none; }
-
-    main {
-      width: 100%;
-      max-width: 640px;
-      text-align: center;
-      display: grid;
-      justify-items: center;
-      gap: var(--space-6);
-    }
-    .mark { width: 96px; height: 96px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      height: 28px;
-      padding: 0 var(--space-3);
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent-ink);
-      font-size: var(--fs-xs);
-      font-weight: 600;
-      letter-spacing: var(--tracking-caps);
-      text-transform: uppercase;
-    }
-    .eyebrow .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
-    h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(44px, 9vw, 76px);
-      line-height: var(--lh-tight);
-      letter-spacing: var(--tracking-display);
-    }
-    .lead {
-      margin: 0;
-      max-width: 40ch; text-wrap: balance;
-      font-size: clamp(18px, 2.4vw, 20px);
-      line-height: 1.5;
-      color: var(--text-2);
-    }
-    .prism { width: 96px; height: 4px; border-radius: 999px; background: var(--pr-prism); }
-    .soon { margin: 0; font-size: var(--fs-md); color: var(--text-3); }
-
-    .apps {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--space-2);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    .apps a {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      height: 36px;
-      padding: 0 var(--space-4);
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      color: var(--text-1);
-      font-size: var(--fs-md);
-      font-weight: 500;
-      text-decoration: none;
-      transition: box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-    }
-    .apps a:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: translateY(-1px); }
-    .apps .dot { width: 8px; height: 8px; border-radius: 999px; }
-    .apps-label { margin: var(--space-4) 0 0; font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-3); }
-
-    footer { margin-top: var(--space-6); font-size: var(--fs-sm); color: var(--text-3); }
-
-    /* Entrance: settle into place (skipped under reduced motion by promptuary.css) */
-    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    main > * { animation: rise var(--dur-slow) var(--ease-out) both; }
-    main > *:nth-child(2) { animation-delay: 40ms; }
-    main > *:nth-child(3) { animation-delay: 80ms; }
-    main > *:nth-child(4) { animation-delay: 120ms; }
-    main > *:nth-child(5) { animation-delay: 160ms; }
-    main > *:nth-child(n+6) { animation-delay: 200ms; }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Promptuary",
+    "url": "https://promptuary.in/",
+    "logo": "https://promptuary.in/logo.png",
+    "slogan": "The unified hub for AI skills, knowledge, and dev tools.",
+    "sameAs": ["https://github.com/the-stranded-alien/promptuary"]
+  }
+  </script>
+  <script src="scripts/site.js" defer></script>
 </head>
 <body>
-  <main>
-    <img class="mark" src="favicon.svg" width="96" height="96" alt="Promptuary logo">
-    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Coming soon</span>
-    <h1>Promptuary</h1>
-    <p class="lead">The unified hub for AI skills, knowledge, and dev tools.</p>
-    <div class="prism" aria-hidden="true"></div>
-    <p class="soon">We're building the home for every Promptuary tool. Until then, the tools are already live.</p>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <p class="apps-label" id="apps-label">Try the tools</p>
-    <ul class="apps" aria-labelledby="apps-label">
-      <li><a href="https://readme.guptasahil.in"><span class="dot" style="background: var(--pr-violet)" aria-hidden="true"></span>ReadMe</a></li>
-      <li><a href="https://notes.guptasahil.in"><span class="dot" style="background: var(--pr-amber)" aria-hidden="true"></span>Notes</a></li>
-      <li><a href="https://todos.guptasahil.in"><span class="dot" style="background: var(--pr-teal)" aria-hidden="true"></span>Todos</a></li>
-      <li><a href="https://tasks.guptasahil.in"><span class="dot" style="background: var(--pr-coral)" aria-hidden="true"></span>Tasks</a></li>
-      <li><a href="https://draw.guptasahil.in"><span class="dot" style="background: var(--pr-magenta)" aria-hidden="true"></span>Draw</a></li>
-    </ul>
+  <!-- Decorative backgrounds, one per look -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-glass"><span></span><span></span><span></span><span></span></div>
+    <div class="bg-retro"><div class="stars"></div><div class="floor"></div></div>
+    <div class="bg-brutal"></div>
+  </div>
 
-    <footer>Free, private, and runs in your browser.</footer>
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="#top" aria-label="Promptuary home">
+        <img src="favicon.svg" width="32" height="32" alt="">
+        <span class="brand-word">Promptuary</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#tools">Tools</a>
+        <a href="#why">Why Promptuary</a>
+        <a href="#looks">Looks</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="glass" aria-pressed="true">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+          <button type="button" data-look="brutal" aria-pressed="false">Brutal</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="when-light"><i class="i-icon ip ip-outline" data-icon="Moon" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <span class="when-dark"><i class="i-icon ip ip-outline" data-icon="SunOne" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 37C31.1797 37 37 31.1797 37 24C37 16.8203 31.1797 11 24 11C16.8203 11 11 16.8203 11 24C11 31.1797 16.8203 37 24 37Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M24 6C25.3807 6 26.5 4.88071 26.5 3.5C26.5 2.11929 25.3807 1 24 1C22.6193 1 21.5 2.11929 21.5 3.5C21.5 4.88071 22.6193 6 24 6Z" fill="#0a0b01"></path><path d="M38.5 12C39.8807 12 41 10.8807 41 9.5C41 8.11929 39.8807 7 38.5 7C37.1193 7 36 8.11929 36 9.5C36 10.8807 37.1193 12 38.5 12Z" fill="#0a0b01"></path><path d="M44.5 26.5C45.8807 26.5 47 25.3807 47 24C47 22.6193 45.8807 21.5 44.5 21.5C43.1193 21.5 42 22.6193 42 24C42 25.3807 43.1193 26.5 44.5 26.5Z" fill="#0a0b01"></path><path d="M38.5 41C39.8807 41 41 39.8807 41 38.5C41 37.1193 39.8807 36 38.5 36C37.1193 36 36 37.1193 36 38.5C36 39.8807 37.1193 41 38.5 41Z" fill="#0a0b01"></path><path d="M24 47C25.3807 47 26.5 45.8807 26.5 44.5C26.5 43.1193 25.3807 42 24 42C22.6193 42 21.5 43.1193 21.5 44.5C21.5 45.8807 22.6193 47 24 47Z" fill="#0a0b01"></path><path d="M9.5 41C10.8807 41 12 39.8807 12 38.5C12 37.1193 10.8807 36 9.5 36C8.11929 36 7 37.1193 7 38.5C7 39.8807 8.11929 41 9.5 41Z" fill="#0a0b01"></path><path d="M3.5 26.5C4.88071 26.5 6 25.3807 6 24C6 22.6193 4.88071 21.5 3.5 21.5C2.11929 21.5 1 22.6193 1 24C1 25.3807 2.11929 26.5 3.5 26.5Z" fill="#0a0b01"></path><path d="M9.5 12C10.8807 12 12 10.8807 12 9.5C12 8.11929 10.8807 7 9.5 7C8.11929 7 7 8.11929 7 9.5C7 10.8807 8.11929 12 9.5 12Z" fill="#0a0b01"></path></svg></i></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container" id="top">
+      <div class="hero-copy">
+        <p class="pill reveal"><span class="dot" aria-hidden="true"></span>Free · Private · Runs in your browser</p>
+        <h1 class="reveal">AI skills, knowledge and dev tools, <span class="hl">in one place.</span></h1>
+        <p class="lead reveal">Promptuary is a family of small, fast tools that run entirely in your browser. No account, and nothing is uploaded.</p>
+        <div class="cta reveal">
+          <a class="btn btn-primary" href="#tools">See what's coming <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+          <a class="btn btn-ghost" href="https://github.com/the-stranded-alien/promptuary"><i class="i-icon ip ip-outline" data-icon="Github" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4ZM0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#0a0b01"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M19.1833 45.4716C18.9898 45.2219 18.9898 42.9973 19.1833 38.798C17.1114 38.8696 15.8024 38.7258 15.2563 38.3667C14.437 37.828 13.6169 36.1667 12.8891 34.9959C12.1614 33.8251 10.5463 33.64 9.89405 33.3783C9.24182 33.1165 9.07809 32.0496 11.6913 32.8565C14.3044 33.6634 14.4319 35.8607 15.2563 36.3745C16.0806 36.8883 18.0515 36.6635 18.9448 36.2519C19.8382 35.8403 19.7724 34.3078 19.9317 33.7007C20.1331 33.134 19.4233 33.0083 19.4077 33.0037C18.5355 33.0037 13.9539 32.0073 12.6955 27.5706C11.437 23.134 13.0581 20.2341 13.9229 18.9875C14.4995 18.1564 14.4485 16.3852 13.7699 13.6737C16.2335 13.3589 18.1347 14.1343 19.4734 16.0001C19.4747 16.0108 21.2285 14.9572 24.0003 14.9572C26.772 14.9572 27.7553 15.8154 28.5142 16.0001C29.2731 16.1848 29.88 12.7341 34.5668 13.6737C33.5883 15.5969 32.7689 18.0001 33.3943 18.9875C34.0198 19.9749 36.4745 23.1147 34.9666 27.5706C33.9614 30.5413 31.9853 32.3523 29.0384 33.0037C28.7005 33.1115 28.5315 33.2855 28.5315 33.5255C28.5315 33.8856 28.9884 33.9249 29.6465 35.6117C30.0853 36.7362 30.117 39.948 29.7416 45.247C28.7906 45.4891 28.0508 45.6516 27.5221 45.7347C26.5847 45.882 25.5669 45.9646 24.5669 45.9965C23.5669 46.0284 23.2196 46.0248 21.837 45.8961C20.9154 45.8103 20.0308 45.6688 19.1833 45.4716Z" fill="#0a0b01"></path></svg></i> Follow on GitHub</a>
+        </div>
+        <ul class="proof reveal">
+          <li><i class="i-icon ip ip-two-tone" data-icon="Lock" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Your files stay on your device</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="Lightning" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M19 4H37L26 18H41L17 44L22 25H8L19 4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i>Opens instantly</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="Gift" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M41 44V20H7V44H41Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 44V20" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M41 44H7" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="4" y="12" width="40" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M16 4L24 12L32 4" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Free to use</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="cube-stage">
+          <div class="cube-halo"></div>
+          <img class="cube" src="favicon.svg" width="280" height="280" alt="">
+        </div>
+        <span class="chip" style="--i:0; --c: var(--pr-violet)"><b></b>AI skills</span>
+        <span class="chip" style="--i:1; --c: var(--pr-amber)"><b></b>Knowledge</span>
+        <span class="chip" style="--i:2; --c: var(--pr-teal)"><b></b>Dev tools</span>
+        <span class="chip" style="--i:3; --c: var(--pr-coral)"><b></b>Focus</span>
+        <span class="chip" style="--i:4; --c: var(--pr-magenta)"><b></b>Create</span>
+      </div>
+    </section>
+
+    <!-- Coming soon: the first two tools -->
+    <section class="section container" id="tools" aria-labelledby="tools-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Coming soon</p>
+        <h2 id="tools-title">The first two tools</h2>
+        <p>MarkDown and Draw are moving to promptuary.in. Each one is a complete tool that works without an account or a server.</p>
+      </header>
+
+      <div class="tools">
+        <article class="tool card reveal" data-facet="violet" aria-labelledby="t-md">
+          <div class="tool-top">
+            <span class="tool-icon"><i class="i-icon ip ip-multi-color" data-icon="Write" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M5.32497 43.4996L13.81 43.4998L44.9227 12.3871L36.4374 3.90186L5.32471 35.0146L5.32497 43.4996Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M27.9521 12.3872L36.4374 20.8725" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <span class="badge">Coming soon</span>
+          </div>
+          <h3 id="t-md">MarkDown</h3>
+          <p class="tool-tag">Write, preview and organise Markdown documents, entirely in your browser.</p>
+          <div class="mock mock-md" aria-hidden="true">
+            <div class="mock-bar"><span></span><span></span><span></span><em>launch-notes.md</em></div>
+            <div class="mock-split">
+              <pre class="md-src"><span class="t-h"># Launch notes</span>
+<span class="t-m">-</span> [x] Live preview
+<span class="t-m">-</span> [ ] Export as <span class="t-b">**PDF**</span>
+<span class="t-q">&gt; Stays on this device.</span></pre>
+              <div class="md-out">
+                <strong>Launch notes</strong>
+                <span class="chk on">Live preview</span>
+                <span class="chk">Export as <b>PDF</b></span>
+                <span class="quote">Stays on this device.</span>
+              </div>
+            </div>
+          </div>
+          <ul class="feats">
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Live preview as you type, with themes</li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Install it and keep writing offline</li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Templates, deadlines and recovery snapshots</li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Export, back up or sync to a folder you choose</li>
+          </ul>
+          <p class="tool-url"><i class="i-icon ip ip-two-tone" data-icon="Earth" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 24H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 44C28.4183 44 32 35.0457 32 24C32 12.9543 28.4183 4 24 4C19.5817 4 16 12.9543 16 24C16 35.0457 19.5817 44 24 44Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.85791 10.1421C13.4772 13.7614 18.4772 16 24 16C29.5229 16 34.5229 13.7614 38.1422 10.1421" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38.1422 37.8579C34.5229 34.2386 29.5229 32 24 32C18.4772 32 13.4772 34.2386 9.85791 37.8579" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>readme.promptuary.in</p>
+        </article>
+
+        <article class="tool card reveal" data-facet="magenta" aria-labelledby="t-draw">
+          <div class="tool-top">
+            <span class="tool-icon"><i class="i-icon ip ip-multi-color" data-icon="Platte" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.9601 44 26.3359 35.136 30 31C33.1264 27.4709 44 29.0856 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M28 17C29.6569 17 31 15.6569 31 14C31 12.3431 29.6569 11 28 11C26.3431 11 25 12.3431 25 14C25 15.6569 26.3431 17 28 17Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M16 21C17.6569 21 19 19.6569 19 18C19 16.3431 17.6569 15 16 15C14.3431 15 13 16.3431 13 18C13 19.6569 14.3431 21 16 21Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M17 34C18.6569 34 20 32.6569 20 31C20 29.3431 18.6569 28 17 28C15.3431 28 14 29.3431 14 31C14 32.6569 15.3431 34 17 34Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+            <span class="badge">Coming soon</span>
+          </div>
+          <h3 id="t-draw">Draw</h3>
+          <p class="tool-tag">Sketch cloud and system architecture diagrams with thousands of ready-made icons.</p>
+          <div class="mock mock-draw" aria-hidden="true">
+            <div class="mock-bar"><span></span><span></span><span></span><em>checkout-service</em></div>
+            <svg viewBox="0 0 340 150" role="presentation">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 10 5 0 10z" class="arrow-head"/>
+                </marker>
+              </defs>
+              <rect class="zone" x="96" y="14" width="232" height="122" rx="10"/>
+              <text class="zone-label" x="108" y="32">VPC</text>
+              <g class="node"><rect x="12" y="56" width="62" height="38" rx="8"/><text x="43" y="80">User</text></g>
+              <g class="node"><rect x="114" y="56" width="62" height="38" rx="8"/><text x="145" y="80">ALB</text></g>
+              <g class="node accent"><rect x="196" y="40" width="58" height="38" rx="8"/><text x="225" y="64">API</text></g>
+              <g class="node"><rect x="196" y="90" width="58" height="34" rx="8"/><text x="225" y="112">Queue</text></g>
+              <g class="node db"><rect x="270" y="56" width="50" height="38" rx="8"/><text x="295" y="80">DB</text></g>
+              <path class="edge" d="M74 75H112" marker-end="url(#arrow)"/>
+              <path class="edge" d="M176 70l18-9" marker-end="url(#arrow)"/>
+              <path class="edge dashed" d="M176 82l18 21" marker-end="url(#arrow)"/>
+              <path class="edge" d="M254 62l14 8" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+          <ul class="feats">
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>1,236 official AWS, Google Cloud and Azure icons</li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>128 templates, from architecture to interviews</li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Type <code>User -&gt; [ALB] -&gt; [RDS]</code> to get a diagram</li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Export PNG, SVG or PDF, and present frame by frame</li>
+          </ul>
+          <p class="tool-url"><i class="i-icon ip ip-two-tone" data-icon="Earth" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 24H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 44C28.4183 44 32 35.0457 32 24C32 12.9543 28.4183 4 24 4C19.5817 4 16 12.9543 16 24C16 35.0457 19.5817 44 24 44Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9.85791 10.1421C13.4772 13.7614 18.4772 16 24 16C29.5229 16 34.5229 13.7614 38.1422 10.1421" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38.1422 37.8579C34.5229 34.2386 29.5229 32 24 32C18.4772 32 13.4772 34.2386 9.85791 37.8579" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>draw.promptuary.in</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why: bento -->
+    <section class="section container" id="why" aria-labelledby="why-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Why Promptuary</p>
+        <h2 id="why-title">Built the way tools should work</h2>
+        <p>Every Promptuary tool follows the same promises, so once you know one, you know them all.</p>
+      </header>
+
+      <div class="bento">
+        <article class="tile card tile-wide reveal" data-facet="violet" style="--fill: #C9B8FF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Lock" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Private by default</h3>
+          <p>Your documents and diagrams live in your browser, on your device. Nothing leaves it unless you export a file yourself.</p>
+        </article>
+        <article class="tile card reveal" data-facet="amber" style="--fill: var(--pr-amber)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="User" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>No account</h3>
+          <p>Open the page and start. There is nothing to sign up for.</p>
+        </article>
+        <article class="tile card reveal" data-facet="teal" style="--fill: var(--pr-teal)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Lightning" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M19 4H37L26 18H41L17 44L22 25H8L19 4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Fast and light</h3>
+          <p>Static pages with no server round-trips, so they open in a moment.</p>
+        </article>
+        <article class="tile card reveal" data-facet="coral" style="--fill: var(--pr-coral)">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="FileCode" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M10 44H38C39.1046 44 40 43.1046 40 42V14H30V4H10C8.89543 4 8 4.89543 8 6V42C8 43.1046 8.89543 44 10 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 4L40 14" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M27 24L32 29L27 34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 24L16 29L21 34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Open formats</h3>
+          <p>Markdown, SVG, PNG and PDF. Your work is never locked in.</p>
+        </article>
+        <article class="tile card reveal" data-facet="magenta" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Gift" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M41 44V20H7V44H41Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 44V20" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M41 44H7" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="4" y="12" width="40" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M16 4L24 12L32 4" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Free to use</h3>
+          <p>Every tool is free. No trials and no paywalled features.</p>
+        </article>
+        <article class="tile card tile-wide reveal" data-facet="violet" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Magic" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M20.1005 8.1005L24.3431 12.3431M30 4V10V4ZM39.8995 8.1005L35.6569 12.3431L39.8995 8.1005ZM44 18H38H44ZM39.8995 27.8995L35.6569 23.6569L39.8995 27.8995ZM30 32V26V32ZM20.1005 27.8995L24.3431 23.6569L20.1005 27.8995ZM16 18H22H16Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.5856 18.4143L5.54395 42.4559" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Made for working with AI</h3>
+          <p>Write prompts, skills and docs in Markdown that AI tools read well, and sketch the systems you build with them. Wherever you see violet and sparkles, that's an AI feature.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- The idea: one cube, many faces -->
+    <section class="section container" id="cube" aria-labelledby="cube-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">The idea</p>
+        <h2 id="cube-title">One cube, many faces</h2>
+        <p>The logo is a cube with five coloured faces. Each tool takes one face as its colour, so you can tell them apart and still see they belong together.</p>
+      </header>
+      <ol class="faces">
+        <li class="face card reveal" data-facet="violet"><span class="swatch" style="--c: var(--pr-violet)"></span><h3>AI skills</h3><p>Prompts, skills and AI workflows.</p><span class="face-tool">MarkDown, soon</span></li>
+        <li class="face card reveal" data-facet="amber"><span class="swatch" style="--c: var(--pr-amber)"></span><h3>Knowledge</h3><p>Notes, docs and reading.</p><span class="face-tool muted">Planned</span></li>
+        <li class="face card reveal" data-facet="teal"><span class="swatch" style="--c: var(--pr-teal)"></span><h3>Dev tools</h3><p>Utilities for building software.</p><span class="face-tool muted">Planned</span></li>
+        <li class="face card reveal" data-facet="coral"><span class="swatch" style="--c: var(--pr-coral)"></span><h3>Focus</h3><p>Time, tasks and attention.</p><span class="face-tool muted">Planned</span></li>
+        <li class="face card reveal" data-facet="magenta"><span class="swatch" style="--c: var(--pr-magenta)"></span><h3>Create</h3><p>Drawing, design and diagrams.</p><span class="face-tool">Draw, soon</span></li>
+      </ol>
+    </section>
+
+    <!-- Looks -->
+    <section class="section container" id="looks" aria-labelledby="looks-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Make it yours</p>
+        <h2 id="looks-title">Pick a look</h2>
+        <p>The same page in three styles. Your choice is saved in this browser, and each one has light and dark versions.</p>
+      </header>
+      <div class="looks" role="group" aria-label="Page look">
+        <button type="button" class="look card reveal" data-look="glass" aria-pressed="true">
+          <span class="mini mini-glass" aria-hidden="true"><span class="m-blob"></span><span class="m-blob b2"></span><span class="m-card"><span class="m-line"></span><span class="m-line short"></span><span class="m-btn"></span></span></span>
+          <span class="look-name">Glass</span>
+          <span class="look-desc">Frosted panels over soft colour.</span>
+        </button>
+        <button type="button" class="look card reveal" data-look="retro" aria-pressed="false">
+          <span class="mini mini-retro" aria-hidden="true"><span class="m-sun"></span><span class="m-floor"></span><span class="m-card"><span class="m-line"></span><span class="m-line short"></span><span class="m-btn"></span></span></span>
+          <span class="look-name">Retro</span>
+          <span class="look-desc">Neon horizon from an eighties future.</span>
+        </button>
+        <button type="button" class="look card reveal" data-look="brutal" aria-pressed="false">
+          <span class="mini mini-brutal" aria-hidden="true"><span class="m-card"><span class="m-line"></span><span class="m-line short"></span><span class="m-btn"></span></span><span class="m-sticker"></span></span>
+          <span class="look-name">Brutal</span>
+          <span class="look-desc">Thick lines, flat colour, hard shadows.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container narrow" id="faq" aria-labelledby="faq-title">
+      <header class="section-head reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Good to know</h2>
+      </header>
+      <div class="faq">
+        <details class="card reveal">
+          <summary>When can I use MarkDown and Draw?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Soon. Both are moving to promptuary.in and getting the shared Promptuary look. Follow the project on GitHub to hear when each one opens.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Do I need an account?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>No. Every Promptuary tool works without signing up.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Where is my data stored?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>In your browser, on your device. Nothing is uploaded unless you export a file or connect a folder yourself.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Is it free?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Yes. The tools are free to use, with no trials or paid tiers.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section container">
+      <div class="cta-band card reveal">
+        <div>
+          <h2>Be first to try MarkDown and Draw</h2>
+          <p>Follow Promptuary on GitHub to see each tool as it arrives.</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/the-stranded-alien/promptuary"><i class="i-icon ip ip-outline" data-icon="Github" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44C35.0457 44 44 35.0457 44 24C44 12.9543 35.0457 4 24 4ZM0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#0a0b01"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M19.1833 45.4716C18.9898 45.2219 18.9898 42.9973 19.1833 38.798C17.1114 38.8696 15.8024 38.7258 15.2563 38.3667C14.437 37.828 13.6169 36.1667 12.8891 34.9959C12.1614 33.8251 10.5463 33.64 9.89405 33.3783C9.24182 33.1165 9.07809 32.0496 11.6913 32.8565C14.3044 33.6634 14.4319 35.8607 15.2563 36.3745C16.0806 36.8883 18.0515 36.6635 18.9448 36.2519C19.8382 35.8403 19.7724 34.3078 19.9317 33.7007C20.1331 33.134 19.4233 33.0083 19.4077 33.0037C18.5355 33.0037 13.9539 32.0073 12.6955 27.5706C11.437 23.134 13.0581 20.2341 13.9229 18.9875C14.4995 18.1564 14.4485 16.3852 13.7699 13.6737C16.2335 13.3589 18.1347 14.1343 19.4734 16.0001C19.4747 16.0108 21.2285 14.9572 24.0003 14.9572C26.772 14.9572 27.7553 15.8154 28.5142 16.0001C29.2731 16.1848 29.88 12.7341 34.5668 13.6737C33.5883 15.5969 32.7689 18.0001 33.3943 18.9875C34.0198 19.9749 36.4745 23.1147 34.9666 27.5706C33.9614 30.5413 31.9853 32.3523 29.0384 33.0037C28.7005 33.1115 28.5315 33.2855 28.5315 33.5255C28.5315 33.8856 28.9884 33.9249 29.6465 35.6117C30.0853 36.7362 30.117 39.948 29.7416 45.247C28.7906 45.4891 28.0508 45.6516 27.5221 45.7347C26.5847 45.882 25.5669 45.9646 24.5669 45.9965C23.5669 46.0284 23.2196 46.0248 21.837 45.8961C20.9154 45.8103 20.0308 45.6688 19.1833 45.4716Z" fill="#0a0b01"></path></svg></i> Follow on GitHub</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Promptuary home"><img src="favicon.svg" width="28" height="28" alt=""><span class="brand-word">Promptuary</span></a>
+        <p>The unified hub for AI skills, knowledge, and dev tools.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2>Tools</h2>
+          <ul>
+            <li><span class="fdot" style="--c: var(--pr-violet)"></span>MarkDown <span class="soon-tag">Soon</span></li>
+            <li><span class="fdot" style="--c: var(--pr-magenta)"></span>Draw <span class="soon-tag">Soon</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/the-stranded-alien/promptuary">GitHub</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="container footer-note">© <span data-year>2026</span> Promptuary. Free, private, and runs in your browser.</p>
+  </footer>
 </body>
 </html>
