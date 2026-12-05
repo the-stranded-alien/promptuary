@@ -313,6 +313,7 @@ code { font-family: var(--font-mono); font-size: .86em; padding: 1px 6px; border
 [data-style="retro"] .look-switch button { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 [data-style="brutal"] .look-switch { border: 3px solid var(--ink-line); border-radius: 12px; background: var(--card-bg); box-shadow: 3px 3px 0 var(--hard); }
 [data-style="brutal"] .look-switch button { border-radius: 8px; color: var(--text-1); font-weight: 700; }
+[data-style="brutal"] .look-switch button[aria-pressed="true"] { color: var(--on-accent); }
 .dark[data-style="brutal"] .look-switch { box-shadow: 3px 3px 0 var(--pr-amber); }
 
 .icon-btn {
@@ -443,6 +444,8 @@ h1 {
 .badge { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-border); }
 [data-style="retro"] .badge { border-radius: 4px; }
 [data-style="brutal"] .badge { background: var(--pr-amber); color: #13111F; border: 3px solid var(--ink-line); border-radius: 10px; transform: rotate(3deg); font-weight: 800; }
+.badge.is-live { background: var(--success-soft); color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+[data-style="brutal"] .badge.is-live { background: var(--pr-teal); color: #13111F; border-color: var(--ink-line); }
 .tool h3 { font-size: 32px; font-weight: var(--h-weight); letter-spacing: var(--h-tracking); text-transform: var(--h-transform); }
 [data-style="retro"] .tool h3 { font-style: italic; }
 .tool-tag { font-size: 17px; color: var(--text-2); }
@@ -492,6 +495,12 @@ h1 {
 .feats li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--text-2); }
 .feats .i-icon { margin-top: 4px; }
 .tool-url { margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1 var(--font-mono); color: var(--text-3); }
+/* A live tool: the address is a link, with an Open button beside it. */
+.tool-actions { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tool-actions .tool-url { margin-top: 0; padding-top: 0; color: var(--accent-ink); text-decoration: none; }
+.tool-actions .tool-url:hover { text-decoration: underline; text-underline-offset: 3px; }
+.btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* ---------- Bento ---------- */
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
@@ -600,6 +609,7 @@ h1 {
 [data-style="brutal"] .cta-band { background: var(--pr-teal); --text-1: #13111F; --text-2: #13111F; color: #13111F; }
 .dark[data-style="brutal"] .cta-band { border-color: var(--ink-line); box-shadow: 8px 8px 0 #000; }
 .dark[data-style="brutal"] .cta-band .btn { border-color: #13111F; box-shadow: 4px 4px 0 #13111F; }
+[data-style="brutal"] .cta-band .btn-ghost { background: #FFFFFF; color: #13111F; }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: 24px; padding: 48px 0 36px; border-top: 1px solid var(--nav-line); background: color-mix(in srgb, var(--site-bg) 60%, transparent); }
