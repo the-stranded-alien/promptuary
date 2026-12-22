@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-facet="amber" data-style="brutal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promptuary Blog: technical deep dives on AI, agents and cloud</title>
+  <meta name="description" content="Technical deep dives on LLMs, agents, cloud, software engineering and security, with working code and every source linked. Free, no account.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFF4DE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Promptuary">
+  <meta property="og:title" content="Promptuary Blog">
+  <meta property="og:description" content="Technical deep dives on the tech that matters now, with code and sources.">
+  <meta property="og:url" content="https://promptuary.in/blog/">
+  <meta property="og:image" content="https://promptuary.in/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://promptuary.in/blog/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/promptuary.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>
+    // Apply the saved look and theme before first paint (no flash).
+    (function () {
+      var root = document.documentElement
+      var looks = ['glass', 'retro', 'brutal']
+      var store = {}
+      try { store.look = localStorage.getItem('promptuary:look'); store.theme = localStorage.getItem('promptuary:theme') } catch (e) {}
+      var fromUrl = new URLSearchParams(location.search).get('look')
+      var look = looks.indexOf(fromUrl) > -1 ? fromUrl : looks.indexOf(store.look) > -1 ? store.look : 'brutal'
+      root.dataset.style = look
+      root.classList.add('js')
+      root.classList.toggle('dark', store.theme === 'dark')
+      root.classList.toggle('high-contrast', matchMedia('(prefers-contrast: more)').matches)
+      // Arriving through an animated page change: the page is already in place, so skip its entrance.
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) root.classList.add('arrived') })
+    })()
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Promptuary Blog",
+    "url": "https://blogs.promptuary.in/",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "description": "Technical deep dives on LLMs, agents, cloud, software engineering and security, with working code and every source linked. Free, no account.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Promptuary",
+      "url": "https://promptuary.in/"
+    }
+  }
+  </script>
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-glass"><span></span><span></span><span></span><span></span><i class="glow"></i></div>
+    <div class="bg-retro"><div class="stars"></div><div class="stars twinkle"></div><i class="shoot"></i><i class="shoot s2"></i><div class="horizon"></div><div class="floor"></div><i class="glow"></i></div>
+    <div class="bg-brutal"><div class="shapes"><b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b><b class="sh s4"></b><b class="sh s5"></b><b class="sh s6"></b><b class="sh s7"></b></div></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Promptuary home">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span class="brand-word">Promptuary</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <div class="apps-menu">
+          <button type="button" class="apps-btn" aria-expanded="false" aria-controls="apps-panel">Apps <i class="i-icon ip ip-outline" data-icon="Down" data-size="16" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>
+          <div class="apps-panel" id="apps-panel">
+            <ul class="am-list">
+            <li class="am-row" data-facet="violet">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Write" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M5.32497 43.4996L13.81 43.4998L44.9227 12.3871L36.4374 3.90186L5.32471 35.0146L5.32497 43.4996Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M27.9521 12.3872L36.4374 20.8725" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://markdown.promptuary.in" target="_blank" rel="noopener"><b>Markdown</b><span>Write, read and present Markdown</span><em>markdown.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/markdown/">About<span class="sr-only"> Markdown</span></a>
+            </li>
+            <li class="am-row" data-facet="magenta">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Platte" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.9601 44 26.3359 35.136 30 31C33.1264 27.4709 44 29.0856 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M28 17C29.6569 17 31 15.6569 31 14C31 12.3431 29.6569 11 28 11C26.3431 11 25 12.3431 25 14C25 15.6569 26.3431 17 28 17Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M16 21C17.6569 21 19 19.6569 19 18C19 16.3431 17.6569 15 16 15C14.3431 15 13 16.3431 13 18C13 19.6569 14.3431 21 16 21Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M17 34C18.6569 34 20 32.6569 20 31C20 29.3431 18.6569 28 17 28C15.3431 28 14 29.3431 14 31C14 32.6569 15.3431 34 17 34Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://draw.promptuary.in" target="_blank" rel="noopener"><b>Draw</b><span>Diagrams, sketches and whiteboards</span><em>draw.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/draw/">About<span class="sr-only"> Draw</span></a>
+            </li>
+            <li class="am-row" data-facet="amber">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Mail" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 39H44V24V9H24H4V24V39Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M4 9L24 24L44 9" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 9H4V24" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M44 24V9H24" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://news.promptuary.in" target="_blank" rel="noopener"><b>Newsletter</b><span>Engineering and AI reading, every day</span><em>news.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/newsletter/">About<span class="sr-only"> Newsletter</span></a>
+            </li>
+            <li class="am-row" data-facet="amber">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="BookOpen" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M5 7H16C20.4183 7 24 10.5817 24 15V42C24 38.6863 21.3137 36 18 36H5V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M43 7H32C27.5817 7 24 10.5817 24 15V42C24 38.6863 26.6863 36 30 36H43V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://blogs.promptuary.in" target="_blank" rel="noopener"><b>Blog</b><span>Technical deep dives with sources</span><em>blogs.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/blog/" aria-current="page">About<span class="sr-only"> Blog</span></a>
+            </li>
+            </ul>
+            <a class="am-all" href="/#apps">See all apps and what's planned <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="16" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+          </div>
+        </div>
+        <a href="#latest">Latest posts</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#everything">Every feature</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="when-light"><i class="i-icon ip ip-outline" data-icon="Moon" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <span class="when-dark"><i class="i-icon ip ip-outline" data-icon="SunOne" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 37C31.1797 37 37 31.1797 37 24C37 16.8203 31.1797 11 24 11C16.8203 11 11 16.8203 11 24C11 31.1797 16.8203 37 24 37Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M24 6C25.3807 6 26.5 4.88071 26.5 3.5C26.5 2.11929 25.3807 1 24 1C22.6193 1 21.5 2.11929 21.5 3.5C21.5 4.88071 22.6193 6 24 6Z" fill="#0a0b01"></path><path d="M38.5 12C39.8807 12 41 10.8807 41 9.5C41 8.11929 39.8807 7 38.5 7C37.1193 7 36 8.11929 36 9.5C36 10.8807 37.1193 12 38.5 12Z" fill="#0a0b01"></path><path d="M44.5 26.5C45.8807 26.5 47 25.3807 47 24C47 22.6193 45.8807 21.5 44.5 21.5C43.1193 21.5 42 22.6193 42 24C42 25.3807 43.1193 26.5 44.5 26.5Z" fill="#0a0b01"></path><path d="M38.5 41C39.8807 41 41 39.8807 41 38.5C41 37.1193 39.8807 36 38.5 36C37.1193 36 36 37.1193 36 38.5C36 39.8807 37.1193 41 38.5 41Z" fill="#0a0b01"></path><path d="M24 47C25.3807 47 26.5 45.8807 26.5 44.5C26.5 43.1193 25.3807 42 24 42C22.6193 42 21.5 43.1193 21.5 44.5C21.5 45.8807 22.6193 47 24 47Z" fill="#0a0b01"></path><path d="M9.5 41C10.8807 41 12 39.8807 12 38.5C12 37.1193 10.8807 36 9.5 36C8.11929 36 7 37.1193 7 38.5C7 39.8807 8.11929 41 9.5 41Z" fill="#0a0b01"></path><path d="M3.5 26.5C4.88071 26.5 6 25.3807 6 24C6 22.6193 4.88071 21.5 3.5 21.5C2.11929 21.5 1 22.6193 1 24C1 25.3807 2.11929 26.5 3.5 26.5Z" fill="#0a0b01"></path><path d="M9.5 12C10.8807 12 12 10.8807 12 9.5C12 8.11929 10.8807 7 9.5 7C8.11929 7 7 8.11929 7 9.5C7 10.8807 8.11929 12 9.5 12Z" fill="#0a0b01"></path></svg></i></span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" popovertarget="menu" aria-label="Menu" title="Menu"><i class="i-icon ip ip-outline" data-icon="HamburgerButton" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M7.94971 11.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.94971 23.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.94971 35.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Phones and tablets: the same links, and the look switch when there's no room for it above -->
+  <nav class="menu" id="menu" popover aria-label="Menu">
+    <ul>
+      <li><a href="#latest">Latest posts</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#everything">Every feature</a></li>
+    </ul>
+    <p class="menu-label" id="menu-apps">Apps</p>
+    <ul class="menu-apps" aria-labelledby="menu-apps">
+        <li data-facet="violet"><a href="/markdown/">Markdown</a><a class="mm-open" href="https://markdown.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Markdown</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="magenta"><a href="/draw/">Draw</a><a class="mm-open" href="https://draw.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Draw</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="amber"><a href="/newsletter/">Newsletter</a><a class="mm-open" href="https://news.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Newsletter</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="amber"><a href="/blog/" aria-current="page">Blog</a><a class="mm-open" href="https://blogs.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Blog</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+    </ul>
+    <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="band band-hero" aria-labelledby="page-title">
+      <div class="band-art" aria-hidden="true"><div class="cubes"></div><div class="cubes colour"></div></div>
+      <div class="tp-hero container">
+      <div class="hero-copy">
+        <nav class="crumbs rise" style="--n:0" aria-label="Breadcrumb"><a href="/">Promptuary</a><span aria-hidden="true">/</span><a href="/#apps">Apps</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+        <p class="pill rise" style="--n:0"><span class="dot" aria-hidden="true"></span>Just launched</p>
+        <h1 id="page-title"><span class="w" style="--n:0"><span>Technical</span></span> <span class="w" style="--n:1"><span>deep</span></span> <span class="w" style="--n:2"><span>dives,</span></span> <span class="hl">with sources.</span></h1>
+        <p class="lead rise" style="--n:3">How LLMs, agents, cloud systems and security actually work, and how to build with them. Each post is one or two pages, with code you can run and every source linked at the end.</p>
+        <div class="cta rise" style="--n:4">
+          <a class="btn btn-primary" href="https://blogs.promptuary.in" target="_blank" rel="noopener">Read the Blog <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href="#everything">See every feature</a>
+        </div>
+        <ul class="proof rise" style="--n:5">
+          <li><i class="i-icon ip ip-two-tone" data-icon="LinkTwo" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M30 19H20C15.5817 19 12 22.5817 12 27C12 31.4183 15.5817 35 20 35H36C40.4183 35 44 31.4183 44 27C44 24.9711 43.2447 23.1186 42 21.7084" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 24.2916C4.75527 22.8814 4 21.0289 4 19C4 14.5817 7.58172 11 12 11H28C32.4183 11 36 14.5817 36 19C36 23.4183 32.4183 27 28 27H18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Every source linked</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="Computer" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="19" y="32" width="10" height="9" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="5" y="8" width="38" height="24" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4"></rect><path d="M22 27H26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 41L34 41" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>AI features run on your device</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="User" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>No account</li>
+        </ul>
+      </div>
+
+      <div class="tp-visual rise" style="--n:3" aria-hidden="true">
+        <div class="mock mock-news mock-blog" data-demo="blog" style="view-transition-name: vt-blog">
+            <div class="nw-band"><b>Promptuary Blog</b></div>
+            <div class="nw-tabs"><span class="on">Latest</span><span>LLMs</span><span>Agents</span><span>Cloud</span><span>Security</span></div>
+            <div class="nw-body">
+              <div class="nw-lead nw-in" style="--n:0"><span class="bl-cover" style="--c: var(--pr-magenta)"><i></i><i></i><i></i></span><div><strong>Designing oversight for long-running multi-agent systems</strong><p>A team of agents left alone for two days can drift a long way from the job.</p></div></div>
+              <ul><li class="nw-in" style="--n:1"><i style="--c: var(--pr-violet)"></i><span>Cost per task, not cost per token: how to compare models for agent work</span></li><li class="nw-in" style="--n:2"><i style="--c: var(--pr-magenta)"></i><span>Giving AI agents their own identity: delegation, scopes and audit with OAuth</span></li><li class="nw-in" style="--n:3"><i style="--c: var(--pr-amber)"></i><span>A practical guide to post-quantum TLS: hybrid ML-KEM in production</span></li></ul>
+            </div>
+          </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="container" aria-label="The Blog in numbers">
+      <ul class="stats stats-up">
+        <li class="stat card reveal" style="--fill: #FFD98A"><b data-count="19">19</b><span>posts so far, more every week</span></li>
+        <li class="stat card reveal" style="--fill: #FFB4B5"><b data-count="63">63</b><span>sources cited and checked</span></li>
+        <li class="stat card reveal" style="--fill: #E4DBFF"><b data-count="12">12</b><span>colour themes in four looks</span></li>
+        <li class="stat card reveal" style="--fill: #9FE3D3"><b>0</b><span>accounts, cookies or trackers</span></li>
+      </ul>
+    </section>
+
+    <!-- Latest posts -->
+    <section class="section container" id="latest" aria-labelledby="latest-title">
+      <header class="section-head reveal">
+        <h2 id="latest-title">The latest posts</h2>
+        <p>Newest first. Each one teaches how something works or how to build, run or secure it.</p>
+      </header>
+      <ol class="headlines">
+          <li class="reveal"><a href="https://blogs.promptuary.in/blog/oversight-for-long-running-multi-agent-systems" target="_blank" rel="noopener"><i class="dot" style="--c: var(--pr-magenta)" aria-hidden="true"></i><span><b>Designing oversight for long-running multi-agent systems</b><span class="gist">Agentic AI · A team of agents left alone for two days can drift a long way from the job.</span></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li class="reveal"><a href="https://blogs.promptuary.in/blog/cost-per-task-not-cost-per-token" target="_blank" rel="noopener"><i class="dot" style="--c: var(--pr-violet)" aria-hidden="true"></i><span><b>Cost per task, not cost per token: how to compare models for agent work</b><span class="gist">LLMs &amp; GenAI · A cheaper model that needs three attempts is not cheaper.</span></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li class="reveal"><a href="https://blogs.promptuary.in/blog/agent-identity-and-delegated-access" target="_blank" rel="noopener"><i class="dot" style="--c: var(--pr-magenta)" aria-hidden="true"></i><span><b>Giving AI agents their own identity: delegation, scopes and audit with OAuth</b><span class="gist">Agentic AI · Agents now get email addresses and directory entries.</span></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li class="reveal"><a href="https://blogs.promptuary.in/blog/post-quantum-tls-migration-guide" target="_blank" rel="noopener"><i class="dot" style="--c: var(--pr-amber)" aria-hidden="true"></i><span><b>A practical guide to post-quantum TLS: hybrid ML-KEM in production</b><span class="gist">Security · Big tech just pulled its post-quantum deadline to mid-2027.</span></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li class="reveal"><a href="https://blogs.promptuary.in/blog/llm-gateway-budgets-routing-fallbacks" target="_blank" rel="noopener"><i class="dot" style="--c: var(--pr-teal)" aria-hidden="true"></i><span><b>Building an LLM gateway: per-team budgets, routing and fallbacks</b><span class="gist">Cloud &amp; Infra · Once several teams and dozens of agents call models, you need one place that enforces spend limits, picks the right model and survives provider outages.</span></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li class="reveal"><a href="https://blogs.promptuary.in/blog/designing-agent-prompts-for-the-cache" target="_blank" rel="noopener"><i class="dot" style="--c: var(--pr-violet)" aria-hidden="true"></i><span><b>Designing agent prompts for the cache: stable prefixes, moving breakpoints and hit rate</b><span class="gist">LLMs &amp; GenAI · In a long agent loop, most input tokens are ones the model has already seen.</span></span><span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ol>
+      <p class="more reveal"><a class="btn btn-ghost" href="https://blogs.promptuary.in/latest" target="_blank" rel="noopener">Every post, week by week <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a></p>
+    </section>
+
+    <!-- Highlights -->
+    <section class="section container" id="highlights" aria-labelledby="highlights-title">
+      <header class="section-head reveal">
+        <h2 id="highlights-title">Written to be checked, not just read</h2>
+        <p>Technical posts only, never news. When something happens in the industry, the post is about how it works and what to do about it.</p>
+      </header>
+
+      <div class="spots">
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="LinkTwo" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M30 19H20C15.5817 19 12 22.5817 12 27C12 31.4183 15.5817 35 20 35H36C40.4183 35 44 31.4183 44 27C44 24.9711 43.2447 23.1186 42 21.7084" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 24.2916C4.75527 22.8814 4 21.0289 4 19C4 14.5817 7.58172 11 12 11H28C32.4183 11 36 14.5817 36 19C36 23.4183 32.4183 27 28 27H18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Every claim has a source</h3>
+            <p>Posts are researched from papers, official docs, specifications and postmortems. Every source is listed at the end, and every link is checked before a post goes out.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Numbered sources, then further reading</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Primary sources first: papers, specs, docs</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Code examples that run</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Links checked automatically on every build</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock mock-news">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Sources</em></div>
+              <div class="nw-body">
+                <div class="nw-saved"><span class="bl-num">1</span><div><strong>Summary of the Amazon DynamoDB Service Disruption</strong><p class="nw-note">Amazon Web Services</p></div></div>
+                <div class="nw-saved"><span class="bl-num">2</span><div><strong>How to do distributed locking</strong><p class="nw-note">Martin Kleppmann</p></div></div>
+                <div class="nw-saved"><span class="bl-num">3</span><div><strong>Leader Election in Distributed Systems</strong><p class="nw-note">Amazon Builders' Library</p></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Computer" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><rect x="19" y="32" width="10" height="9" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="5" y="8" width="38" height="24" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4"></rect><path d="M22 27H26" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 41L34 41" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Listen, summarise or translate, on your device</h3>
+            <p>Read a post aloud with your own system voices, or get a summary or a translation from your browser&#39;s built-in AI. The post never leaves your computer.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Listen at the speed and voice you choose</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Key-point summaries from Chrome&#39;s built-in AI</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Translation into 15 languages, code left as it is</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Save posts and pick up where you left off</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock mock-news">
+              <div class="mock-bar"><span></span><span></span><span></span><em>On your device</em></div>
+              <div class="nw-body">
+                <div class="bl-tools"><span class="on">Listen</span><span>Summarize</span><span>Translate</span><span>Save</span></div>
+                <div class="nw-story"><strong>Summary, made on your device</strong><p>Give each agent its own identity and a human sponsor. Use token exchange so the user stays the subject and the agent is named as the actor.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Theme" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M18 6C18 9.31371 20.6863 12 24 12C27.3137 12 30 9.31371 30 6H35.4545L42 15.8182L36.2727 20.7273V42H11.7273V20.7273L6 15.8182L12.5455 6H18Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Four looks, twelve themes</h3>
+            <p>Glass, Brutal, Retro or Minimal, each in any of twelve colour themes, from Sepia and Solarized to Nord, Monokai and Neon.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>High contrast, reduce motion and reduce transparency</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Text size, line spacing and column width</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Turn off cover art for a text-only list</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Settings stay in your browser</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="bl-looks">
+              <span class="bl-look l-glass"><b>Glass</b></span>
+              <span class="bl-look l-brutal"><b>Brutal</b></span>
+              <span class="bl-look l-retro"><b>Retro</b></span>
+              <span class="bl-look l-minimal"><b>Minimal</b></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it's made -->
+    <section class="band band-lilac section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="how-title">How a post is made</h2>
+          <p>Written with AI help, and held to rules we&#39;d rather you knew about.</p>
+        </header>
+        <ol class="steps">
+          <li class="step card reveal"><b>1</b><h3>Research first</h3><p>At least five substantial sources, mostly primary, read in full. Facts that matter are cross-checked against a second source.</p></li>
+          <li class="step card reveal"><b>2</b><h3>Then write</h3><p>One to two pages that teach how something works, with code that has been run and the trade-offs stated plainly.</p></li>
+          <li class="step card reveal"><b>3</b><h3>Then verify</h3><p>Every cited page is opened and checked against the claim it supports. Anything that can&#39;t be confirmed is cut.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Every feature -->
+    <section class="band band-ink section" id="everything" aria-labelledby="everything-title">
+      <div class="container">
+      <header class="section-head reveal">
+        <h2 id="everything-title">Everything in the Blog</h2>
+        <p>All of it is free, and none of it needs an account.</p>
+      </header>
+
+      <div class="groups">
+        <article class="group wide card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="BookOpen" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M5 7H16C20.4183 7 24 10.5817 24 15V42C24 38.6863 21.3137 36 18 36H5V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M43 7H32C27.5817 7 24 10.5817 24 15V42C24 38.6863 26.6863 36 30 36H43V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Every post</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>&ldquo;In short&rdquo;</b> takeaways at the top</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Working code</b> with syntax highlighting and copy</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Numbered sources</b> and further reading</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Table of contents</b> and reading progress</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Related posts</b> and older or newer links</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Generated cover art</b> for each topic</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Brain" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M19.036 44.0002C18.0561 40.8046 16.5778 38.4223 14.6011 36.8533C11.636 34.4998 6.92483 35.9625 5.18458 33.535C3.44433 31.1074 6.40382 26.6432 7.44234 24.0091C8.48086 21.3751 3.46179 20.4437 4.04776 19.6959C4.43842 19.1974 6.97471 17.7588 11.6567 15.3802C12.987 7.79356 17.9008 4.00024 26.3982 4.00024C39.1441 4.00024 44 14.8062 44 21.6791C44 28.5521 38.1201 35.9564 29.7441 37.5529C28.9951 38.6437 30.0754 40.7928 32.9848 44.0002" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M19.4997 14.5001C18.8464 17.0344 19.0408 18.8139 20.0829 19.8386C21.125 20.8634 22.9011 21.5335 25.4112 21.849C24.8417 25.1177 25.5361 26.6512 27.4942 26.4494C29.4524 26.2476 30.6289 25.434 31.0239 24.0084C34.0842 24.8685 35.7428 24.1487 35.9997 21.849C36.3852 18.3994 34.525 15.6476 33.7624 15.6476C32.9997 15.6476 31.0239 15.5548 31.0239 14.5001C31.0239 13.4453 28.7159 12.8494 26.6329 12.8494C24.5499 12.8494 25.8035 11.4453 22.9432 12.0001C21.0363 12.3699 19.8885 13.2032 19.4997 14.5001Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M30.5002 25.5002C29.4833 26.1313 28.0878 27.1805 27.5002 28.0002C26.0313 30.0497 24.8398 31.2976 24.5791 32.6083" stroke="#0a0b01" stroke-width="4" stroke-linecap="round"></path></svg></i></span>
+          <h3>Topics</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>LLMs and generative AI</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Agentic AI</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Cloud and infrastructure</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Software engineering and security</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Search" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M26.657 14.3431C25.2093 12.8954 23.2093 12 21.0001 12C18.791 12 16.791 12.8954 15.3433 14.3431" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M33.2216 33.2217L41.7069 41.707" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Finding posts</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Search with &#8984;K or /</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Week-by-week archive</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Filter by topic or tag</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Trending tags on the front page</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #FFB4B5">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Computer" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><rect x="19" y="32" width="10" height="9" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="5" y="8" width="38" height="24" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4"></rect><path d="M22 27H26" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 41L34 41" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>On your device</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Listen with your system voices</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Summarize with built-in AI</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Translate into 15 languages</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Nothing is sent to a server</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Bookmark" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M10 44C8.89543 44 8 43.1046 8 42V6C8 4.89543 8.89543 4 10 4H38C39.1046 4 40 4.89543 40 6V42C40 43.1046 39.1046 44 38 44H10Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M21 22V4H33V22L27 15.7273L21 22Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10 4H38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Your library</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Save posts for later</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Continue reading where you stopped</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Export or clear your data</span></li>
+          </ul>
+        </article>
+        <article class="group wide card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Theme" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M18 6C18 9.31371 20.6863 12 24 12C27.3137 12 30 9.31371 30 6H35.4545L42 15.8182L36.2727 20.7273V42H11.7273V20.7273L6 15.8182L12.5455 6H18Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Looks and comfort</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Four looks:</b> Glass, Brutal, Retro and Minimal</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Twelve themes,</b> light and dark</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>High contrast,</b> reduce motion and reduce transparency</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Text size,</b> spacing, width and justified text</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Rss" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M8 44L8 6C8 4.89543 8.89543 4 10 4H38C39.1046 4 40 4.89543 40 6V44L24 35.7273L8 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M23.9497 13.9497L23.9497 25.9497" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17.9497 19.9497L29.9497 19.9497" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Feeds</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>RSS of every post</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>A sitemap for search engines</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Every post has its own shareable page</span></li>
+          </ul>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="section container" aria-labelledby="keys-title">
+      <header class="section-head reveal">
+        <h2 id="keys-title">Made for the keyboard</h2>
+      </header>
+      <ul class="keys">
+        <li class="key card reveal"><kbd>&#8984;</kbd><kbd>K</kbd>Search posts</li>
+        <li class="key card reveal"><kbd>/</kbd>Search posts</li>
+        <li class="key card reveal"><kbd>,</kbd>Open settings</li>
+        <li class="key card reveal"><kbd>&uarr;</kbd><kbd>&darr;</kbd>Move through results</li>
+        <li class="key card reveal"><kbd>Esc</kbd>Close a dialog</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container narrow" id="faq" aria-labelledby="faq-title">
+      <header class="section-head reveal">
+        <h2 id="faq-title">Good to know</h2>
+      </header>
+      <div class="faq">
+        <details class="card reveal">
+          <summary>How often are there new posts?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>New technical posts arrive most days, and older weeks are being filled in so the archive covers the last two years at two or three posts a week.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Is it news?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>No. For news, read the <a href="/newsletter/">Newsletter</a>. The Blog only publishes technical pieces: how something works, or how to build, run, debug or secure it. A news event can be the starting point, never the subject.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Who writes it?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Posts are written with AI help under strict rules: deep research first, primary sources, code that is run, and every citation opened and checked. It can still be wrong, so every claim links to where it came from.</p>
+        </details>
+        <details class="card reveal">
+          <summary>What do you know about me?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Nothing. There are no accounts, no cookies and no analytics. Your settings, saved posts and reading history stay in your browser, and summaries and translations run on your device.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Can I follow it?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Yes. Use the RSS feed at <a href="https://blogs.promptuary.in/rss.xml">blogs.promptuary.in/rss.xml</a> in any feed reader.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing band -->
+    <section class="band band-cta" aria-labelledby="cta-title">
+      <div class="band-art" aria-hidden="true"><div class="cubes"></div><div class="cubes colour"></div></div>
+      <div class="container cta-band reveal">
+        <div>
+          <h2 id="cta-title">Pick a topic and go deep.</h2>
+          <p>Start with the newest post, or browse the archive week by week.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://blogs.promptuary.in" target="_blank" rel="noopener">Read the Blog <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href="/newsletter/">Explore the Newsletter</a>
+          <a class="btn btn-ghost" href="/markdown/">Explore Markdown</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Promptuary home"><img src="/favicon.svg" width="28" height="28" alt=""><span class="brand-word">Promptuary</span></a>
+        <p>The unified hub for AI skills, knowledge, and dev tools.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2>Apps</h2>
+          <ul>
+            <li><span class="fdot" style="--c: var(--pr-violet)"></span><a href="/markdown/">Markdown</a></li>
+            <li><span class="fdot" style="--c: var(--pr-magenta)"></span><a href="/draw/">Draw</a></li>
+            <li><span class="fdot" style="--c: var(--pr-amber)"></span><a href="/newsletter/">Newsletter</a></li>
+            <li><span class="fdot" style="--c: var(--pr-amber)"></span><a href="/blog/" aria-current="page">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open</h2>
+          <ul>
+            <li><a href="https://markdown.promptuary.in" target="_blank" rel="noopener">markdown.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://draw.promptuary.in" target="_blank" rel="noopener">draw.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://news.promptuary.in" target="_blank" rel="noopener">news.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://blogs.promptuary.in" target="_blank" rel="noopener">blogs.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="https://github.com/the-stranded-alien/promptuary">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/promptuary/">LinkedIn</a></li>
+            <li><a href="mailto:contact.promptuary@gmail.com">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="container footer-note">© <span data-year>2026</span> Promptuary. Free, private, and runs in your browser.</p>
+  </footer>
+</body>
+</html>

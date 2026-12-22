@@ -78,6 +78,31 @@
     var menuLink = event.target.closest('.menu a')
     if (menuLink && menu.hidePopover) menu.hidePopover()
   })
+  // ---- Apps dropdown: opens on hover, click, or Enter/Space; Escape and clicks outside close it ----
+  var appsMenu = document.querySelector('.apps-menu')
+  if (appsMenu) {
+    var appsBtn = appsMenu.querySelector('.apps-btn')
+    var hoverable = matchMedia('(hover: hover) and (pointer: fine)')
+    var closeTimer = 0
+    var setApps = function (open) {
+      clearTimeout(closeTimer)
+      appsMenu.classList.toggle('open', open)
+      appsBtn.setAttribute('aria-expanded', String(open))
+    }
+    appsBtn.addEventListener('click', function () { setApps(!appsMenu.classList.contains('open')) })
+    appsMenu.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && hoverable.matches) setApps(true) })
+    appsMenu.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || !hoverable.matches) return
+      closeTimer = setTimeout(function () { if (!appsMenu.contains(document.activeElement) || document.activeElement === appsBtn) setApps(false) }, 220)
+    })
+    appsMenu.addEventListener('focusout', function (e) { if (!appsMenu.contains(e.relatedTarget)) setApps(false) })
+    appsMenu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && appsMenu.classList.contains('open')) { setApps(false); appsBtn.focus() }
+      if (e.key === 'ArrowDown' && e.target === appsBtn) { e.preventDefault(); setApps(true); appsMenu.querySelector('.am-open').focus() }
+    })
+    document.addEventListener('pointerdown', function (e) { if (!appsMenu.contains(e.target)) setApps(false) })
+  }
+
   themeBtn.addEventListener('click', function () {
     var next = !isDark()
     swap(themeBtn, function () { applyTheme(next) })
