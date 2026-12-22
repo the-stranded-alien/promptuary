@@ -18,6 +18,7 @@ Every app has its own mark: the Promptuary cube in shades of the app's colour, w
 | Notes | amber | page | `brand/logos/notes.svg` |
 | Newsletter | amber | envelope | `brand/logos/newsletter.svg` |
 | Blog | amber | open book | `brand/logos/blog.svg` |
+| AI Frameworks (part of Learn) | amber | three layers | `brand/logos/ai-frameworks.svg` |
 | AI (planned) | violet | spark | `brand/logos/ai.svg` |
 | Learn (planned) | amber | graduation cap | `brand/logos/learn.svg` |
 

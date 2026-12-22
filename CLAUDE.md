@@ -33,6 +33,7 @@ Promptuary/
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
 ├── ai_vault/               ← Promptuary AI Vault (prompts, skills, commands), own repo
 ├── facet/                  ← Promptuary Newsletter (editions, reading list, composer), own repo
+├── ai-frame/               ← AI Frameworks course (part of Learn), own repo
 └── markdown/ notes/ todos/ tasks/ draw/ pdf/ blogs/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
 ```
 

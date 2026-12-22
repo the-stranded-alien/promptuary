@@ -35,6 +35,8 @@ export const APPS = {
   notes:      { facet: 'amber',   name: 'Notes',      ink: '<path fill="G" stroke="none" d="M428 358H550L632 440V640a28 28 0 0 1-28 28H428a28 28 0 0 1-28-28V386a28 28 0 0 1 28-28Z"/>', cut: '<path d="M456 510H576M456 584H536" stroke-width="36"/>' },
   newsletter: { facet: 'amber',   name: 'Newsletter', ink: '<rect x="352" y="396" width="320" height="236" rx="32" fill="G" stroke="none"/>', cut: '<path d="M368 432 512 540 656 432" stroke-width="36" fill="none"/>' },
   blog:       { facet: 'amber',   name: 'Blog',       ink: '<path fill="G" stroke="none" d="M496 436C462 402 408 390 352 396a10 10 0 0 0-10 10V612a10 10 0 0 0 10 10C408 618 462 628 496 660ZM528 436C562 402 616 390 672 396a10 10 0 0 1 10 10V612a10 10 0 0 1-10 10C616 618 562 628 528 660Z"/>' },
+  // The Learn section: each course in it is amber
+  'ai-frameworks': { facet: 'amber', name: 'AI Frameworks', ink: '<g fill="G" stroke="none"><path d="M512 336a22 22 0 0 1 10 2L676 415a14 14 0 0 1 0 25L522 517a22 22 0 0 1-20 0L348 440a14 14 0 0 1 0-25L502 338a22 22 0 0 1 10-2Z"/></g><path d="M364 514 512 588 660 514M364 602 512 676 660 602" stroke-width="42"/>' },
   // Planned: the two courses
   ai:         { facet: 'violet',  name: 'AI',         ink: '<path fill="G" stroke="none" d="M512 338C528 452 572 496 686 512 572 528 528 572 512 686 496 572 452 528 338 512 452 496 496 452 512 338Z"/>' },
   learn:      { facet: 'amber',   name: 'Learn',      ink: '<path fill="G" stroke="none" d="M512 372a14 14 0 0 1 6 1L700 453a10 10 0 0 1 0 18L518 551a14 14 0 0 1-12 0L324 471a10 10 0 0 1 0-18L506 373a14 14 0 0 1 6-1ZM420 548 500 583a30 30 0 0 0 24 0L604 548V612C604 660 420 660 420 612Z"/><path d="M684 480V596" stroke-width="28"/>' },

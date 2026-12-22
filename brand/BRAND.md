@@ -103,7 +103,7 @@ Re-run the check whenever you add a colour (see the `promptuary-ui` skill for th
 | Code, kbd, numbers in tables | **JetBrains Mono** | 13px; `font-variant-numeric: tabular-nums` for counters |
 | Eyebrows and micro tags | Inter | 600, 11–12px, UPPERCASE, tracking 0.08em, **never fainter than `--text-3`** |
 
-**One exception, the Newsletter only** (agreed 2026-12-22): stories, titles and long text there use a reading font, Newsreader by default, and readers can choose another in Settings. Controls and labels stay in Inter.
+**First exception, the Newsletter** (agreed 2026-12-22): stories, titles and long text there use a reading font, Newsreader by default, and readers can choose another in Settings. Controls and labels stay in Inter. **AI Frameworks** starts in Inter and JetBrains Mono, and readers can choose other fonts for the lessons and code (agreed 2026-12-23).
 
 Load fonts self-hosted (`@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono`, or `next/font`), so nothing calls Google at runtime. That keeps the privacy promise.
 
@@ -133,7 +133,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 
 **Hub site looks.** promptuary.in lets visitors switch between three looks (`<html data-style="glass | retro | brutal">`, each with light and dark): **Brutal** (the default: neubrutalism with 3px ink lines, flat facet fills, hard offset shadows), **Glass** (glassmorphism over the facet aurora) and **Retro** (retro-futurism: neon horizon, grid floor, mono labels). The site opens in light mode; dark is the visitor's choice. They are a hub-site feature and live in `website/styles/site.css`. Every look uses the same tokens, logo, icons and copy, and drops its decoration under high contrast, reduced motion and reduced transparency.
 
-**Avoid:** neumorphism (fails contrast), brutalism and neubrutalism outside the hub's opt-in Brutal look, skeuomorphism, heavy 3D on work surfaces, and dark-pattern urgency UI.
+**Avoid:** neumorphism (fails contrast), brutalism and neubrutalism outside the hub's opt-in Brutal look and AI Frameworks (agreed 2026-12-23), skeuomorphism, heavy 3D on work surfaces, and dark-pattern urgency UI.
 
 ---
 
@@ -187,6 +187,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | `notes/` | Notes | amber | notes.promptuary.in | Next.js 16 static export |
 | `facet/` | Newsletter (editions, reading list, composer) | amber | news.promptuary.in | Next.js 16 static export |
 | `blogs/` | Blog (technical posts) | amber | blogs.promptuary.in | React 19 + Vite, prerendered |
+| `ai-frame/` | AI Frameworks (part of Learn: Pydantic AI, LangChain, LangGraph, Temporal) | amber | ai-frameworks.promptuary.in | Static HTML + JS modules, no build; optional local FastAPI backend |
 | *(planned)* | AI (a course on AI) | violet | ai.promptuary.in | not started |
 | *(planned)* | Learn (software engineering, cloud, distributed systems, databases, AI, system design) | amber | learn.promptuary.in | not started |
 

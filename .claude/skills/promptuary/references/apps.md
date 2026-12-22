@@ -108,11 +108,17 @@ A focus timer with tasks. Its saved-value store and shared timer are the pattern
 - Lessons go out of date: each shows when it was last checked. Every fact has a source, as in the Blog.
 - AI exists in both. Learn links to the AI course for the depth and doesn't copy it.
 
+### AI Frameworks (amber, course, part of Learn)
+- Folder `ai-frame/`, address `ai-frameworks.promptuary.in`. It is the first Learn course. The broader AI course (`ai`) is a separate product.
+- It adopts the family look without React: the header, Settings, Help and search are plain modules in `web/static/shell.js`, and icons come from `tools/build-icons.mjs`.
+- Live since 2026-12-23. Only `web/static` is deployed. Still missing: offline lessons (service worker), a link from the hub. Its header is 2px taller because of the thick line.
+
 ## Agreed exceptions
 
 | App | Differs in | Why |
 |---|---|---|
 | Newsletter | reading fonts, outline icons, larger name | it's for reading (agreed 2026-12-22) |
+| AI Frameworks | neubrutalism; a choice of lesson and code fonts, size and spacing | asked for by the user (agreed 2026-12-23) |
 | Blog | four looks, 12 themes | part of its identity |
 | Hub | Brutal, Glass and Retro looks; the five-colour logo | it stands for all of them |
 | Draw | start-up size | the canvas library |
