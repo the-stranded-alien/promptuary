@@ -33,6 +33,8 @@
       root.classList.add('js')
       root.classList.toggle('dark', store.theme === 'dark')
       root.classList.toggle('high-contrast', matchMedia('(prefers-contrast: more)').matches)
+      // Arriving through an animated page change: the page is already in place, so skip its entrance.
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) root.classList.add('arrived') })
     })()
   </script>
   <script type="application/ld+json">
@@ -54,9 +56,9 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="backdrop" aria-hidden="true">
-    <div class="bg-glass"><span></span><span></span><span></span><span></span></div>
-    <div class="bg-retro"><div class="stars"></div><div class="floor"></div></div>
-    <div class="bg-brutal"></div>
+    <div class="bg-glass"><span></span><span></span><span></span><span></span><i class="glow"></i></div>
+    <div class="bg-retro"><div class="stars"></div><div class="stars twinkle"></div><i class="shoot"></i><i class="shoot s2"></i><div class="horizon"></div><div class="floor"></div><i class="glow"></i></div>
+    <div class="bg-brutal"><div class="shapes"><b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b><b class="sh s4"></b><b class="sh s5"></b><b class="sh s6"></b><b class="sh s7"></b></div></div>
   </div>
 
   <header class="nav">
@@ -70,6 +72,7 @@
         <a href="#everything">Every feature</a>
         <a href="#faq">FAQ</a>
         <a href="/markdown/">Markdown</a>
+        <a href="/newsletter/">Newsletter</a>
       </nav>
       <div class="nav-controls">
         <div class="look-switch" role="group" aria-label="Page look">
@@ -81,33 +84,52 @@
           <span class="when-light"><i class="i-icon ip ip-outline" data-icon="Moon" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
           <span class="when-dark"><i class="i-icon ip ip-outline" data-icon="SunOne" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 37C31.1797 37 37 31.1797 37 24C37 16.8203 31.1797 11 24 11C16.8203 11 11 16.8203 11 24C11 31.1797 16.8203 37 24 37Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M24 6C25.3807 6 26.5 4.88071 26.5 3.5C26.5 2.11929 25.3807 1 24 1C22.6193 1 21.5 2.11929 21.5 3.5C21.5 4.88071 22.6193 6 24 6Z" fill="#0a0b01"></path><path d="M38.5 12C39.8807 12 41 10.8807 41 9.5C41 8.11929 39.8807 7 38.5 7C37.1193 7 36 8.11929 36 9.5C36 10.8807 37.1193 12 38.5 12Z" fill="#0a0b01"></path><path d="M44.5 26.5C45.8807 26.5 47 25.3807 47 24C47 22.6193 45.8807 21.5 44.5 21.5C43.1193 21.5 42 22.6193 42 24C42 25.3807 43.1193 26.5 44.5 26.5Z" fill="#0a0b01"></path><path d="M38.5 41C39.8807 41 41 39.8807 41 38.5C41 37.1193 39.8807 36 38.5 36C37.1193 36 36 37.1193 36 38.5C36 39.8807 37.1193 41 38.5 41Z" fill="#0a0b01"></path><path d="M24 47C25.3807 47 26.5 45.8807 26.5 44.5C26.5 43.1193 25.3807 42 24 42C22.6193 42 21.5 43.1193 21.5 44.5C21.5 45.8807 22.6193 47 24 47Z" fill="#0a0b01"></path><path d="M9.5 41C10.8807 41 12 39.8807 12 38.5C12 37.1193 10.8807 36 9.5 36C8.11929 36 7 37.1193 7 38.5C7 39.8807 8.11929 41 9.5 41Z" fill="#0a0b01"></path><path d="M3.5 26.5C4.88071 26.5 6 25.3807 6 24C6 22.6193 4.88071 21.5 3.5 21.5C2.11929 21.5 1 22.6193 1 24C1 25.3807 2.11929 26.5 3.5 26.5Z" fill="#0a0b01"></path><path d="M9.5 12C10.8807 12 12 10.8807 12 9.5C12 8.11929 10.8807 7 9.5 7C8.11929 7 7 8.11929 7 9.5C7 10.8807 8.11929 12 9.5 12Z" fill="#0a0b01"></path></svg></i></span>
         </button>
+        <button type="button" class="icon-btn menu-btn" popovertarget="menu" aria-label="Menu" title="Menu"><i class="i-icon ip ip-outline" data-icon="HamburgerButton" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M7.94971 11.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.94971 23.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.94971 35.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>
       </div>
     </div>
   </header>
 
+  <!-- Phones and tablets: the same links, and the look switch when there's no room for it above -->
+  <nav class="menu" id="menu" popover aria-label="Menu">
+    <ul>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#everything">Every feature</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="/markdown/">Markdown</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+    </ul>
+    <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+    </div>
+  </nav>
+
   <main id="main">
     <!-- Hero -->
-    <section class="tp-hero container" aria-labelledby="page-title">
+    <section class="band band-hero" aria-labelledby="page-title">
+      <div class="band-art" aria-hidden="true"><div class="cubes"></div><div class="cubes colour"></div></div>
+      <div class="tp-hero container">
       <div class="hero-copy">
-        <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Promptuary</a><span aria-hidden="true">/</span><a href="/#tools">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Draw</span></nav>
-        <p class="pill reveal"><span class="dot" aria-hidden="true"></span>Available now · Free · Works offline</p>
-        <h1 class="reveal" id="page-title">Architecture diagrams that <span class="hl">stay on your device.</span></h1>
-        <p class="lead reveal">Promptuary Draw puts every official cloud icon, 128 templates, text to diagram, animation and presenting in your browser. No account, and your boards are never uploaded.</p>
-        <div class="cta reveal">
+        <nav class="crumbs rise" style="--n:0" aria-label="Breadcrumb"><a href="/">Promptuary</a><span aria-hidden="true">/</span><a href="/#tools">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Draw</span></nav>
+        <p class="pill rise" style="--n:0"><span class="dot" aria-hidden="true"></span>Available now</p>
+        <h1 id="page-title"><span class="w" style="--n:0"><span>Architecture</span></span> <span class="w" style="--n:1"><span>diagrams</span></span> <span class="w" style="--n:2"><span>that</span></span> <span class="hl">stay on your device.</span></h1>
+        <p class="lead rise" style="--n:3">Promptuary Draw puts every official cloud icon, 128 templates, text to diagram, animation and presenting in your browser. No account, and your boards are never uploaded.</p>
+        <div class="cta rise" style="--n:4">
           <a class="btn btn-primary" href="https://draw.promptuary.in" target="_blank" rel="noopener">Open Draw <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn btn-ghost" href="#everything">See every feature</a>
         </div>
-        <ul class="proof reveal">
+        <ul class="proof rise" style="--n:5">
           <li><i class="i-icon ip ip-two-tone" data-icon="Lock" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Boards stay in your browser</li>
           <li><i class="i-icon ip ip-two-tone" data-icon="Wifi" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i>Install it, use it offline</li>
           <li><i class="i-icon ip ip-two-tone" data-icon="User" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>No account</li>
         </ul>
       </div>
 
-      <div class="tp-visual reveal" aria-hidden="true">
+      <div class="tp-visual rise" style="--n:3" aria-hidden="true">
         <span class="sticker s1"><i class="i-icon ip ip-multi-color" data-icon="Search" data-size="16" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M21 38C30.3888 38 38 30.3888 38 21C38 11.6112 30.3888 4 21 4C11.6112 4 4 11.6112 4 21C4 30.3888 11.6112 38 21 38Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M26.657 14.3431C25.2093 12.8954 23.2093 12 21.0001 12C18.791 12 16.791 12.8954 15.3433 14.3431" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M33.2216 33.2217L41.7069 41.707" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>~6,000 icons</span>
         <span class="sticker s2"><i class="i-icon ip ip-multi-color" data-icon="PlayOne" data-size="16" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M15 24V11.8756L25.5 17.9378L36 24L25.5 30.0622L15 36.1244V24Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i>Animated flow</span>
-        <div class="mock mock-draw">
+        <div class="mock mock-draw" style="view-transition-name: vt-draw">
           <div class="mock-bar"><span></span><span></span><span></span><em>checkout-service.pdraw</em></div>
           <svg viewBox="0 0 340 170" role="presentation">
             <defs><marker id="h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="arrow-head"/></marker></defs>
@@ -125,11 +147,12 @@
           </svg>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- Numbers -->
     <section class="container" aria-label="Draw in numbers">
-      <ul class="stats">
+      <ul class="stats stats-up">
         <li class="stat card reveal" style="--fill: #FFB3D4"><b data-count="6000" data-suffix="+">6,000+</b><span>icons: AWS, Google Cloud, Azure, tech logos and more</span></li>
         <li class="stat card reveal" style="--fill: #FFD98A"><b data-count="128">128</b><span>templates, from cloud architecture to interviews</span></li>
         <li class="stat card reveal" style="--fill: #9FE3D3"><b data-count="137">137</b><span>core shapes in one consistent family</span></li>
@@ -140,7 +163,6 @@
     <!-- Highlights -->
     <section class="section container" id="highlights" aria-labelledby="highlights-title">
       <header class="section-head reveal">
-        <p class="eyebrow">Highlights</p>
         <h2 id="highlights-title">From a blank board to a live walkthrough</h2>
         <p>Start from text or a template, find any icon in a keystroke, then animate the flow and present it.</p>
       </header>
@@ -245,9 +267,9 @@
     </section>
 
     <!-- Every feature -->
-    <section class="section container" id="everything" aria-labelledby="everything-title">
+    <section class="band band-ink section" id="everything" aria-labelledby="everything-title">
+      <div class="container">
       <header class="section-head reveal">
-        <p class="eyebrow">Every feature</p>
         <h2 id="everything-title">Everything Draw can do</h2>
         <p>The whole toolbox, free, in your browser.</p>
       </header>
@@ -336,8 +358,8 @@
           </ul>
         </article>
 
-        <article class="group card reveal" style="--fill: #9FE3D3">
-          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CheckCorrect" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><g clip-path="url(#icon-21e40aae286b69da)"><path d="M42 20V39C42 40.6569 40.6569 42 39 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6H30" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 20L26 28L41 7" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g><defs><clipPath id="icon-21e40aae286b69da"><rect width="48" height="48" fill="#0a0b03"></rect></clipPath></defs></svg></i></span>
+        <article class="group full card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CheckCorrect" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><g clip-path="url(#icon-619101e4286b69da)"><path d="M42 20V39C42 40.6569 40.6569 42 39 42H9C7.34315 42 6 40.6569 6 39V9C6 7.34315 7.34315 6 9 6H30" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16 20L26 28L41 7" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></g><defs><clipPath id="icon-619101e4286b69da"><rect width="48" height="48" fill="#0a0b03"></rect></clipPath></defs></svg></i></span>
           <h3>Review and safety</h3>
           <ul>
             <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Architecture review with one-click fixes</span></li>
@@ -347,12 +369,12 @@
           </ul>
         </article>
       </div>
+      </div>
     </section>
 
     <!-- Keyboard -->
-    <section class="container" aria-labelledby="keys-title">
+    <section class="section container" aria-labelledby="keys-title">
       <header class="section-head reveal">
-        <p class="eyebrow">Fast keys</p>
         <h2 id="keys-title">Made for the keyboard</h2>
       </header>
       <ul class="keys">
@@ -368,7 +390,6 @@
     <!-- Promises -->
     <section class="section container" aria-labelledby="promise-title">
       <header class="section-head reveal">
-        <p class="eyebrow">Private by design</p>
         <h2 id="promise-title">Your boards stay yours</h2>
       </header>
       <div class="bento three">
@@ -393,7 +414,6 @@
     <!-- FAQ -->
     <section class="section container narrow" id="faq" aria-labelledby="faq-title">
       <header class="section-head reveal">
-        <p class="eyebrow">Questions</p>
         <h2 id="faq-title">Good to know</h2>
       </header>
       <div class="faq">
@@ -416,16 +436,18 @@
       </div>
     </section>
 
-    <!-- Closing CTA -->
-    <section class="section container">
-      <div class="cta-band card reveal">
+    <!-- Closing band -->
+    <section class="band band-cta" aria-labelledby="cta-title">
+      <div class="band-art" aria-hidden="true"><div class="cubes"></div><div class="cubes colour"></div></div>
+      <div class="container cta-band reveal">
         <div>
-          <h2>Draw your next system now.</h2>
+          <h2 id="cta-title">Draw your next system now.</h2>
           <p>Open the app and start from text, a template or a blank board.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://draw.promptuary.in" target="_blank" rel="noopener">Open Draw <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a>
           <a class="btn btn-ghost" href="/markdown/">Explore Markdown</a>
+          <a class="btn btn-ghost" href="/newsletter/">Explore the Newsletter</a>
         </div>
       </div>
     </section>
@@ -443,13 +465,15 @@
           <ul>
             <li><span class="fdot" style="--c: var(--pr-violet)"></span><a href="/markdown/">Markdown</a></li>
             <li><span class="fdot" style="--c: var(--pr-magenta)"></span><a href="/draw/" aria-current="page">Draw</a></li>
+            <li><span class="fdot" style="--c: var(--pr-amber)"></span><a href="/newsletter/">Newsletter</a></li>
           </ul>
         </div>
         <div>
-          <h2>Open the app</h2>
+          <h2>Open</h2>
           <ul>
             <li><a href="https://markdown.promptuary.in" target="_blank" rel="noopener">markdown.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a href="https://draw.promptuary.in" target="_blank" rel="noopener">draw.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://news.promptuary.in" target="_blank" rel="noopener">news.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
         <div>
