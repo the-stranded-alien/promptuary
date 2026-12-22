@@ -16,7 +16,7 @@ Contents: [Where things go](#where-things-go) · [Names](#names) · [Writing saf
 | Downloaded pages and code | Cache Storage | the service worker's alone. Never user data |
 | Cookies | none | |
 
-localStorage holds about 5 MB for the whole site and freezes the page while writing. An app that keeps user work there (Notes, Tasks, AI Vault today) moves it to IndexedDB **when it grows past small text**, not just to match. Notes should move, because long notes with images will fill it. Tasks and AI Vault can stay: their data is small.
+localStorage holds about 5 MB for the whole site and freezes the page while writing. An app that keeps user work there (Notes, Tasks, AI Vault today) moves it to IndexedDB **when it grows past small text**, not just to match. All three can stay for now: they hold only text. Notes moves if it ever gets images. Show the real limit in Storage (`notes/src/lib/notes.ts`, `spaceUsed`), as `estimate()` reports gigabytes that localStorage can't use.
 
 ## Names
 

@@ -16,7 +16,8 @@ Copy from here, then adapt.
 | On-device AI | `markdown/src/onDeviceAi.js` |
 | CI with browser tests | `pdf/.github/workflows/` |
 | Browser tests in TypeScript with axe | `ai_vault/`, `pdf/` |
-| One small browser check | `notes/e2e/check.mjs`, `tasks/e2e/check.mjs` |
+| One small browser check, covering everything in level 2 | `notes/e2e/check.mjs` |
+| Settings, Help, ⌘K, What's new, theme and offline in a small Next.js app | `notes/src/components/`, `notes/src/lib/look.ts`, `pwa.ts`, `notes/scripts/offline.mjs` |
 | Keeping the last build's files | `markdown/scripts/keep-previous-assets.mjs` |
 | Migrations and crash recovery | `draw/` (`pdrawFormat`, workspace database) |
 
@@ -26,8 +27,8 @@ The same small changes in every app, best done as one short round:
 
 1. The tab says "Promptuary …" → the app's name only.
 2. All share one favicon → its own logo, in the header and install icons too.
-3. `og:site_name` is missing in Markdown, Draw, PDF, Todos, Tasks and Notes.
-4. Header ends with Settings, then Help. Only Markdown does today.
+3. `og:site_name` is missing in Markdown, Draw, PDF, Todos and Tasks.
+4. Header ends with Settings, then Help. Only Markdown and Notes do today.
 5. Mark at 28px, and the name in the app's colour.
 
 The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
@@ -43,21 +44,17 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 | AI Vault | 2, small library | 780px, order differs | yes | yes | yes | all |
 | PDF | 2 except backup | order differs | yes | yes | **no** | all |
 | Blog | 1 not finished | 880px, own style | **no** | search | not needed | **build and posts only** |
-| Notes | 1 not finished | one page | **no** | **no** | yes | lint, tests, browser |
-| Tasks | 1 not finished | one page | **no** | **no** | **no** | lint, tests, browser |
+| Notes | 2 (0.3.0) | full | yes | yes | yes | all |
+| Tasks | 1 not finished | one page | **no** | **no** | **no** | lint, tests, build |
 
 ## App by app
 
-Order of work: **Notes, Tasks, Blog**, then Draw, PDF, Todos, AI Vault, Newsletter, Markdown. The first three are furthest from the family.
+Order of work: **Tasks, Blog**, then Draw, PDF, Todos, AI Vault, Newsletter, Markdown. The first two are furthest from the family. Notes was first, and is done.
 
-### Notes (amber, tool)
-1. Settings as the standard dialog: Appearance, Storage, Versions, About. Shortcuts move to Help.
-2. Service worker and install. It says it works in your browser, but a reload offline fails.
-3. Move notes from `notes-list` and `notes-content-<id>` to IndexedDB, with the old keys kept. Images fill localStorage quickly.
-4. Storage panel, Keep my data.
-5. ⌘K palette that finds notes, `?` shortcuts, Help, What's new.
-6. Known bug: typing the instant after New note can lose the first letter, as the editor gets focus a moment late.
-7. Later: Sepia, tags or folders, pinned notes, version history, AI (summarise, fix writing, title), Open in Markdown.
+### Notes (amber, tool): brought up to level 2 in 0.3.0
+Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for Tasks and other small apps.**
+1. Notes stay in localStorage on purpose: text only, about 5 MB, and it saves instantly when the tab closes. Move them to IndexedDB only together with images.
+2. Later: Sepia, tags or folders, pinned notes, version history, AI (summarise, fix writing, title), Open in Markdown.
 
 ### Tasks (coral, tool): a focus timer with tasks
 1. Standard Settings, and no Save button: changes apply at once.

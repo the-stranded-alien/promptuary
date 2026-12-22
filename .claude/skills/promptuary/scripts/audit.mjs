@@ -50,7 +50,8 @@ function audit([key, app]) {
   // ---- Identity
   const head = [has(/<title>/), 'src/app/layout.tsx', 'app/layout.tsx', 'lib/taxonomy.ts'].filter(Boolean).map((f) => read(join(dir, f))).join('\n')
   const titles = [...head.matchAll(/<title>([^<]+)<\/title>|title:\s*(?:\{[^}]*default:\s*)?["'`]([^"'`]+)["'`]|SITE_NAME\s*=\s*["']([^"']+)/g)].map((m) => m[1] || m[2] || m[3])
-  const branded = titles.filter((t) => /promptuary/i.test(t))
+  const plain = titles.filter((t) => !t.includes(': ')) // “Promptuary Notes: what it does” is usually the link preview's title
+  const branded = (plain.length ? plain : titles).filter((t) => /promptuary/i.test(t))
   add('Identity', `tab title is “${app.name}”, without Promptuary`, titles.length ? !branded.length : null, titles.length ? titles.slice(0, 2).join(' | ') : 'title not found: check in a browser')
   const mark = strip(read(join(ROOT, app.logo)))
   const icons = ['public/favicon.svg', 'app/icon.svg', 'src/app/icon.svg'].filter((f) => existsSync(join(dir, f)))
@@ -73,10 +74,10 @@ function audit([key, app]) {
 
   // ---- Shell
   const settings = code.filter(([f]) => /settings/i.test(f)).map(([, t]) => t).join('\n')
-  const sections = ['Appearance', 'Features', 'Storage', 'About', 'Versions'].filter((s) => !new RegExp(`(label|title)[:=]\\s*["']${s}["']`).test(settings))
+  const sections = ['Appearance', 'Storage', 'Versions', 'About'].filter((s) => !new RegExp(`(label|title)[:=]\\s*["']${s}["']`).test(settings))
   add('Shell', 'the standard Settings sections', !sections.length, sections.length ? `missing: ${sections.join(', ')}` : '')
-  seen('Shell', 'command palette or search (⌘K)', /CommandPalette|metaKey[^\n]*["']k["']|["']k["'][^\n]*metaKey/i)
-  const keys = code.find(([f]) => /shortcuts/i.test(basename(f)))?.[0] || has(/Shortcuts(Dialog|Sheet|Modal)|(label|title):\s*["'](Keyboard )?[Ss]hortcuts["']/)
+  seen('Shell', 'command palette or search (⌘K)', /CommandPalette|<Palette|metaKey[^\n]*["']k["']|["']k["'][^\n]*metaKey/i)
+  const keys = code.find(([f]) => /shortcuts/i.test(basename(f)))?.[0] || has(/Shortcuts(Dialog|Sheet|Modal)|const SHORTCUTS\b|(label|title):\s*["'](Keyboard )?[Ss]hortcuts["']/)
   add('Shell', 'shortcuts listed in the app', !!keys, keys || 'not found')
   seen('Shell', 'link to the other apps', /https:\/\/promptuary\.in/)
 
@@ -85,7 +86,7 @@ function audit([key, app]) {
   add('Data', 'Undo after a delete', content && !undo ? null : !!undo, undo || 'not found')
   seen('Data', 'back up and restore', /createBackup|makeBackup|exportBackup|readBackup|restoreBackup|backup\.zip/i)
   seen('Data', 'asks to keep storage', /storage\??\.persist\b|\.persist\?\.\(/)
-  seen('Data', 'shows storage used', /storage\??\.estimate|\.estimate\?\.\(/)
+  seen('Data', 'shows storage used', /spaceUsed|storage\??\.estimate|\.estimate\?\.\(/)
   seen('Data', 'stays in step between tabs', /BroadcastChannel|addEventListener\(["']storage["']/)
 
   // ---- Browser and AI

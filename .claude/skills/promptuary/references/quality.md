@@ -109,6 +109,9 @@ New dependencies need a reason: size, licence, last release, and whether fifty l
 
 ## Known traps
 
+- Next.js writes the page's `<title>` again a moment after loading, over one set by the app. `notes/src/components/NotesApp.tsx` puts it back.
+- Editors such as TipTap focus a frame late, so the first letters typed after "New" are lost. Focus the editor's element directly in a layout effect.
+- A dialog that gives focus back in `useEffect` takes it from whatever opened next. Use a layout effect (`useModal` in `notes/src/components/ui.tsx`).
 - ESLint doesn't notice a JSX tag that was never imported. The page goes blank. The browser check catches it.
 - A hook's dependency list that names a `const` declared further down also blanks the page.
 - Playwright's `fill()` makes no undo history. Type keys to test ⌘Z. In headless Chrome ⌘Z may not reach the browser's own undo.
