@@ -16,7 +16,7 @@ Style: **editorial minimal** (brand §6). Facet: **amber** (Knowledge), with vio
   - links `#581CF9`;
   - amber accents: text `#8A5300`, fills `#FEAA02` with `#13111F` text.
 - **The prism:** a single 4px top rule on the card, as a bulletproof fallback colour `#581CF9` + `background-image: linear-gradient(90deg,#581CF9,#EB2C87,#F75153,#FEAA02)`.
-- **Header:** logo PNG (hosted, 32px tall, `alt="Promptuary"`) + "Promptuary Dispatch" (or the newsletter's final name; ask the user), and the issue number and date in meta grey.
+- **Header:** logo PNG (hosted, 32px tall, `alt="Promptuary"`) + "Newsletter" (its full name is Promptuary Newsletter), and the issue number and date in meta grey.
 - **Buttons:** bulletproof `<a>` inside a `<td>` with `bgcolor`, padding 12px 20px, radius 8px, bold 15px.
 - **Dark mode:** add `<meta name="color-scheme" content="light dark">`. Logo on a transparent background with a light outline variant. Avoid pure-white images, and test in Apple Mail and Gmail dark.
 - Images: `width` attributes, `alt` text, never text baked into images. Max total size 100KB so Gmail doesn't clip it.
@@ -36,7 +36,9 @@ Style: **editorial minimal** (brand §6). Facet: **amber** (Knowledge), with vio
 
 Same as the brand: plain, specific, generous, no hype. Use "you" and "I/we" naturally. Never use fake urgency. Every claim about privacy has to be true for that app.
 
-## Newsletter app (if building one)
+## Newsletter app
+
+It exists: `facet/` (Promptuary Newsletter, at news.promptuary.in; the folder keeps its old name). Its Compose page exports this email from an edition (`facet/lib/email.ts`), so change the template there.
 
 Treat it as a Promptuary app: use `promptuary-new-app`, the amber facet, and ECharts for subscriber and open stats (`promptuary-charts`). Store subscriber data only where the user has explicitly chosen a provider. Never collect more than an email address. Double opt-in.
 

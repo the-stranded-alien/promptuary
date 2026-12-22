@@ -31,7 +31,7 @@ Promptuary/
 ├── .claude/skills/         ← promptuary-* skills (below)
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
 ├── ai_vault/               ← Promptuary AI Vault (prompts, skills, commands), own repo
-├── facet/                  ← Promptuary Newsletter (editions, reading list, composer; called Facet before 2.0), own repo
+├── facet/                  ← Promptuary Newsletter (editions, reading list, composer), own repo
 └── markdown/ notes/ todos/ tasks/ draw/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
 ```
 

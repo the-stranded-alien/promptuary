@@ -102,6 +102,8 @@ Re-run the check whenever you add a colour (see the `promptuary-ui` skill for th
 | Code, kbd, numbers in tables | **JetBrains Mono** | 13px; `font-variant-numeric: tabular-nums` for counters |
 | Eyebrows and micro tags | Inter | 600, 11–12px, UPPERCASE, tracking 0.08em, **never fainter than `--text-3`** |
 
+**One exception, the Newsletter only** (agreed 2026-12-22): stories, titles and long text there use a reading font, Newsreader by default, and readers can choose another in Settings. Controls and labels stay in Inter.
+
 Load fonts self-hosted (`@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono`, or `next/font`), so nothing calls Google at runtime. That keeps the privacy promise.
 
 Scale: 11 · 12 · 13 · 14 · 16 · 20 · 24 · 32 · 44 · 60 · 76.
@@ -179,8 +181,8 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | `tasks/` | Tasks (Pomodoro) | coral | tasks.guptasahil.in | Next.js 15, lucide |
 | `draw/` | Draw (diagramming) | magenta | draw.promptuary.in | Next.js 16 + Excalidraw, IconPark |
 | `website/` (in the root repo) | Promptuary hub site | violet | promptuary.in | Static HTML + CSS, no build (Glass / Retro / Brutal looks) |
-| *(planned)* `newsletter/` | Newsletter | amber | TBD | see `promptuary-email` skill |
-| *(planned)* | AI Vault (prompts, skills, agent instructions) | violet | TBD | not started |
+| `facet/` | Newsletter (editions, reading list, composer) | amber | news.promptuary.in | Next.js 16 static export, IconPark |
+| `ai_vault/` | AI Vault (prompts, skills, commands, workflows, evals) | violet | vault.guptasahil.in (moving to vault.promptuary.in) | Next.js 16 static export, IconPark |
 | *(planned)* | Lessons | amber | TBD | not started |
 
 **Domains:** the hub is `promptuary.in`. Apps will move to `<app>.promptuary.in` subdomains, one repo each, each migrated only when asked (with an export/import notice on the old `*.guptasahil.in` address, since browser data doesn't follow a domain change). The facet assignments are the brand's recommendation. Existing apps adopt them only when someone asks to migrate that app.
