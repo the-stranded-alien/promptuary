@@ -17,6 +17,13 @@
 /todos/
 /tasks/
 /draw/
+/blogs/
+/pdf/
+/ai_vault/
+/facet/
+
+# Local pictures, not part of the site or the brand
+/assets/linkedin/
 
 # Local and machine files
 .DS_Store

@@ -11,14 +11,14 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 
 | Project | Folder | Facet | Address | State | Repo |
 |---|---|---|---|---|---|
-| **Hub website** | `website/` | violet | promptuary.in | **Live.** Home, `/markdown/`, `/draw/`; Brutal, Glass (liquid glass) and Retro looks | root repo `promptuary` |
+| **Hub website** | `website/` | violet | promptuary.in | **Live.** Home, `/markdown/`, `/draw/`, `/newsletter/`; Brutal, Glass (liquid glass) and Retro looks | root repo `promptuary` |
 | **Markdown** | `markdown/` | violet | markdown.promptuary.in | **Live, 4.6.** Brand migrated, 0 audit issues, 197 tests | `promptuary-markdown` |
 | **Draw** | `draw/` | magenta | draw.promptuary.in | **Live, 1.0.0-rc.1.** Brand migrated, e2e + visual + axe tests | `promptuary-draw` |
-| **AI Vault** (today "Prompts") | `Prompts/` | violet | vault.guptasahil.in | Working Next.js site with 96 resources (39 prompts, 26 commands, 17 skills, 8 workflows, 6 evals). Not on the brand; no tests | `prompts` |
+| **AI Vault** | `ai_vault/` | violet | vault.guptasahil.in | **1.0.0 built 2026-12-12, not yet deployed.** Brand migrated, search, favourites, notes, 27 unit + 7 browser tests | `prompts` |
 | **Todos** | `todos/` | teal | todos.guptasahil.in | Most mature unmigrated app: 9.3k lines, 16 test files, IconPark already, 18 batches done (trash, repeats, reminders, board, Pomodoro, share links, on-device AI). Original repo `todos` | copy, no git here |
 | **Tasks** (Pomodoro) | `tasks/` | coral | tasks.guptasahil.in | Small Next.js timer app (1.6k lines), lucide icons, no tests | copy, no git here |
 | **Notes** | `notes/` | amber | notes.guptasahil.in | Small Next.js + TipTap editor (690 lines), lucide, no tests, default README | copy, no git here |
-| **Newsletter** | — | amber | TBD | Not started. `promptuary-email` skill is ready | — |
+| **Newsletter** (called Facet before 2.0) | `facet/` | amber | news.promptuary.in | **2.0.1 live since 2026-12-22**, published twice a day by a Claude scheduled task. Every version from 1.1 to 2.0 in `facet/PLAN.md` is released. An edition for every day since 1 November, views, archive, reading list, notes, Compose with email export, stats, print and PDF, offline; 159 unit + 53 browser tests. Sending email is not set up yet | `promptuary-facet` |
 | **Lessons** | — | amber | TBD | Not started | — |
 
 **Shared foundation (done):** `brand/` (tokens, Tailwind bridge, ECharts theme, motion presets, IconPark wrapper, components registry), `docs/ENGINEERING.md`, `docs/UI-LIBRARIES.md`, 8 `promptuary-*` skills, 18 reviewed community skills, and the Design System page.
@@ -65,7 +65,7 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 
 The tagline promises AI skills first, and AI Vault is the product that delivers it. It already works and has content.
 
-- [ ] Rename the folder to `vault/` and the product to **Promptuary AI Vault**; new repo `promptuary-vault`; domain **vault.promptuary.in**; violet facet.
+- [x] Rename the folder (to `ai_vault/`) and the product to **Promptuary AI Vault**. Still to do: new repo `promptuary-vault`; domain **vault.promptuary.in**; violet facet.
 - [ ] Brand migration with the `promptuary-ui` checklist: tokens, IconPark wrapper, bundled fonts, light/dark/high contrast, axe in every theme, 390px.
 - [ ] Content model: keep `config/resources.json` + `resources/` as the source; add schema validation in CI so a bad entry can't break the build.
 - [ ] Features that make it a tool, not just a list: search across everything, copy with one click, **favourites and personal notes stored locally**, "Use in Claude / ChatGPT" copy formats, filter by type and tag, and a "what's new" list.
@@ -83,7 +83,9 @@ The tagline promises AI skills first, and AI Vault is the product that delivers 
 
 ### Phase 3: Knowledge: Newsletter and Lessons (M each)
 
-- [ ] **Newsletter:** pick the service (D5); build the signup on the hub (amber accent, double opt-in, "One email a month. Unsubscribe anytime."); write issue #1 with the `promptuary-email` template (what Promptuary is, Markdown and Draw tour, what's next). Add an archive at `/newsletter/` so issues are readable on the web.
+- [x] **The Newsletter's site and composer** (`facet/`): editions on the web with an archive, RSS, reading list and notes on the device, and Compose, which exports each edition as JSON and as `promptuary-email` HTML.
+- [x] **The Newsletter, on the hub:** available now on the home page, with a page at `/newsletter/`.
+- [ ] **The Newsletter, by email:** pick the service (D5); build the signup (amber accent, double opt-in) and decide how often it goes out; put the service's unsubscribe tag in the exported email.
 - [ ] **Lessons:** start with 5 short lessons on the hub (D6), each built around a real workflow with the tools: writing prompts in Markdown, drawing an architecture in Draw, using AI Vault skills, private on-device AI, planning a week in Todos. Link them from the tool pages.
 
 ### Phase 4: Retire or fold the leftovers (S each)

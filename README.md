@@ -15,8 +15,8 @@ Small, private, fast tools that run in your browser, plus a hub site and a newsl
 | Todos | [`todos/`](todos/) | 🟢 teal | <https://todos.guptasahil.in> |
 | Tasks (Pomodoro) | [`tasks/`](tasks/) | 🔴 coral | <https://tasks.guptasahil.in> |
 | Draw: diagrams and whiteboards | [`draw/`](draw/) | 🩷 magenta | <https://draw.guptasahil.in> |
-| Hub website | [`website/`](website/) | 🟣 violet | <https://promptuary.in> (coming soon) |
-| Newsletter | *planned* | 🟡 amber | |
+| Hub website | [`website/`](website/) | 🟣 violet | <https://promptuary.in> |
+| Newsletter | [`facet/`](facet/) | 🟡 amber | <https://news.promptuary.in> |
 
 Each product is its own git repository and deploys to GitHub Pages on its own. This root repo holds only the brand system, the skills and the hub `website/`. The `.gitignore` is an allow-list, so app folders are never tracked here. Apps will move to `<app>.promptuary.in` one at a time.
 
