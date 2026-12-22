@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" data-facet="teal" data-style="brutal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promptuary Todos: a private to-do list that plans your day</title>
+  <meta name="description" content="A private to-do list that runs in your browser. Type tasks in plain words, plan your day, set reminders and work offline. Free, no account.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFF4DE">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Promptuary">
+  <meta property="og:title" content="Promptuary Todos">
+  <meta property="og:description" content="Type it, plan it, finish it. A private to-do list in your browser.">
+  <meta property="og:url" content="https://promptuary.in/todos/">
+  <meta property="og:image" content="https://promptuary.in/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://promptuary.in/todos/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/promptuary.css">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>
+    // Apply the saved look and theme before first paint (no flash).
+    (function () {
+      var root = document.documentElement
+      var looks = ['glass', 'retro', 'brutal']
+      var store = {}
+      try { store.look = localStorage.getItem('promptuary:look'); store.theme = localStorage.getItem('promptuary:theme') } catch (e) {}
+      var fromUrl = new URLSearchParams(location.search).get('look')
+      var look = looks.indexOf(fromUrl) > -1 ? fromUrl : looks.indexOf(store.look) > -1 ? store.look : 'brutal'
+      root.dataset.style = look
+      root.classList.add('js')
+      root.classList.toggle('dark', store.theme === 'dark')
+      root.classList.toggle('high-contrast', matchMedia('(prefers-contrast: more)').matches)
+      // Arriving through an animated page change: the page is already in place, so skip its entrance.
+      addEventListener('pagereveal', function (e) { if (e.viewTransition) root.classList.add('arrived') })
+    })()
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Promptuary Todos",
+    "url": "https://todos.promptuary.in/",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Any (web browser)",
+    "isAccessibleForFree": true,
+    "description": "A private to-do list that runs in your browser. Type tasks in plain words, plan your day, set reminders and work offline. Free, no account.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Promptuary",
+      "url": "https://promptuary.in/"
+    }
+  }
+  </script>
+  <script src="/scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-glass"><span></span><span></span><span></span><span></span><i class="glow"></i></div>
+    <div class="bg-retro"><div class="stars"></div><div class="stars twinkle"></div><i class="shoot"></i><i class="shoot s2"></i><div class="horizon"></div><div class="floor"></div><i class="glow"></i></div>
+    <div class="bg-brutal"><div class="shapes"><b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b><b class="sh s4"></b><b class="sh s5"></b><b class="sh s6"></b><b class="sh s7"></b></div></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="/" aria-label="Promptuary home">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span class="brand-word">Promptuary</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <div class="apps-menu">
+          <button type="button" class="apps-btn" aria-expanded="false" aria-controls="apps-panel">Apps <i class="i-icon ip ip-outline" data-icon="Down" data-size="16" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>
+          <div class="apps-panel" id="apps-panel">
+            <ul class="am-list">
+            <li class="am-row" data-facet="violet">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Write" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M5.32497 43.4996L13.81 43.4998L44.9227 12.3871L36.4374 3.90186L5.32471 35.0146L5.32497 43.4996Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M27.9521 12.3872L36.4374 20.8725" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://markdown.promptuary.in" target="_blank" rel="noopener"><b>Markdown</b><span>Write, read and present Markdown</span><em>markdown.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/markdown/">About<span class="sr-only"> Markdown</span></a>
+            </li>
+            <li class="am-row" data-facet="magenta">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Platte" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.9601 44 26.3359 35.136 30 31C33.1264 27.4709 44 29.0856 44 24C44 12.9543 35.0457 4 24 4C12.9543 4 4 12.9543 4 24C4 35.0457 12.9543 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M28 17C29.6569 17 31 15.6569 31 14C31 12.3431 29.6569 11 28 11C26.3431 11 25 12.3431 25 14C25 15.6569 26.3431 17 28 17Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M16 21C17.6569 21 19 19.6569 19 18C19 16.3431 17.6569 15 16 15C14.3431 15 13 16.3431 13 18C13 19.6569 14.3431 21 16 21Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path><path d="M17 34C18.6569 34 20 32.6569 20 31C20 29.3431 18.6569 28 17 28C15.3431 28 14 29.3431 14 31C14 32.6569 15.3431 34 17 34Z" fill="#0a0b04" stroke="#0a0b03" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://draw.promptuary.in" target="_blank" rel="noopener"><b>Draw</b><span>Diagrams, sketches and whiteboards</span><em>draw.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/draw/">About<span class="sr-only"> Draw</span></a>
+            </li>
+            <li class="am-row" data-facet="amber">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Mail" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M4 39H44V24V9H24H4V24V39Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M4 9L24 24L44 9" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 9H4V24" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M44 24V9H24" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://news.promptuary.in" target="_blank" rel="noopener"><b>Newsletter</b><span>Engineering and AI reading, every day</span><em>news.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/newsletter/">About<span class="sr-only"> Newsletter</span></a>
+            </li>
+            <li class="am-row" data-facet="amber">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="BookOpen" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M5 7H16C20.4183 7 24 10.5817 24 15V42C24 38.6863 21.3137 36 18 36H5V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M43 7H32C27.5817 7 24 10.5817 24 15V42C24 38.6863 26.6863 36 30 36H43V7Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://blogs.promptuary.in" target="_blank" rel="noopener"><b>Blog</b><span>Technical deep dives with sources</span><em>blogs.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/blog/">About<span class="sr-only"> Blog</span></a>
+            </li>
+            <li class="am-row" data-facet="teal">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="FilePdf" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M10 4H30L40 14V42C40 43.1046 39.1046 44 38 44H10C8.89543 44 8 43.1046 8 42V6C8 4.89543 8.89543 4 10 4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M18 18H30V25.9917L18.0083 26L18 18Z" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 18V34" stroke="#0a0b03" stroke-width="4" stroke-linecap="round"></path></svg></i></span>
+              <a class="am-open" href="https://pdf.promptuary.in" target="_blank" rel="noopener"><b>PDF</b><span>Merge, compress, sign and lock files</span><em>pdf.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/pdf/">About<span class="sr-only"> PDF</span></a>
+            </li>
+            <li class="am-row" data-facet="teal">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="ListCheckbox" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M20 24H44H20Z" fill="#0a0b02"></path><path d="M20 24H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 38H44H20Z" fill="#0a0b02"></path><path d="M20 38H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 10H44H20Z" fill="#0a0b02"></path><path d="M20 10H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="4" y="34" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><rect x="4" y="20" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><rect x="4" y="6" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect></svg></i></span>
+              <a class="am-open" href="https://todos.promptuary.in" target="_blank" rel="noopener"><b>Todos</b><span>Plan your day and get it done</span><em>todos.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/todos/" aria-current="page">About<span class="sr-only"> Todos</span></a>
+            </li>
+            <li class="am-row" data-facet="coral">
+              <span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="Timer" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="28" r="16" fill="#0a0b02" stroke="#0a0b01" stroke-width="4"></circle><path d="M28 4L20 4" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 4V12" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M35 16L38 13" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 28V22" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 28H18" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+              <a class="am-open" href="https://tasks.promptuary.in" target="_blank" rel="noopener"><b>Tasks</b><span>A focus timer with a task list</span><em>tasks.promptuary.in <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="12" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></em><span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="am-page" href="/tasks/">About<span class="sr-only"> Tasks</span></a>
+            </li>
+            <li>
+              <a class="am-all" href="/#planned"><span class="am-icon"><i class="i-icon ip ip-multi-color" data-icon="AllApplication" data-size="22" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 48 48" fill="none"><path d="M18 6H8C6.89543 6 6 6.89543 6 8V18C6 19.1046 6.89543 20 8 20H18C19.1046 20 20 19.1046 20 18V8C20 6.89543 19.1046 6 18 6Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M18 28H8C6.89543 28 6 28.8954 6 30V40C6 41.1046 6.89543 42 8 42H18C19.1046 42 20 41.1046 20 40V30C20 28.8954 19.1046 28 18 28Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M40 6H30C28.8954 6 28 6.89543 28 8V18C28 19.1046 28.8954 20 30 20H40C41.1046 20 42 19.1046 42 18V8C42 6.89543 41.1046 6 40 6Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M40 28H30C28.8954 28 28 28.8954 28 30V40C28 41.1046 28.8954 42 30 42H40C41.1046 42 42 41.1046 42 40V30C42 28.8954 41.1046 28 40 28Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span><span><b>More on the way</b><span>See the three apps planned next</span></span></a>
+            </li>
+            </ul>
+          </div>
+        </div>
+        <a href="#highlights">Highlights</a>
+        <a href="#everything">Every feature</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+        </div>
+        <button type="button" class="icon-btn theme-btn" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <span class="when-light"><i class="i-icon ip ip-outline" data-icon="Moon" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M28.0527 4.41085C22.5828 5.83695 18.5455 10.8106 18.5455 16.7273C18.5455 23.7564 24.2436 29.4545 31.2727 29.4545C37.1894 29.4545 42.1631 25.4172 43.5891 19.9473C43.8585 21.256 44 22.6115 44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C25.3885 4 26.744 4.14149 28.0527 4.41085Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path></svg></i></span>
+          <span class="when-dark"><i class="i-icon ip ip-outline" data-icon="SunOne" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 37C31.1797 37 37 31.1797 37 24C37 16.8203 31.1797 11 24 11C16.8203 11 11 16.8203 11 24C11 31.1797 16.8203 37 24 37Z" fill="none" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M24 6C25.3807 6 26.5 4.88071 26.5 3.5C26.5 2.11929 25.3807 1 24 1C22.6193 1 21.5 2.11929 21.5 3.5C21.5 4.88071 22.6193 6 24 6Z" fill="#0a0b01"></path><path d="M38.5 12C39.8807 12 41 10.8807 41 9.5C41 8.11929 39.8807 7 38.5 7C37.1193 7 36 8.11929 36 9.5C36 10.8807 37.1193 12 38.5 12Z" fill="#0a0b01"></path><path d="M44.5 26.5C45.8807 26.5 47 25.3807 47 24C47 22.6193 45.8807 21.5 44.5 21.5C43.1193 21.5 42 22.6193 42 24C42 25.3807 43.1193 26.5 44.5 26.5Z" fill="#0a0b01"></path><path d="M38.5 41C39.8807 41 41 39.8807 41 38.5C41 37.1193 39.8807 36 38.5 36C37.1193 36 36 37.1193 36 38.5C36 39.8807 37.1193 41 38.5 41Z" fill="#0a0b01"></path><path d="M24 47C25.3807 47 26.5 45.8807 26.5 44.5C26.5 43.1193 25.3807 42 24 42C22.6193 42 21.5 43.1193 21.5 44.5C21.5 45.8807 22.6193 47 24 47Z" fill="#0a0b01"></path><path d="M9.5 41C10.8807 41 12 39.8807 12 38.5C12 37.1193 10.8807 36 9.5 36C8.11929 36 7 37.1193 7 38.5C7 39.8807 8.11929 41 9.5 41Z" fill="#0a0b01"></path><path d="M3.5 26.5C4.88071 26.5 6 25.3807 6 24C6 22.6193 4.88071 21.5 3.5 21.5C2.11929 21.5 1 22.6193 1 24C1 25.3807 2.11929 26.5 3.5 26.5Z" fill="#0a0b01"></path><path d="M9.5 12C10.8807 12 12 10.8807 12 9.5C12 8.11929 10.8807 7 9.5 7C8.11929 7 7 8.11929 7 9.5C7 10.8807 8.11929 12 9.5 12Z" fill="#0a0b01"></path></svg></i></span>
+        </button>
+        <button type="button" class="icon-btn menu-btn" popovertarget="menu" aria-label="Menu" title="Menu"><i class="i-icon ip ip-outline" data-icon="HamburgerButton" data-size="20" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M7.94971 11.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.94971 23.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M7.94971 35.9497H39.9497" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Phones and tablets: the same links, and the look switch when there's no room for it above -->
+  <nav class="menu" id="menu" popover aria-label="Menu">
+    <ul>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#everything">Every feature</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <p class="menu-label" id="menu-apps">Apps</p>
+    <ul class="menu-apps" aria-labelledby="menu-apps">
+        <li data-facet="violet"><a href="/markdown/">Markdown</a><a class="mm-open" href="https://markdown.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Markdown</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="magenta"><a href="/draw/">Draw</a><a class="mm-open" href="https://draw.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Draw</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="amber"><a href="/newsletter/">Newsletter</a><a class="mm-open" href="https://news.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Newsletter</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="amber"><a href="/blog/">Blog</a><a class="mm-open" href="https://blogs.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Blog</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="teal"><a href="/pdf/">PDF</a><a class="mm-open" href="https://pdf.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> PDF</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="teal"><a href="/todos/" aria-current="page">Todos</a><a class="mm-open" href="https://todos.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Todos</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+        <li data-facet="coral"><a href="/tasks/">Tasks</a><a class="mm-open" href="https://tasks.promptuary.in" target="_blank" rel="noopener">Open<span class="sr-only"> (opens in a new tab)</span><span class="sr-only"> Tasks</span> <i class="i-icon ip ip-outline" data-icon="ShareThree" data-size="14" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M42 38V42L6 42L6 38" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 6L40 16L30 26" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 16C20 16 6 19 6 32" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a></li>
+    </ul>
+    <div class="look-switch" role="group" aria-label="Page look">
+          <button type="button" data-look="brutal" aria-pressed="true">Brutal</button>
+          <button type="button" data-look="glass" aria-pressed="false">Glass</button>
+          <button type="button" data-look="retro" aria-pressed="false">Retro</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="band band-hero" aria-labelledby="page-title">
+      <div class="band-art" aria-hidden="true"><div class="cubes"></div><div class="cubes colour"></div></div>
+      <div class="tp-hero container">
+      <div class="hero-copy">
+        <nav class="crumbs rise" style="--n:0" aria-label="Breadcrumb"><a href="/">Promptuary</a><span aria-hidden="true">/</span><a href="/#apps">Apps</a><span aria-hidden="true">/</span><span aria-current="page">Todos</span></nav>
+        <p class="pill rise" style="--n:0"><span class="dot" aria-hidden="true"></span>Just launched</p>
+        <h1 id="page-title"><span class="w" style="--n:0"><span>Type</span></span> <span class="w" style="--n:1"><span>it,</span></span> <span class="w" style="--n:2"><span>plan</span></span> <span class="w" style="--n:3"><span>it,</span></span> <span class="hl">finish it.</span></h1>
+        <p class="lead rise" style="--n:3">A to-do list that understands plain words, helps you plan a realistic day, and keeps every task on your own device.</p>
+        <div class="cta rise" style="--n:4">
+          <a class="btn btn-primary" href="https://todos.promptuary.in" target="_blank" rel="noopener">Open Todos <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href="#everything">See every feature</a>
+        </div>
+        <ul class="proof rise" style="--n:5">
+          <li><i class="i-icon ip ip-two-tone" data-icon="Lock" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><rect x="6" y="22" width="36" height="22" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><path d="M14 22V14C14 8.47715 18.4772 4 24 4C29.5228 4 34 8.47715 34 14V22" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 30V36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Tasks stay on your device</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="Wifi" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M4 18.9653C4.5888 18.4073 5.19522 17.8786 5.8174 17.3792C17.0371 8.37423 33.3821 8.90292 44 18.9653" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 25.799C30.268 18.067 17.732 18.067 10 25.799" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 32.3137C27.5817 27.8954 20.4183 27.8954 16 32.3137" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M24 40C25.3807 40 26.5 38.8807 26.5 37.5C26.5 36.1193 25.3807 35 24 35C22.6193 35 21.5 36.1193 21.5 37.5C21.5 38.8807 22.6193 40 24 40Z" fill="#0a0b01"></path></svg></i>Works offline</li>
+          <li><i class="i-icon ip ip-two-tone" data-icon="User" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="12" r="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M42 44C42 34.0589 33.9411 26 24 26C14.0589 26 6 34.0589 6 44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>No account</li>
+        </ul>
+      </div>
+
+      <div class="tp-visual rise" style="--n:3" aria-hidden="true">
+        <div class="mock mock-todo" data-demo="todos" style="view-transition-name: vt-todos">
+            <div class="mock-bar"><span></span><span></span><span></span><em>My day</em></div>
+            <div class="td-add nw-in" style="--n:0">Call the bank tomorrow 4:30pm #finance p3<em>Add</em></div>
+            <div class="td-list">
+              <div class="td-row nw-in done" style="--n:1; --c: var(--pr-teal)"><i></i><b>Review the launch checklist</b><span>45m</span></div>
+              <div class="td-row nw-in" style="--n:2; --c: var(--pr-coral)"><i></i><b>Write the release notes</b><span>9:30</span><span>1h</span></div>
+              <div class="td-row nw-in" style="--n:3; --c: var(--pr-amber)"><i></i><b>Send invoice to the studio</b><span>Due today</span></div>
+              <div class="td-row nw-in" style="--n:4; --c: var(--pr-teal)"><i></i><b>Water the plants</b><span>Every 3 days</span></div>
+            </div>
+            <div class="td-bar nw-in" style="--n:5"><span>Planned 3h 15m of 6h</span><i></i></div>
+          </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="container" aria-label="Todos in numbers">
+      <ul class="stats stats-up">
+        <li class="stat card reveal" style="--fill: #FFD98A"><b data-count="14">14</b><span>themes, plus high contrast</span></li>
+        <li class="stat card reveal" style="--fill: #E4DBFF"><b data-count="30">30</b><span>days to get a deleted task back</span></li>
+        <li class="stat card reveal" style="--fill: #9FE3D3"><b data-count="4">4</b><span>ways to see your tasks: list, board, calendar and My day</span></li>
+        <li class="stat card reveal" style="--fill: #FFB4B5"><b data-count="0">0</b><span>accounts, uploads or trackers</span></li>
+      </ul>
+    </section>
+
+    <!-- Highlights -->
+    <section class="section container" id="highlights" aria-labelledby="highlights-title">
+      <header class="section-head reveal">
+        <h2 id="highlights-title">From a thought to done</h2>
+        <p>Adding a task takes one line. Deciding what to do today takes a minute.</p>
+      </header>
+
+      <div class="spots">
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Write" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M5.32497 43.4996L13.81 43.4998L44.9227 12.3871L36.4374 3.90186L5.32471 35.0146L5.32497 43.4996Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M27.9521 12.3872L36.4374 20.8725" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Type it the way you&#39;d say it</h3>
+            <p>Write &ldquo;Call the bank tomorrow 4:30pm&rdquo; and the date and time are set for you. Repeats, priorities, projects and tags work the same way.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Dates like friday, in 2 weeks or end of month</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Repeats like &ldquo;every weekday&rdquo; or &ldquo;monthly on the 15th&rdquo;</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Labels under the box show what was understood</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Dictate a task in Chrome, Edge or Safari</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock mock-todo">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Quick add</em></div>
+              <div class="td-add">Team lunch every month on the last friday<em>Add</em></div>
+              <div class="td-list"><div class="bl-tools"><span class="on">Monthly</span><span>Last Friday</span></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CalendarThirty" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M4 14H44" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><line x1="4" y1="11" x2="4" y2="23" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></line><line x1="44" y1="11" x2="44" y2="23" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></line><path fill-rule="evenodd" clip-rule="evenodd" d="M28 22V36H36V22H28Z" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 22H20V36H12" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 29H14" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Plan a day that fits</h3>
+            <p>My day suggests what&#39;s overdue, due soon or important. Add estimates and it tells you when you&#39;ve planned more than you have time for.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Drag tasks onto a timeline</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>A warning when your day is too full</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Yesterday&#39;s unfinished tasks, one click to move</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Compare your estimates with the time you spent</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock mock-todo">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Timeline</em></div>
+              <div class="td-time"><span>9:00</span><b style="--c: var(--pr-coral)">Write the release notes</b><span>10:00</span><b style="--c: var(--pr-teal)">Review the launch checklist</b><span>11:00</span><b style="--c: var(--pr-amber)">Send invoice to the studio</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="spot">
+          <div class="spot-copy reveal">
+            <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="TargetTwo" data-size="28" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 48 48" fill="none"><path d="M24 41C33.39 41 41 33.39 41 24C41 14.61 33.39 7 24 7C14.61 7 7 14.61 7 24C7 33.39 14.61 41 24 41Z" stroke="#0a0b01" stroke-width="4" stroke-miterlimit="2" stroke-linejoin="round"></path><path d="M24 32C28.42 32 32 28.42 32 24C32 19.58 28.42 16 24 16C19.58 16 16 19.58 16 24C16 28.42 19.58 32 24 32Z" stroke="#0a0b01" stroke-width="4" stroke-miterlimit="2" stroke-linejoin="round"></path><path d="M4 24H44" stroke="#0a0b01" stroke-width="4" stroke-miterlimit="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 4V44" stroke="#0a0b01" stroke-width="4" stroke-miterlimit="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+            <h3>Then do one thing at a time</h3>
+            <p>Focus mode shows a single task, most important first, with a 25-minute timer beside it. Press Done and the next one appears.</p>
+            <ul class="feats">
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Time tracking for each task</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Breaks after every session, longer after four</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Your screen stays awake while you focus</li>
+              <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>Finished sessions are counted in Stats</li>
+            </ul>
+          </div>
+          <div class="spot-art card reveal" aria-hidden="true">
+            <div class="mock mock-todo">
+              <div class="mock-bar"><span></span><span></span><span></span><em>Focus mode</em></div>
+              <div class="tm-side"><div class="tm-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="72"/><circle class="on" cx="80" cy="80" r="72" pathLength="100" stroke-dasharray="96 100" transform="rotate(-90 80 80)"/></svg><b>24:10</b><small>Write the release notes</small></div><span class="pf-go">Done</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="band band-lilac section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2 id="how-title">A calmer way through the day</h2>
+          <p>No setup. Open it and type.</p>
+        </header>
+        <ol class="steps">
+          <li class="step card reveal"><b>1</b><h3>Get it out of your head</h3><p>Press N, type the task, press Enter. Sort it out later.</p></li>
+          <li class="step card reveal"><b>2</b><h3>Pick today&#39;s list</h3><p>Open My day and choose from the suggestions, or drag tasks onto the timeline.</p></li>
+          <li class="step card reveal"><b>3</b><h3>Work through it</h3><p>Tick tasks off, or press F to see one at a time.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Every feature -->
+    <section class="band band-ink section" id="everything" aria-labelledby="everything-title">
+      <div class="container">
+      <header class="section-head reveal">
+        <h2 id="everything-title">Everything in Todos</h2>
+        <p>All of it is free, and none of it needs an account.</p>
+      </header>
+
+      <div class="groups">
+        <article class="group wide card reveal" style="--fill: #9FE3D3">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="ListCheckbox" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M20 24H44H20Z" fill="#0a0b02"></path><path d="M20 24H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 38H44H20Z" fill="#0a0b02"></path><path d="M20 38H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M20 10H44H20Z" fill="#0a0b02"></path><path d="M20 10H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><rect x="4" y="34" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><rect x="4" y="20" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect><rect x="4" y="6" width="8" height="8" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></rect></svg></i></span>
+          <h3>Your tasks</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Subtasks</b> and notes with Markdown</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Repeats</b> from the due date or after you finish</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Projects,</b> tags and three priorities</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Smart lists</b> that fill themselves from your rules</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Bulk changes</b> to several tasks at once</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>History</b> of every change to a task</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #FFD98A">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="CalendarThirty" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="2" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M4 14H44" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><line x1="4" y1="11" x2="4" y2="23" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></line><line x1="44" y1="11" x2="44" y2="23" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></line><path fill-rule="evenodd" clip-rule="evenodd" d="M28 22V36H36V22H28Z" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 22H20V36H12" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 29H14" stroke="#0a0b03" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Ways to see them</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Today, Upcoming and All tasks</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Board with columns you can drag between</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Calendar by month</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Stats on what you finished</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Remind" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M24 4C16.268 4 10 10.268 10 18V38H38V18C38 10.268 31.732 4 24 4Z" fill="#0a0b02"></path><path d="M10 38V18C10 10.268 16.268 4 24 4C31.732 4 38 10.268 38 18V38M4 38H44" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M24 44C26.7614 44 29 41.7614 29 39V38H19V39C19 41.7614 21.2386 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Reminders</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>A notification with Done and Snooze</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Missed ones listed when you return</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Add to your calendar for a real alarm</span></li>
+          </ul>
+        </article>
+        <article class="group wide card reveal" style="--fill: #FFB4B5">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Undo" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M11.2721 36.7279C14.5294 39.9853 19.0294 42 24 42C33.9411 42 42 33.9411 42 24C42 14.0589 33.9411 6 24 6C19.0294 6 14.5294 8.01472 11.2721 11.2721C9.61407 12.9301 6 17 6 17" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 9V17H14" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Safe by design</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Undo and redo</b> for every change</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Trash</b> that keeps tasks for 30 days</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Backup</b> to a file, and restore anywhere</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Offline</b> after the first visit</span></li>
+          </ul>
+        </article>
+        <article class="group wide card reveal" style="--fill: #FFB3D4">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="ShareTwo" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M26 4L44 22L26 39V28C12 28 6 43 6 43C6 26 11 15 26 15V4Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>Share and move</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Share a list</b> in a link, with nothing uploaded</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Import</b> Markdown checklists and todo.txt</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Export</b> to Markdown, todo.txt or a calendar</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span><b>Install it</b> as an app on your phone or computer</span></li>
+          </ul>
+        </article>
+        <article class="group card reveal" style="--fill: #E4DBFF">
+          <span class="tile-icon"><i class="i-icon ip ip-multi-color" data-icon="Magic" data-size="26" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 48 48" fill="none"><path d="M20.1005 8.1005L24.3431 12.3431M30 4V10V4ZM39.8995 8.1005L35.6569 12.3431L39.8995 8.1005ZM44 18H38H44ZM39.8995 27.8995L35.6569 23.6569L39.8995 27.8995ZM30 32V26V32ZM20.1005 27.8995L24.3431 23.6569L20.1005 27.8995ZM16 18H22H16Z" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29.5856 18.4143L5.54395 42.4559" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></span>
+          <h3>On-device AI</h3>
+          <ul>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Break a task into steps</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Uses the AI built into Chrome</span></li>
+            <li><i class="i-icon ip ip-two-tone" data-icon="CheckOne" data-size="14" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 48 48" fill="none"><path d="M24 44C29.5228 44 34.5228 41.7614 38.1421 38.1421C41.7614 34.5228 44 29.5228 44 24C44 18.4772 41.7614 13.4772 38.1421 9.85786C34.5228 6.23858 29.5228 4 24 4C18.4772 4 13.4772 6.23858 9.85786 9.85786C6.23858 13.4772 4 18.4772 4 24C4 29.5228 6.23858 34.5228 9.85786 38.1421C13.4772 41.7614 18.4772 44 24 44Z" fill="#0a0b02" stroke="#0a0b01" stroke-width="4" stroke-linejoin="round"></path><path d="M16 24L22 30L34 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span>Can be turned off in Settings</span></li>
+          </ul>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- Keyboard -->
+    <section class="section container" aria-labelledby="keys-title">
+      <header class="section-head reveal">
+        <h2 id="keys-title">Made for the keyboard</h2>
+      </header>
+      <ul class="keys">
+        <li class="key card reveal"><kbd>N</kbd>Add a task</li>
+        <li class="key card reveal"><kbd>/</kbd>Search</li>
+        <li class="key card reveal"><kbd>F</kbd>Focus mode</li>
+        <li class="key card reveal"><kbd>Space</kbd>Complete a task</li>
+        <li class="key card reveal"><kbd>&#8984;</kbd><kbd>K</kbd>Open the command palette</li>
+        <li class="key card reveal"><kbd>&#8984;</kbd><kbd>Z</kbd>Undo</li>
+        <li class="key card reveal"><kbd>?</kbd>Show every shortcut</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container narrow" id="faq" aria-labelledby="faq-title">
+      <header class="section-head reveal">
+        <h2 id="faq-title">Good to know</h2>
+      </header>
+      <div class="faq">
+        <details class="card reveal">
+          <summary>Where are my tasks stored?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>In your browser, on your device. There&#39;s no server and no account, so nobody else can see them. Download a backup now and then, or before you clear your browser&#39;s data.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Can I use it on my phone and my computer?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Yes, but each device keeps its own list, because nothing goes through a server. To move your tasks, download a backup on one device and restore it on the other.</p>
+        </details>
+        <details class="card reveal">
+          <summary>Will reminders reach me when it&#39;s closed?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Not from the browser. Reminders that came due while Todos was closed are listed when you open it. For an alarm that always rings, add the task to your calendar.</p>
+        </details>
+        <details class="card reveal">
+          <summary>How does sharing work without a server?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>The tasks travel inside the link itself. Anyone with the link can read them and add them to their own Todos.</p>
+        </details>
+        <details class="card reveal">
+          <summary>How is it different from Tasks?<i class="i-icon ip ip-outline" data-icon="Down" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M36 18L24 30L12 18" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></summary>
+          <p>Todos is for organising everything you need to do. <a href="/tasks/">Tasks</a> is a simple focus timer with a short list beside it.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing band -->
+    <section class="band band-cta" aria-labelledby="cta-title">
+      <div class="band-art" aria-hidden="true"><div class="cubes"></div><div class="cubes colour"></div></div>
+      <div class="container cta-band reveal">
+        <div>
+          <h2 id="cta-title">What&#39;s on your list?</h2>
+          <p>Open Todos and type the first thing that comes to mind.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://todos.promptuary.in" target="_blank" rel="noopener">Open Todos <i class="i-icon ip ip-outline" data-icon="ArrowRight" data-size="18" data-theme="outline" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M41.9999 24H5.99994" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 12L42 24L30 36" stroke="#0a0b01" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></i><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href="/tasks/">Explore Tasks</a>
+          <a class="btn btn-ghost" href="/markdown/">Explore Markdown</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Promptuary home"><img src="/favicon.svg" width="28" height="28" alt=""><span class="brand-word">Promptuary</span></a>
+        <p>The unified hub for AI skills, knowledge, and dev tools.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2>Apps</h2>
+          <ul>
+            <li><span class="fdot" style="--c: var(--pr-violet)"></span><a href="/markdown/">Markdown</a></li>
+            <li><span class="fdot" style="--c: var(--pr-magenta)"></span><a href="/draw/">Draw</a></li>
+            <li><span class="fdot" style="--c: var(--pr-amber)"></span><a href="/newsletter/">Newsletter</a></li>
+            <li><span class="fdot" style="--c: var(--pr-amber)"></span><a href="/blog/">Blog</a></li>
+            <li><span class="fdot" style="--c: var(--pr-teal)"></span><a href="/pdf/">PDF</a></li>
+            <li><span class="fdot" style="--c: var(--pr-teal)"></span><a href="/todos/" aria-current="page">Todos</a></li>
+            <li><span class="fdot" style="--c: var(--pr-coral)"></span><a href="/tasks/">Tasks</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open</h2>
+          <ul>
+            <li><a href="https://markdown.promptuary.in" target="_blank" rel="noopener">markdown.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://draw.promptuary.in" target="_blank" rel="noopener">draw.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://news.promptuary.in" target="_blank" rel="noopener">news.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://blogs.promptuary.in" target="_blank" rel="noopener">blogs.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://pdf.promptuary.in" target="_blank" rel="noopener">pdf.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://todos.promptuary.in" target="_blank" rel="noopener">todos.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://tasks.promptuary.in" target="_blank" rel="noopener">tasks.promptuary.in<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="https://github.com/the-stranded-alien/promptuary">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/promptuary/">LinkedIn</a></li>
+            <li><a href="mailto:contact.promptuary@gmail.com">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="container footer-note">© <span data-year>2026</span> Promptuary. Free, private, and runs in your browser.</p>
+  </footer>
+</body>
+</html>

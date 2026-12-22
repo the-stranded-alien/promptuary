@@ -11,14 +11,14 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 
 | Project | Folder | Facet | Address | State | Repo |
 |---|---|---|---|---|---|
-| **Hub website** | `website/` | violet | promptuary.in | **Live.** Home, `/markdown/`, `/draw/`, `/newsletter/`, `/blog/`, `/pdf/`; Brutal, Glass (liquid glass) and Retro looks | root repo `promptuary` |
+| **Hub website** | `website/` | violet | promptuary.in | **Live.** Home, `/markdown/`, `/draw/`, `/newsletter/`, `/blog/`, `/pdf/`, `/todos/`, `/tasks/`; Brutal, Glass (liquid glass) and Retro looks | root repo `promptuary` |
 | **Markdown** | `markdown/` | violet | markdown.promptuary.in | **Live, 4.6.** Brand migrated, 0 audit issues, 197 tests | `promptuary-markdown` |
 | **Draw** | `draw/` | magenta | draw.promptuary.in | **Live, 1.0.0-rc.1.** Brand migrated, e2e + visual + axe tests | `promptuary-draw` |
 | **Blog** | `blogs/` | amber | blogs.promptuary.in | **Live, 2.1.0, launched 2026-12-22.** Technical posts only; 4 looks × 12 themes, on-device listen/summarize/translate; daily cloud task adds 1–2 researched posts | `promptuary-blogs` |
 | **PDF** | `pdf/` | teal | pdf.promptuary.in | **Live, 1.1, launched 2026-12-22.** Thirteen PDF, image and document tools that run in the browser | `promptuary-pdf` |
 | **AI Vault** | `ai_vault/` | violet | vault.guptasahil.in | **1.0.0 built 2026-12-12, not yet deployed.** Brand migrated, search, favourites, notes, 27 unit + 7 browser tests | `prompts` |
-| **Todos** | `todos/` | teal | todos.guptasahil.in | Most mature unmigrated app: 9.3k lines, 16 test files, IconPark already, 18 batches done (trash, repeats, reminders, board, Pomodoro, share links, on-device AI). Original repo `todos` | copy, no git here |
-| **Tasks** (Pomodoro) | `tasks/` | coral | tasks.guptasahil.in | Small Next.js timer app (1.6k lines), lucide icons, no tests | copy, no git here |
+| **Todos** | `todos/` | teal | todos.promptuary.in | **Live since 2026-12-22,** brand not migrated yet. Most mature unmigrated app: 9.3k lines, 16 test files, IconPark already, 18 batches done (trash, repeats, reminders, board, Pomodoro, share links, on-device AI). Original repo `todos` | `promptuary-todos` |
+| **Tasks** (Pomodoro) | `tasks/` | coral | tasks.promptuary.in | **Live since 2026-12-22,** brand not migrated yet. Small Next.js timer app (1.6k lines), lucide icons, no tests | `promptuary-tasks` |
 | **Notes** | `notes/` | amber | notes.guptasahil.in | Small Next.js + TipTap editor (690 lines), lucide, no tests, default README | copy, no git here |
 | **Newsletter** | `facet/` | amber | news.promptuary.in | **2.0.1 live since 2026-12-22**, published twice a day by a Claude scheduled task. Every version from 1.1 to 2.0 in `facet/PLAN.md` is released. An edition for every day since 1 November, views, archive, reading list, notes, Compose with email export, stats, print and PDF, offline; 159 unit + 53 browser tests. Sending email is not set up yet | `promptuary-facet` |
 | **Lessons** | — | amber | TBD | Not started | — |

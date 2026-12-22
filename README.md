@@ -12,8 +12,8 @@ Small, private, fast tools that run in your browser, plus a hub site and a newsl
 |---|---|---|---|
 | ReadMe: Markdown reader, editor and presenter | [`readme/`](readme/) | 🟣 violet | <https://readme.guptasahil.in> |
 | Notes | [`notes/`](notes/) | 🟡 amber | <https://notes.guptasahil.in> |
-| Todos | [`todos/`](todos/) | 🟢 teal | <https://todos.guptasahil.in> |
-| Tasks (Pomodoro) | [`tasks/`](tasks/) | 🔴 coral | <https://tasks.guptasahil.in> |
+| Todos | [`todos/`](todos/) | 🟢 teal | <https://todos.promptuary.in> |
+| Tasks (Pomodoro) | [`tasks/`](tasks/) | 🔴 coral | <https://tasks.promptuary.in> |
 | Draw: diagrams and whiteboards | [`draw/`](draw/) | 🩷 magenta | <https://draw.guptasahil.in> |
 | Hub website | [`website/`](website/) | 🟣 violet | <https://promptuary.in> |
 | Newsletter | [`facet/`](facet/) | 🟡 amber | <https://news.promptuary.in> |
