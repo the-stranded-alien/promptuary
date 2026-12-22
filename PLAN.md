@@ -21,7 +21,8 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 | **Tasks** (Pomodoro) | `tasks/` | coral | tasks.promptuary.in | **Live since 2026-12-22,** on brand (0.2.0). Small Next.js timer app, IconPark, unit tests and a real-Chrome check (`npm run check`) | `promptuary-tasks` |
 | **Notes** | `notes/` | amber | [notes.promptuary.in](https://notes.promptuary.in) | **Live, on the brand, 0.2.0** (2026-12-22). Search, Undo, backup, 10 unit tests + real-Chrome checks | `promptuary-notes` |
 | **Newsletter** | `facet/` | amber | news.promptuary.in | **2.0.1 live since 2026-12-22**, published twice a day by a Claude scheduled task. Every version from 1.1 to 2.0 in `facet/PLAN.md` is released. An edition for every day since 1 November, views, archive, reading list, notes, Compose with email export, stats, print and PDF, offline; 159 unit + 53 browser tests. Sending email is not set up yet | `promptuary-facet` |
-| **Lessons** | — | amber | TBD | Not started | — |
+| **AI** (course) | — | violet | ai.promptuary.in | Planned: a static course on AI | — |
+| **Learn** (course) | — | amber | learn.promptuary.in | Planned: a static course on software engineering, cloud, distributed systems, databases, AI and system design | — |
 
 **Shared foundation (done):** `brand/` (tokens, Tailwind bridge, ECharts theme, motion presets, IconPark wrapper, components registry), `docs/ENGINEERING.md`, `docs/UI-LIBRARIES.md`, 8 `promptuary-*` skills, 18 reviewed community skills, and the Design System page.
 
@@ -48,7 +49,7 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 | **D3** | Todos' facet | If D2 is accepted, move Todos to **coral (Focus)** and keep teal free for future dev utilities. | Teal is "Dev tools"; a to-do app is a focus tool. |
 | **D4** | Old-domain data for Todos and AI Vault | Keep the old `*.guptasahil.in` sites alive for a while with a banner and an **Export** button, then a static "moved" page. | Browser data belongs to the old address. You waived this for Markdown and Draw; Todos is the app most likely to hold real personal data. |
 | **D5** | Newsletter sending service | **Buttondown** or **Resend** (skill available) with double opt-in; the signup form is the only server touchpoint on the site. | Keeps the "no server" promise for the tools while making the newsletter possible. |
-| **D6** | Lessons format | Start as **static pages on the hub** (`/lessons/…`) written in Markdown, before deciding whether it needs its own app. | Lowest effort; good for SEO; reuses the website looks. |
+| **D6** | Lessons format | **Decided 2026-12-22: two courses on their own addresses,** ai.promptuary.in and learn.promptuary.in, both static. Earlier suggestion: start as **static pages on the hub** (`/lessons/…`) written in Markdown, before deciding whether it needs its own app. | Lowest effort; good for SEO; reuses the website looks. |
 | **D7** | Draw 1.0.0 final | Promote **rc.1 → 1.0.0** after a week of real use with no data-loss bugs. | rc.1 has been live since the domain move. |
 
 ---
@@ -83,12 +84,12 @@ The tagline promises AI skills first, and AI Vault is the product that delivers 
 - [ ] Domain move to **todos.promptuary.in** with the old-address export banner (D4).
 - [ ] New repo `promptuary-todos`, CI gate, release notes, website card and `/todos/` page.
 
-### Phase 3: Knowledge: Newsletter and Lessons (M each)
+### Phase 3: Knowledge: Newsletter and the two courses (M each)
 
 - [x] **The Newsletter's site and composer** (`facet/`): editions on the web with an archive, RSS, reading list and notes on the device, and Compose, which exports each edition as JSON and as `promptuary-email` HTML.
 - [x] **The Newsletter, on the hub:** available now on the home page, with a page at `/newsletter/`.
 - [ ] **The Newsletter, by email:** pick the service (D5); build the signup (amber accent, double opt-in) and decide how often it goes out; put the service's unsubscribe tag in the exported email.
-- [ ] **Lessons:** start with 5 short lessons on the hub (D6), each built around a real workflow with the tools: writing prompts in Markdown, drawing an architecture in Draw, using AI Vault skills, private on-device AI, planning a week in Todos. Link them from the tool pages.
+- [ ] **Courses:** AI at ai.promptuary.in and Learn at learn.promptuary.in (D6). Agree an outline for each, then start with five lessons, including real workflows with the apps: writing prompts in Markdown, drawing an architecture in Draw, using AI Vault. Link them from the app pages.
 
 ### Phase 4: Retire or fold the leftovers (S each)
 

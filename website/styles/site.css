@@ -535,7 +535,7 @@ h1 {
 [data-style="brutal"] .plan:hover { transform: translate(-3px, -3px); }
 [data-style="brutal"] .plan .badge { background: #fff; transform: rotate(-2deg); }
 .dark[data-style="brutal"] .plan { border-color: var(--ink-line); box-shadow: 6px 6px 0 #000; }
-.dark[data-style="brutal"] .plan .tile-icon { background: #fff; border-color: #13111F; box-shadow: 3px 3px 0 #13111F; }
+.dark[data-style="brutal"] .plan .tile-icon { background: #fff; border-color: #13111F; box-shadow: 3px 3px 0 #13111F; --ip-mc-stroke: #13111F; }
 .dark[data-style="brutal"] .plan .badge { border-color: #13111F; color: #13111F; }
 
 /* ---------- FAQ ---------- */
@@ -1244,10 +1244,11 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
    Roadmap, the idea, steps, headlines
    ========================================================================== */
 .planned { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-.plan { grid-column: span 2; min-height: 210px; padding: 26px; }
+.plan { grid-column: span 3; min-height: 210px; padding: 26px; }
 .plan h3 { font-size: 26px; font-weight: var(--h-weight); margin-top: auto; }
 .plan p { font-size: 16px; }
-@media (max-width: 960px) { .plan { grid-column: span 3; min-height: 0; } .plan:last-child { grid-column: 1 / -1; } }
+.plan-url { font-family: var(--font-mono); font-size: 13px; color: var(--text-2); }
+@media (max-width: 960px) { .plan { min-height: 0; } }
 @media (max-width: 640px) { .plan { grid-column: 1 / -1; } }
 
 .idea { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: center; }
