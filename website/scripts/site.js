@@ -83,14 +83,15 @@
   if (appsMenu) {
     var appsBtn = appsMenu.querySelector('.apps-btn')
     var hoverable = matchMedia('(hover: hover) and (pointer: fine)')
-    var closeTimer = 0
+    var closeTimer = 0, hoveredAt = 0
     var setApps = function (open) {
       clearTimeout(closeTimer)
       appsMenu.classList.toggle('open', open)
       appsBtn.setAttribute('aria-expanded', String(open))
     }
-    appsBtn.addEventListener('click', function () { setApps(!appsMenu.classList.contains('open')) })
-    appsMenu.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && hoverable.matches) setApps(true) })
+    // A mouse opens it on the way to the click, so that click mustn't close it again
+    appsBtn.addEventListener('click', function () { setApps(!appsMenu.classList.contains('open') || performance.now() - hoveredAt < 600) })
+    appsMenu.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse' || !hoverable.matches) return; if (!appsMenu.classList.contains('open')) hoveredAt = performance.now(); setApps(true) })
     appsMenu.addEventListener('pointerleave', function (e) {
       if (e.pointerType !== 'mouse' || !hoverable.matches) return
       closeTimer = setTimeout(function () { if (!appsMenu.contains(document.activeElement) || document.activeElement === appsBtn) setApps(false) }, 220)
@@ -114,6 +115,21 @@
   addEventListener('resize', placeThumbs, { passive: true })
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumbs)
   applyTheme(isDark())
+
+  // ---- The header marks the section you're in ----
+  var spied = Array.prototype.slice.call(document.querySelectorAll('.nav-links > a[href^="#"]')).filter(function (a) { return document.getElementById(a.hash.slice(1)) })
+  if (spied.length && 'IntersectionObserver' in window) {
+    var spyIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        spied.forEach(function (a) {
+          if (a.hash !== '#' + entry.target.id) return
+          if (entry.isIntersecting) a.setAttribute('aria-current', 'true')
+          else a.removeAttribute('aria-current')
+        })
+      })
+    }, { rootMargin: '-40% 0px -59% 0px' })
+    spied.forEach(function (a) { spyIo.observe(document.getElementById(a.hash.slice(1))) })
+  }
 
   // ---- Footer year ----
   var year = document.querySelector('[data-year]')
@@ -174,7 +190,7 @@
       if (!stacks.matches || !p.classList.contains('covered') || !e.target.matches(':focus-visible')) return
       var deck = p.parentElement, y = deck.getBoundingClientRect().top + scrollY
       for (var i = 0; i < panels.indexOf(p); i++) y += panels[i].offsetHeight + 32
-      scrollTo({ top: y - 110, behavior: reduce ? 'auto' : 'smooth' })
+      scrollTo({ top: y - 118, behavior: reduce ? 'auto' : 'smooth' })
     })
   })
   function onScroll() {

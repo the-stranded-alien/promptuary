@@ -18,6 +18,7 @@ Small, private, fast tools that run in your browser, plus a hub site and a newsl
 | Hub website | [`website/`](website/) | 🟣 violet | <https://promptuary.in> |
 | Newsletter | [`facet/`](facet/) | 🟡 amber | <https://news.promptuary.in> |
 | Blog: technical deep dives | [`blogs/`](blogs/) | 🟡 amber | <https://blogs.promptuary.in> |
+| PDF: private PDF, image and document tools | [`pdf/`](pdf/) | 🟢 teal | <https://pdf.promptuary.in> |
 
 Each product is its own git repository and deploys to GitHub Pages on its own. This root repo holds only the brand system, the skills and the hub `website/`. The `.gitignore` is an allow-list, so app folders are never tracked here. Apps will move to `<app>.promptuary.in` one at a time.
 
