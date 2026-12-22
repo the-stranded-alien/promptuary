@@ -5,6 +5,8 @@ description: Scaffold a new Promptuary project (a tool app, the hub website, a n
 
 # New Promptuary app
 
+The finished app must meet levels 1 and 2 of the `promptuary` skill, so read that first.
+
 Work only inside the new folder. Never edit sibling app folders while scaffolding.
 
 ## 1. Decide
@@ -37,16 +39,16 @@ npm i -D tailwindcss @tailwindcss/vite vitest jsdom @testing-library/react @test
    - `brand/tokens/echarts-theme.js` → `src/lib/` (if charts are used)
    - `brand/templates/icons.jsx` → `src/icons.tsx`
    - `brand/templates/components.json` → `./components.json`
-   - `assets/logo.svg` → `public/` (make a transparent, metadata-free favicon version)
+   - the app's logo: add it to `brand/logos/build.mjs`, run that with `--png`, and copy the files as the `promptuary` skill says (`references/look.md`)
 2. In the main CSS: the import order from the `promptuary-ui` skill, plus the fonts import.
 3. `<html lang="en" data-facet="<facet>">`. Add a theme provider that toggles `.dark` and `.high-contrast` on `<html>`. Persist the theme to `localStorage` under `<noun>-theme`, follow the system theme by default, and use View Transitions on switch.
-4. App shell: a three-column header grid (logo lock-up | content | actions: search ⌘K, theme, help `?`, settings), then `main`.
-5. Shared primitives first: Button, IconButton (round hover + tooltip), Menu, Dialog, `askConfirm` / `askText`, Toast with Undo, EmptyState, CommandPalette, ShortcutsSheet, SettingsDialog (Workspace / Appearance / Features / Storage / About / Versions).
+4. App shell: a three-column header grid (logo lock-up | content | actions: search ⌘K, theme, settings, help), then `main`.
+5. Shared primitives first: Button, IconButton (round hover + tooltip), Menu, Dialog, `askConfirm` / `askText`, Toast with Undo, EmptyState, CommandPalette, ShortcutsSheet, SettingsDialog (Workspace / Appearance / Features / Storage / App / Versions / About).
 6. `src/version.ts`: `APP_VERSION = '0.1'` and `RELEASES = [{ version, date, notes: [] }]`, shown in Settings.
 
 ## 4. PWA and deploy
 
-- `public/manifest.webmanifest` (name "Promptuary <Noun>", theme_color is the facet hex, background `#F4F3FA`, icons 192/512/maskable), and a versioned service worker that precaches the shell. Unregister the service worker in dev.
+- `public/manifest.webmanifest` (`name` "Promptuary <Noun>", `short_name` "<Noun>", theme_color is the facet hex, background `#F4F3FA`, icons 192/512/maskable), and a versioned service worker that precaches the shell. Unregister the service worker in dev.
 - `public/CNAME` with the domain.
 - `.github/workflows/deploy.yml`: on push to `main`, `npm ci` → `lint` → `test` → `build` → (browser smoke) → deploy to GitHub Pages.
 - `git init` inside the app folder (each app is its own repo, like the existing ones).

@@ -11,13 +11,13 @@ The brand source of truth is `brand/BRAND.md` in the Promptuary root (the folder
 
 ## Core idea
 
-The logo is an isometric cube around a **P**, with five coloured facets. **The cube is the hub; each app is one facet.** Each app takes one facet colour as its working accent (`<html data-facet="…">`). The logo, the neutrals and the prism gradient stay the same everywhere.
+The logo is an isometric cube around a **P**, with five coloured facets. **The cube is the hub; each app is one facet.** Each app takes one facet colour as its working accent (`<html data-facet="…">`). Each app also has its own version of the cube in that colour (`brand/logos/`). The neutrals and the prism gradient stay the same everywhere.
 
 | Facet | Hex (fills) | Ink (text on light) | Pillar | Apps |
 |---|---|---|---|---|
-| violet | `#581CF9` | `#581CF9` | AI skills, primary brand | hub, Markdown, **all AI features** |
-| amber | `#FEAA02` | `#8A5300` | Knowledge | Notes, Newsletter |
-| teal | `#21A98D` | `#0B7560` | Dev tools | Todos, dev utilities |
+| violet | `#581CF9` | `#581CF9` | AI skills, primary brand | hub, Markdown, AI Vault, **all AI features** |
+| amber | `#FEAA02` | `#8A5300` | Knowledge | Notes, Newsletter, Blog |
+| teal | `#21A98D` | `#0B7560` | Dev tools | Todos, PDF, dev utilities |
 | coral | `#F75153` | `#C42B2E` | Focus | Tasks |
 | magenta | `#EB2C87` (fill `#D41A75`) | `#B8166A` | Create | Draw |
 
@@ -29,7 +29,7 @@ The logo is an isometric cube around a **P**, with five coloured facets. **The c
 4. **Type:** Inter (UI and body), Inter Display (headlines, 700–800, −0.035em), JetBrains Mono (code, numbers). Self-hosted.
 5. **Icons:** IconPark only (<https://iconpark.oceanengine.com/home>, `@icon-park/react`), always through the app's `icons` wrapper. AI = Sparkles (`Magic`), private = Lock.
 6. **AI features are violet with Sparkles in every app** and say "on your device" when they are.
-7. **Logo:** `assets/logo.svg`. Don't recolour, rotate or add effects, and don't place it on the prism or on photos. Clear space is 25% of its width. Lock-up: mark + **Promptuary** (Inter Display 700) + optional product noun (500, `--text-3`).
+7. **Logo:** `assets/logo-mark.svg` for Promptuary as a whole, the app's own mark from `brand/logos/` inside an app. Don't recolour, rotate or add effects, and don't place it on the prism or on photos. Clear space is 25% of its width. Lock-up: mark + **Promptuary** (Inter Display 700) + product noun (500, `--accent-ink`).
 
 ## Voice
 
@@ -37,7 +37,7 @@ The logo is an isometric cube around a **P**, with five coloured facets. **The c
 - Sentence case and plain words. Verb-led headlines. "Write, preview and present Markdown, entirely in your browser."
 - Say what happened and how to undo it. Errors give the cause and the next step.
 - Banned words: revolutionary, supercharge, unleash, magic, seamless, game-changing, "AI-powered" as a headline.
-- Products are named **Promptuary + noun** (Promptuary Notes). Inside the app, the noun alone.
+- Products are named **Promptuary + noun** (Promptuary Notes). Inside the app and in the browser tab, the noun alone.
 - Use an ellipsis (…) only when an action opens another step.
 
 ## Copy checklist

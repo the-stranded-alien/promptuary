@@ -32,6 +32,7 @@ Serve the build (`npm run preview`, or a static server on `out/`), then drive **
 - [ ] 1280, 1100, 900px: header items don't overlap. 390px: no horizontal scroll.
 - [ ] Every new menu, dialog and tooltip opens near both viewport edges, stays on screen, and closes with Escape. Focus returns.
 - [ ] Icon buttons keep a round hover. Each has an aria-label and a tooltip with the same words.
+- [ ] The tab shows only the app's name, with the app's own icon. `node ../.claude/skills/promptuary/scripts/family-check.mjs <app>=<local address>` reports nothing new.
 - [ ] Reduced motion on: no entrance animations or WebGL loops. Content still visible.
 
 ## 3. Release bookkeeping (same commit)

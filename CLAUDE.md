@@ -19,6 +19,7 @@ Promptuary/
 │   │   ├── tokens.json         ← same values, machine-readable (+ app → facet map)
 │   │   ├── echarts-theme.js    ← ECharts themes 'promptuary' / 'promptuary-dark'
 │   │   └── motion.js           ← anime.js v4 presets
+│   ├── logos/              ← each app's own logo, built by logos/build.mjs (SVG + install icons)
 │   └── templates/
 │       ├── icons.jsx           ← IconPark wrapper (the only way to use icons)
 │       └── components.json     ← shadcn config with @react-bits and @kokonutui registries
@@ -28,17 +29,18 @@ Promptuary/
 │   └── SKILLS.md           ← every skill, when to use it, precedence, security notes
 ├── skills-lock.json        ← pinned versions of community skills (npx skills)
 ├── scripts/link-skills.sh  ← makes the root skills available inside an app folder
-├── .claude/skills/         ← promptuary-* skills (below)
+├── .claude/skills/         ← promptuary and promptuary-* skills (below)
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
 ├── ai_vault/               ← Promptuary AI Vault (prompts, skills, commands), own repo
 ├── facet/                  ← Promptuary Newsletter (editions, reading list, composer), own repo
-└── markdown/ notes/ todos/ tasks/ draw/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
+└── markdown/ notes/ todos/ tasks/ draw/ pdf/ blogs/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
 ```
 
 ## Skills
 
 | Skill | Use it for |
 |---|---|
+| **`promptuary`** | **Start here for any app work:** what every app must have, what each one lacks, and how to bring it up to the family standard (Markdown is the reference) |
 | `promptuary-brand` | Colours, logo, facets, typography, voice, UI copy, naming |
 | `promptuary-ui` | Any component, page or CSS work; pasting from Kokonut, React Bits or Watermelon; brand audit |
 | `promptuary-landing` | Hub website, product landing pages, heroes, bento features, galleries |
@@ -52,7 +54,7 @@ Promptuary/
 
 React: `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions`, `shadcn`, `tailwind-design-system`. Design: `frontend-design`, `emil-design-eng`, `animate`, `choreograph`, `pick-ui-library`, `web-design-guidelines`. Quality: `webapp-testing`, `web-perf`. Growth: `copywriting`, `seo-audit`, `schema`, `resend`. Meta: `find-skills`.
 
-**Precedence:** `brand/` and `promptuary-*` skills > the app's own CLAUDE.md/Guidelines > community skills. Community skills give technique. They never change Promptuary colours, fonts, icons, voice or facets.
+**Precedence:** `brand/`, `promptuary` and `promptuary-*` skills > the app's own CLAUDE.md/Guidelines > community skills. Community skills give technique. They never change Promptuary colours, fonts, icons, voice or facets.
 
 ## Rules for every Promptuary task
 

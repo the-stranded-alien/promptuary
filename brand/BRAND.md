@@ -19,16 +19,16 @@ This file is the brand source of truth. The machine-readable tokens are in [`tok
 The logo is an isometric cube folded around a **P**. Five coloured facets meet at one centre.
 
 - **The cube is the hub.** It holds everything in one place, the way a *promptuary* (a storehouse, ready to hand) does.
-- **Each facet is a part of the product family.** Every app is a different face of the same object, so each app gets **one facet colour** as its working accent, while the logo and the prism gradient stay the same everywhere.
+- **Each facet is a part of the product family.** Every app is a different face of the same object, so each app gets **one facet colour** as its working accent and its own version of the cube in that colour. The prism gradient stays the same everywhere.
 - **The centre is the user's own data.** Promptuary tools are private by default: nothing leaves the device unless the user sends it.
 
 ### The facets
 
 | Facet | Logo hex | Pillar | Used by |
 |---|---|---|---|
-| **Violet** | `#581CF9` | **AI skills**. Also the primary brand colour | Hub website, Markdown, AI features in every app |
-| **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter |
-| **Teal** | `#21A98D` | **Dev tools**: utilities, data, builders | Todos, future dev utilities |
+| **Violet** | `#581CF9` | **AI skills**. Also the primary brand colour | Hub website, Markdown, AI Vault, AI features in every app |
+| **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter, Blog |
+| **Teal** | `#21A98D` | **Dev tools**: utilities, data, builders | Todos, PDF, future dev utilities |
 | **Coral** | `#F75153` | **Focus**: time, tasks, attention | Tasks (Pomodoro) |
 | **Magenta** | `#EB2C87` | **Create**: drawing, design, media | Draw |
 
@@ -49,13 +49,14 @@ The tagline's three pillars (AI skills, knowledge, dev tools) are the three main
 
 ## 2. Logo
 
-- Files: [`../assets/logo.svg`](../assets/logo.svg) (master) and [`../assets/logo.png`](../assets/logo.png).
+- **Promptuary itself** (the hub, social pages, anything about the whole family) uses the five-colour cube with the P: [`../assets/logo.svg`](../assets/logo.svg) (master), [`../assets/logo-mark.svg`](../assets/logo-mark.svg) (transparent, for screens) and [`../assets/logo.png`](../assets/logo.png).
+- **Each app** uses its own mark from [`logos/`](logos/): the same cube in shades of the app's facet, with a symbol in place of the P (since 2026-12-22). They are built by [`logos/build.mjs`](logos/build.mjs), never drawn or edited by hand. The `promptuary` skill lists them and says where each file goes.
 - **Clear space:** at least 25% of the mark's width on every side.
 - **Minimum size:** 20px on screen (favicon 16px is allowed, as a simplified mark).
-- **Lock-up:** mark plus the word **Promptuary** in Inter Display, weight 700, tracking −0.03em, coloured `--text-1`. Product lock-ups add the product name in weight 500 and `--text-3`: **Promptuary** Notes.
+- **Lock-up:** mark plus the word **Promptuary** in Inter Display, weight 700, tracking −0.03em, coloured `--text-1`. Product lock-ups use the app's own mark and add the product name in weight 500 and `--accent-ink`: **Promptuary** Notes.
 - **Do:** place it on `--surface`, `--bg-app` or a dark surface. In high contrast, use a single-colour mark (`--accent` tile with a `--surface` glyph).
-- **Don't:** recolour the facets, rotate it, add effects or drop shadows, put it on the prism gradient, stretch it, or put it on busy photos.
-- The master SVG has a white background rectangle and C2PA metadata. For UI use, export a transparent version without metadata (`brand/templates/` is the place for it).
+- **Don't:** recolour a mark (the app marks in `logos/` are the only other versions), rotate it, add effects or drop shadows, put it on the prism gradient, stretch it, or put it on busy photos.
+- The master SVG has a white background rectangle and C2PA metadata. For screens, use `logo-mark.svg`, which has neither.
 
 ---
 
@@ -143,7 +144,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 - **Size picks the style:** 16px and up are multi-colour; smaller icons are two-tone on light themes and filled on dark ones. All slot colours come from tokens, so icons follow the theme and facet.
 - **The same action uses the same icon everywhere**, in every app: Sparkles (`Magic`) for AI, Lock for "private / on-device", Trash (`Delete`) for delete, SettingTwo for settings.
 - Icons are `aria-hidden`. The button carries the `aria-label`, and a tooltip with the same wording.
-- Existing apps that still use `lucide-react` (Notes, Tasks, Draw) migrate only when asked. Components pasted from React Bits or Kokonut UI often bring lucide icons, so swap them for wrapper icons when you adapt the component.
+- Components pasted from React Bits or Kokonut UI often bring lucide icons, so swap them for wrapper icons when you adapt the component.
 
 ---
 
@@ -167,6 +168,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 - Use an ellipsis (…) only when an action opens another step.
 - No hype words: *revolutionary*, *supercharge*, *unleash*, *magic*. Say what it does.
 - Product names are **Promptuary + noun**: Promptuary Notes, Promptuary Draw. Within the app, the noun alone is fine.
+- **The browser tab shows only the app's name:** `Notes`, or `Trip to the coast · Notes`. Never “Promptuary Notes” and never “app”. Install names and link previews, which appear away from the site, use Promptuary + noun.
 - Taglines and headlines are short, concrete and verb-led. "Write, preview and present Markdown, entirely in your browser."
 
 ---
@@ -175,14 +177,17 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 
 | Folder | Product | Facet | Domain | Stack today |
 |---|---|---|---|---|
-| `markdown/` | Markdown (Markdown reader and editor) | violet | markdown.promptuary.in | React 19 + Vite PWA, IconPark |
-| `todos/` | Todos | teal | todos.guptasahil.in | React 19 + Vite, IconPark |
-| `notes/` | Notes | amber | notes.guptasahil.in | Next.js 16, lucide |
-| `tasks/` | Tasks (Pomodoro) | coral | tasks.guptasahil.in | Next.js 15, lucide |
-| `draw/` | Draw (diagramming) | magenta | draw.promptuary.in | Next.js 16 + Excalidraw, IconPark |
 | `website/` (in the root repo) | Promptuary hub site | violet | promptuary.in | Static HTML + CSS, no build (Glass / Retro / Brutal looks) |
-| `facet/` | Newsletter (editions, reading list, composer) | amber | news.promptuary.in | Next.js 16 static export, IconPark |
-| `ai_vault/` | AI Vault (prompts, skills, commands, workflows, evals) | violet | vault.guptasahil.in (moving to vault.promptuary.in) | Next.js 16 static export, IconPark |
-| *(planned)* | Lessons | amber | TBD | not started |
+| `markdown/` | Markdown (reader and editor) | violet | markdown.promptuary.in | React 19 + Vite PWA |
+| `ai_vault/` | AI Vault (prompts, skills, commands, workflows, evals) | violet | vault.promptuary.in | Next.js 16 static export |
+| `draw/` | Draw (diagrams) | magenta | draw.promptuary.in | Next.js 16 + Excalidraw |
+| `todos/` | Todos | teal | todos.promptuary.in | React 19 + Vite PWA |
+| `pdf/` | PDF (PDF, image and document tools) | teal | pdf.promptuary.in | React 19 + Vite PWA |
+| `tasks/` | Tasks (focus timer) | coral | tasks.promptuary.in | Next.js 15 static export |
+| `notes/` | Notes | amber | notes.promptuary.in | Next.js 16 static export |
+| `facet/` | Newsletter (editions, reading list, composer) | amber | news.promptuary.in | Next.js 16 static export |
+| `blogs/` | Blog (technical posts) | amber | blogs.promptuary.in | React 19 + Vite, prerendered |
+| *(planned)* | AI (a course on AI) | violet | ai.promptuary.in | not started |
+| *(planned)* | Learn (software engineering, cloud, distributed systems, databases, AI, system design) | amber | learn.promptuary.in | not started |
 
-**Domains:** the hub is `promptuary.in`. Apps will move to `<app>.promptuary.in` subdomains, one repo each, each migrated only when asked (with an export/import notice on the old `*.guptasahil.in` address, since browser data doesn't follow a domain change). The facet assignments are the brand's recommendation. Existing apps adopt them only when someone asks to migrate that app.
+All apps use IconPark. The same list for scripts is `apps` in [`tokens/tokens.json`](tokens/tokens.json). One repo per app, at `<app>.promptuary.in`. Browser data doesn't follow a change of address, so a move needs a backup and restore notice on the old one.

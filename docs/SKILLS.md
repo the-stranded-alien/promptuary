@@ -2,7 +2,7 @@
 
 All skills live in the root [`.claude/skills/`](../.claude/skills/). There are two kinds:
 
-1. **`promptuary-*` (ours).** Brand, design system and process. **These win** whenever advice conflicts.
+1. **`promptuary` and `promptuary-*` (ours).** Brand, design system and process. **These win** whenever advice conflicts.
 2. **Community skills.** Deep expertise in React, design, testing, performance, SEO, copy and email, installed with the [skills CLI](https://agenticskills.io/learn/npx-skills-cli) from [agenticskills.io](https://agenticskills.io) / [skills.sh](https://skills.sh). Versions are pinned in [`skills-lock.json`](../skills-lock.json).
 
 ## Precedence
@@ -19,6 +19,7 @@ Community skills supply *technique*. They never override Promptuary colours, fon
 
 | Skill | Source | Use it for |
 |---|---|---|
+| **promptuary** | ours | The family standard: what every app must have, each app's gaps, and the steps to close them. Routes to the skills below |
 | **promptuary-brand** | ours | Colours, logo, facets, type, voice, naming |
 | **promptuary-ui** | ours | Any UI work; pasting from Kokonut, React Bits or Watermelon; brand audit |
 | **promptuary-landing** | ours | Hub site and product landing pages |

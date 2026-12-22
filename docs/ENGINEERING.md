@@ -1,6 +1,6 @@
 # Promptuary engineering standards
 
-These are the defaults for **every** Promptuary app. They are distilled from [`markdown/Guidelines.md`](../markdown/Guidelines.md), the full, battle-tested reference written while building ReadMe. When this file is short on detail, that one is the deeper source.
+These are the defaults for **every** Promptuary app. They are distilled from [`markdown/Guidelines.md`](../markdown/Guidelines.md), the full, battle-tested reference written while building Markdown. What every app must have, and how to bring one up to it, is the [`promptuary`](../.claude/skills/promptuary/SKILL.md) skill. When this file is short on detail, that one is the deeper source.
 
 ## 1. Principles
 
@@ -42,7 +42,7 @@ Scripts every app has: `dev`, `build`, `lint`, `test`, `preview`, and `test:brow
 - **Never use `alert` / `confirm` / `prompt`.** Use a toast (`role="status"`) with an optional Undo action, `askConfirm()` (danger focuses Cancel), and `askText()`.
 - **Command palette** on ⌘/Ctrl+K and a **shortcuts sheet** on `?` in every app.
 - **Empty states:** one shared component (icon, title, one helpful sentence, primary action).
-- **Settings dialog:** side navigation with Workspace, Appearance, Features, Storage, About and Versions. Toggles are `role="switch"` with a one-line description.
+- **Settings dialog:** side navigation with Workspace, Appearance, Features, Storage, App, Versions and About, in that order. Toggles are `role="switch"` with a one-line description.
 - **Shared controls:** when a setting appears in Settings and inside its feature, use the same component for both.
 
 ## 4. Layout, responsiveness, motion
