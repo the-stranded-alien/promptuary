@@ -109,6 +109,9 @@ New dependencies need a reason: size, licence, last release, and whether fifty l
 
 ## Known traps
 
+- React can run a first render twice, so a `useState` initialiser that also writes (such as "this version has been seen") can answer wrongly the second time. Do it once per page load, as `isUpdate` in `tasks/src/components/TasksApp.tsx` does. One passing run doesn't show this: repeat the browser check.
+- Hidden tabs run timers about once a minute. For anything timed, count to a clock time and tick from a small worker (`tasks/src/components/useTimer.ts`).
+- After a reload, browsers hold sound back until the first click and then play all of it at once. Check `navigator.userActivation` first.
 - Next.js writes the page's `<title>` again a moment after loading, over one set by the app. `notes/src/components/NotesApp.tsx` puts it back.
 - Editors such as TipTap focus a frame late, so the first letters typed after "New" are lost. Focus the editor's element directly in a layout effect.
 - A dialog that gives focus back in `useEffect` takes it from whatever opened next. Use a layout effect (`useModal` in `notes/src/components/ui.tsx`).

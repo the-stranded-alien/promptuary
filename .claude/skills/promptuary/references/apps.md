@@ -27,8 +27,8 @@ The same small changes in every app, best done as one short round:
 
 1. The tab says "Promptuary …" → the app's name only.
 2. All share one favicon → its own logo, in the header and install icons too.
-3. `og:site_name` is missing in Markdown, Draw, PDF, Todos and Tasks.
-4. Header ends with Settings, then Help. Only Markdown and Notes do today.
+3. `og:site_name` is missing in Markdown, Draw, PDF and Todos.
+4. Header ends with Settings, then Help. Only Markdown, Notes and Tasks do today.
 5. Mark at 28px, and the name in the app's colour.
 
 The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
@@ -45,26 +45,21 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 | PDF | 2 except backup | order differs | yes | yes | **no** | all |
 | Blog | 1 not finished | 880px, own style | **no** | search | not needed | **build and posts only** |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
-| Tasks | 1 not finished | one page | **no** | **no** | **no** | lint, tests, build |
+| Tasks | 2 (0.3.0) | full | yes | yes | yes | all |
 
 ## App by app
 
-Order of work: **Tasks, Blog**, then Draw, PDF, Todos, AI Vault, Newsletter, Markdown. The first two are furthest from the family. Notes was first, and is done.
+Order of work: **Blog**, then Draw, PDF, Todos, AI Vault, Newsletter, Markdown. Blog is furthest from the family. Notes and Tasks are done.
 
 ### Notes (amber, tool): brought up to level 2 in 0.3.0
-Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for Tasks and other small apps.**
+Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for small apps.**
 1. Notes stay in localStorage on purpose: text only, about 5 MB, and it saves instantly when the tab closes. Move them to IndexedDB only together with images.
 2. Later: Sepia, tags or folders, pinned notes, version history, AI (summarise, fix writing, title), Open in Markdown.
 
-### Tasks (coral, tool): a focus timer with tasks
-1. Standard Settings, and no Save button: changes apply at once.
-2. **Backup and restore.** It has none, so clearing the browser loses everything.
-3. Service worker. A timer should work on a train.
-4. Palette, `?`, Help. Keys for start, pause and skip.
-5. Changes in other tabs: two tabs can run two timers today. One timer, shown in both.
-6. The tab already shows the time left; make it `12:41 · Tasks`. Notification at the end if the person turns it on.
-7. Has no `CLAUDE.md`.
-8. Todos has a Pomodoro as well. Keep both simple, and don't grow the same feature twice.
+### Tasks (coral, tool): brought up to level 2 in 0.3.0
+A focus timer with tasks. Its saved-value store and shared timer are the pattern for anything that must agree between tabs: `tasks/src/lib/store.ts` and `tasks/src/components/useTimer.ts`.
+1. Later: rename a task, choose its number of sessions, reorder by dragging, a weekly chart of focus time.
+2. Todos has a Pomodoro as well. Keep both simple, and don't grow the same feature twice.
 
 ### Blog (amber, content)
 1. Manifest, service worker, apple icon.
