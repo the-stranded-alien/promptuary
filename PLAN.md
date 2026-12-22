@@ -16,10 +16,10 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 | **Draw** | `draw/` | magenta | draw.promptuary.in | **Live, 1.0.0-rc.1.** Brand migrated, e2e + visual + axe tests | `promptuary-draw` |
 | **Blog** | `blogs/` | amber | blogs.promptuary.in | **Live, 2.1.0, launched 2026-12-22.** Technical posts only; 4 looks × 12 themes, on-device listen/summarize/translate; daily cloud task adds 1–2 researched posts | `promptuary-blogs` |
 | **PDF** | `pdf/` | teal | pdf.promptuary.in | **Live, 1.1, launched 2026-12-22.** Thirteen PDF, image and document tools that run in the browser | `promptuary-pdf` |
-| **AI Vault** | `ai_vault/` | violet | vault.guptasahil.in | **1.0.0 built 2026-12-12, not yet deployed.** Brand migrated, search, favourites, notes, 27 unit + 7 browser tests | `prompts` |
-| **Todos** | `todos/` | teal | todos.promptuary.in | **Live since 2026-12-22,** brand not migrated yet. Most mature unmigrated app: 9.3k lines, 16 test files, IconPark already, 18 batches done (trash, repeats, reminders, board, Pomodoro, share links, on-device AI). Original repo `todos` | `promptuary-todos` |
-| **Tasks** (Pomodoro) | `tasks/` | coral | tasks.promptuary.in | **Live since 2026-12-22,** brand not migrated yet. Small Next.js timer app (1.6k lines), lucide icons, no tests | `promptuary-tasks` |
-| **Notes** | `notes/` | amber | notes.guptasahil.in | Small Next.js + TipTap editor (690 lines), lucide, no tests, default README | copy, no git here |
+| **AI Vault** | `ai_vault/` | violet | [vault.promptuary.in](https://vault.promptuary.in) | **Live, 1.0.0** (2026-12-22). Search, favourites, notes, 27 unit + 7 browser tests | `promptuary-vault` |
+| **Todos** | `todos/` | teal | todos.promptuary.in | **Live, on brand (0.2.0, 2026-12-22).** 9.3k lines, 16 test files, IconPark already, 18 batches done (trash, repeats, reminders, board, Pomodoro, share links, on-device AI). Original repo `todos` | `promptuary-todos` |
+| **Tasks** (Pomodoro) | `tasks/` | coral | tasks.promptuary.in | **Live since 2026-12-22,** on brand (0.2.0). Small Next.js timer app, IconPark, unit tests and a real-Chrome check (`npm run check`) | `promptuary-tasks` |
+| **Notes** | `notes/` | amber | [notes.promptuary.in](https://notes.promptuary.in) | **Live, on the brand, 0.2.0** (2026-12-22). Search, Undo, backup, 10 unit tests + real-Chrome checks | `promptuary-notes` |
 | **Newsletter** | `facet/` | amber | news.promptuary.in | **2.0.1 live since 2026-12-22**, published twice a day by a Claude scheduled task. Every version from 1.1 to 2.0 in `facet/PLAN.md` is released. An edition for every day since 1 November, views, archive, reading list, notes, Compose with email export, stats, print and PDF, offline; 159 unit + 53 browser tests. Sending email is not set up yet | `promptuary-facet` |
 | **Lessons** | — | amber | TBD | Not started | — |
 
@@ -43,7 +43,7 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
-| **D1** | What happens to **Notes**? | **Fold it into Markdown** and retire the separate app. Markdown's Daily Notes become the "quick notes" experience; add a fast capture view if needed. | Notes is 690 lines with no tests; Markdown already stores notes privately with search, sync and export. Two editors split effort and confuse the story. |
+| **D1** | What happens to **Notes**? | **Decided 2026-12-22: Notes stays its own app.** Earlier suggestion: **Fold it into Markdown** and retire the separate app. Markdown's Daily Notes become the "quick notes" experience; add a fast capture view if needed. | Notes is 690 lines with no tests; Markdown already stores notes privately with search, sync and export. Two editors split effort and confuse the story. |
 | **D2** | What happens to **Tasks** (Pomodoro)? | **Fold it into Todos.** Todos already has Pomodoro in focus mode; port anything Tasks does better (sounds, stats), then retire Tasks. | One focus-and-tasks app is easier to make excellent than two thin ones. |
 | **D3** | Todos' facet | If D2 is accepted, move Todos to **coral (Focus)** and keep teal free for future dev utilities. | Teal is "Dev tools"; a to-do app is a focus tool. |
 | **D4** | Old-domain data for Todos and AI Vault | Keep the old `*.guptasahil.in` sites alive for a while with a banner and an **Export** button, then a static "moved" page. | Browser data belongs to the old address. You waived this for Markdown and Draw; Todos is the app most likely to hold real personal data. |
@@ -67,13 +67,13 @@ Written 2026-12-06. This plan covers where every Promptuary project stands today
 
 The tagline promises AI skills first, and AI Vault is the product that delivers it. It already works and has content.
 
-- [x] Rename the folder (to `ai_vault/`) and the product to **Promptuary AI Vault**. Still to do: new repo `promptuary-vault`; domain **vault.promptuary.in**; violet facet.
+- [x] Rename the folder (to `ai_vault/`) and the product to **Promptuary AI Vault**. Repo `promptuary-vault`; domain **vault.promptuary.in**; violet facet.
 - [ ] Brand migration with the `promptuary-ui` checklist: tokens, IconPark wrapper, bundled fonts, light/dark/high contrast, axe in every theme, 390px.
 - [ ] Content model: keep `config/resources.json` + `resources/` as the source; add schema validation in CI so a bad entry can't break the build.
 - [ ] Features that make it a tool, not just a list: search across everything, copy with one click, **favourites and personal notes stored locally**, "Use in Claude / ChatGPT" copy formats, filter by type and tag, and a "what's new" list.
 - [ ] Bring in the root `.claude/skills/promptuary-*` and the reviewed community skills as browsable entries (with sources and licences).
 - [ ] Tests (Vitest for the data and search; one Playwright smoke + axe pass), version 1.0, release notes.
-- [ ] Website: add an AI Vault card and a `/vault/` page in the same style as Markdown and Draw.
+- [x] Website: add an AI Vault card and a `/vault/` page in the same style as Markdown and Draw.
 
 ### Phase 2: Todos (+ Tasks), the "Focus" tool (L)
 
@@ -92,7 +92,7 @@ The tagline promises AI skills first, and AI Vault is the product that delivers 
 
 ### Phase 4: Retire or fold the leftovers (S each)
 
-- [ ] **Notes:** if D1 is accepted, add an import path in Markdown for Notes' saved data (it is HTML from TipTap, which Markdown's paste-to-Markdown already handles), leave a "moved" page on notes.guptasahil.in with an export button, and remove Notes from the roadmap and brand map.
+- [x] **Notes** is its own app (D1 decided 2026-12-22). No longer planned: if D1 is accepted, add an import path in Markdown for Notes' saved data (it is HTML from TipTap, which Markdown's paste-to-Markdown already handles), leave a "moved" page on notes.guptasahil.in with an export button, and remove Notes from the roadmap and brand map.
 - [ ] **Tasks:** after Phase 2, the same retirement path.
 - [ ] Update `brand/BRAND.md` §10, `tokens.json` and the Design System page each time a product moves, merges or retires.
 
@@ -120,7 +120,7 @@ The tagline promises AI skills first, and AI Vault is the product that delivers 
 |---|---|---|
 | Markdown | ✅ | Brand sync script, Node 22 CI |
 | Draw | ✅ | Brand sync script, 1.0.0 final |
-| AI Vault | ⬜ | Everything above (Phase 1) |
+| AI Vault | ✅ | Live at vault.promptuary.in |
 | Todos | ⬜ | Brand, repo, domain, page (Phase 2) |
 | Tasks, Notes | — | Folded in if D1/D2 are accepted |
 

@@ -10,17 +10,18 @@ Small, private, fast tools that run in your browser, plus a hub site and a newsl
 
 | Product | Folder | Facet | Live |
 |---|---|---|---|
-| ReadMe: Markdown reader, editor and presenter | [`readme/`](readme/) | 🟣 violet | <https://readme.guptasahil.in> |
-| Notes | [`notes/`](notes/) | 🟡 amber | <https://notes.guptasahil.in> |
+| Markdown: reader, editor and presenter | [`markdown/`](markdown/) | 🟣 violet | <https://markdown.promptuary.in> |
+| AI Vault: prompts, skills and commands | [`ai_vault/`](ai_vault/) | 🟣 violet | <https://vault.promptuary.in> |
+| Notes | [`notes/`](notes/) | 🟡 amber | <https://notes.promptuary.in> |
 | Todos | [`todos/`](todos/) | 🟢 teal | <https://todos.promptuary.in> |
 | Tasks (Pomodoro) | [`tasks/`](tasks/) | 🔴 coral | <https://tasks.promptuary.in> |
-| Draw: diagrams and whiteboards | [`draw/`](draw/) | 🩷 magenta | <https://draw.guptasahil.in> |
+| Draw: diagrams and whiteboards | [`draw/`](draw/) | 🩷 magenta | <https://draw.promptuary.in> |
 | Hub website | [`website/`](website/) | 🟣 violet | <https://promptuary.in> |
 | Newsletter | [`facet/`](facet/) | 🟡 amber | <https://news.promptuary.in> |
 | Blog: technical deep dives | [`blogs/`](blogs/) | 🟡 amber | <https://blogs.promptuary.in> |
 | PDF: private PDF, image and document tools | [`pdf/`](pdf/) | 🟢 teal | <https://pdf.promptuary.in> |
 
-Each product is its own git repository and deploys to GitHub Pages on its own. This root repo holds only the brand system, the skills and the hub `website/`. The `.gitignore` is an allow-list, so app folders are never tracked here. Apps will move to `<app>.promptuary.in` one at a time.
+Each product is its own git repository and deploys to GitHub Pages on its own. This root repo holds only the brand system, the skills and the hub `website/`. The `.gitignore` is an allow-list, so app folders are never tracked here. Every app lives at `<app>.promptuary.in`.
 
 ## Brand system
 

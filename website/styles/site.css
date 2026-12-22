@@ -1382,7 +1382,7 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
   .tp-hero { padding-block: 28px 96px; }
   .cta .btn { flex: 1 1 40%; }
   .cta .btn-primary { flex-basis: 100%; }
-  .wide { display: none; }
+  span.wide { display: none; }
   .cta-band { padding-block: 56px; }
 }
 
@@ -1559,3 +1559,31 @@ html:not(.js) .apps-menu:is(:hover, :focus-within) .apps-panel { opacity: 1; vis
   .tm-body { grid-template-columns: minmax(0, 1fr); }
   .tm-body .tm-side, [data-style="brutal"] .tm-body .tm-side { border-left: 0; border-top: 1px solid var(--border); }
 }
+
+/* ---- Pictures of AI Vault and Notes ---- */
+.mock-vault .td-add em, .mock-notes .td-add em { background: var(--surface-3); color: var(--text-1); }
+.vt-fill { padding: 12px 14px; border-radius: 11px; background: var(--surface-2); font: 500 13px/1.9 var(--font-mono); color: var(--text-1); overflow-wrap: anywhere; }
+.vt-fill mark { padding: 3px 6px; border-radius: 6px; background: color-mix(in srgb, var(--pr-amber) 32%, var(--surface)); color: var(--text-1); }
+.vt-fill .on { background: color-mix(in srgb, var(--pr-violet) 20%, var(--surface)); }
+.nt-body { display: grid; grid-template-columns: 1fr 1.35fr; min-height: 270px; }
+.nt-list { display: grid; align-content: start; gap: 4px; padding: 12px; background: var(--surface-2); border-right: 1px solid var(--border); }
+.nt-list.alone { border-right: 0; background: none; padding: 14px 16px 20px; }
+.nt-list > div { display: grid; gap: 4px; padding: 9px 11px; border-radius: 9px; }
+.nt-list .on { background: color-mix(in srgb, var(--pr-amber) 24%, var(--surface)); }
+.nt-list b { font: 600 14px/1.3 var(--font-sans); color: var(--text-1); }
+.nt-list small { font: 500 12px/1.2 var(--font-sans); color: var(--text-2); }
+.nt-doc { display: grid; align-content: start; gap: 12px; padding: 20px; font: 500 14.5px/1.5 var(--font-sans); color: var(--text-1); }
+.nt-doc strong { font: 750 23px/1.2 var(--font-display); letter-spacing: -.02em; }
+.nt-doc mark { padding: 1px 4px; border-radius: 4px; background: color-mix(in srgb, var(--pr-amber) 38%, var(--surface)); color: var(--text-1); }
+.nt-doc pre { padding: 10px 12px; border-radius: 9px; background: var(--surface-3); font: 500 13px/1.5 var(--font-mono); }
+.nt-task { display: flex; align-items: center; gap: 10px; }
+.nt-task i { flex: none; width: 17px; height: 17px; border: 2px solid var(--accent-ink); border-radius: 5px; }
+.nt-task.done { color: var(--text-2); text-decoration: line-through; }
+.nt-task.done i { background: var(--pr-amber); }
+@media (max-width: 640px) { .nt-body { grid-template-columns: minmax(0, 1fr); min-height: 0; } .nt-body .nt-list { display: none; } }
+
+/* One planned app takes the whole row */
+.plan:only-child { grid-column: 1 / -1; min-height: 0; }
+
+/* The Apps menu scrolls when the window is too short for it */
+@media (max-height: 640px) { .apps-panel { max-height: calc(100dvh - var(--nav-h) - 28px); overflow-y: auto; } }
