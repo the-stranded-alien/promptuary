@@ -61,7 +61,7 @@ GitHub Pages from Actions, one repo per app, at `<name>.promptuary.in`.
 
 **Every time:**
 - Next.js: `output: 'export'`, `trailingSlash: true`, `images.unoptimized`, `.nojekyll`. Vite: `base: '/'`, and `404.html` for apps with paths.
-- **Old files:** Pages removes the last build's files at once, so a tab opened before the deploy fails when it needs one. Keep one build back (`markdown/scripts/keep-previous-assets.mjs`) and listen for `vite:preloadError` to show "Notes was updated." with Reload.
+- **Old files:** Pages removes the last build's files at once, so a tab opened before the deploy fails when it needs one. Keep one build back (`markdown/scripts/keep-previous-assets.mjs`) and listen for `vite:preloadError` to show "Notes was updated." with Reload. That event also fires when code that did load throws (a PDF with a password): never call `preventDefault()` on it, and check the message with `isMissingCode` (`pdf/src/lib/pwa.ts`).
 - Push only when the user asks. Never force-push. Never push an app from the root repo.
 - Pull first in repos that publish themselves (`facet/`, `blogs/`).
 

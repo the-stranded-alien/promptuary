@@ -85,6 +85,7 @@ People have two tabs open. Without care the older one overwrites the newer.
 - Save single items, not the whole list, so two tabs editing different things don't clash.
 - Settings follow in every open tab at once.
 - When both tabs changed the same document, remember what storage held when you last looked. Different now: merge the two against it, then save (`draw/src/lib/sceneMerge.ts`). Do the comparing and saving in one database transaction or one queue.
+- Numbers that must be used once (bills) are taken before the work starts, from the newest saved value.
 - Undo in one tab must not bring back or remove what the other did.
 
 ## Storage section
@@ -116,7 +117,7 @@ For apps that work with files (Markdown, Draw, PDF):
 | Draw | IndexedDB `forgeboard-workspace`, `forgeboard-my-icons` | `forgeboard-*` | BroadcastChannel; a board changed in both is merged by element |
 | Todos | IndexedDB `todos-db` | localStorage | BroadcastChannel `todos-sync` |
 | Newsletter | IndexedDB `facet` | `facet-prefs` | yes |
-| PDF | localStorage `pdf-*` (drafts and form details) | `pdf-*` | none |
+| PDF | localStorage `pdf-*` (drafts, forms, products, bill number) | `pdf-*` | `storage` event |
 | Notes | localStorage `notes-list`, `notes-content-<id>` | `tt-theme`, `notes-contrast` | `storage` event |
 | Tasks | localStorage `pm-*` | `pm-*` | none |
 | AI Vault | localStorage `ai-vault-data` | `ai-vault-prefs` | `storage` event |

@@ -29,8 +29,8 @@ The same small changes in every app, best done as one short round:
 
 1. The tab says "Promptuary …" → the app's name only.
 2. All share one favicon → its own logo, in the header and install icons too.
-3. `og:site_name` is missing in Markdown, PDF and Todos.
-4. Header ends with Settings, then Help. Markdown, Notes, Tasks, Blog and Draw do.
+3. `og:site_name` is missing in Markdown and Todos.
+4. Header ends with Settings, then Help. Markdown, Notes, Tasks, Blog, Draw and PDF do.
 5. Mark at 28px, and the name in the app's colour.
 
 The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
@@ -44,14 +44,14 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 | Newsletter | 2 | 780px, order differs | yes | yes | yes | all |
 | Draw | 2 (1.0.0-rc.2) | full | yes | yes | yes | all |
 | AI Vault | 2, small library | 780px, order differs | yes | yes | yes | all |
-| PDF | 2 except backup | order differs | yes | yes | **no** | all |
+| PDF | 2 (2.2) | full | yes | yes | yes | all |
 | Blog | 2 (2.2.0) | full | yes | yes | yes | all |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
 | Tasks | 2 (0.3.0) | full | yes | yes | yes | all |
 
 ## App by app
 
-Order of work: PDF, Todos, AI Vault, Newsletter, Markdown. Notes, Tasks, Blog and Draw are done.
+Order of work: Todos, AI Vault, Newsletter, Markdown. Notes, Tasks, Blog, Draw and PDF are done.
 
 ### Notes (amber, tool): brought up to level 2 in 0.3.0
 Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for small apps.**
@@ -75,12 +75,10 @@ The model for two tabs on one document, and for Undo everywhere.
 3. Its canvas toolbar belongs to the engine, so `family-check` skips it (tooltips by `title=`, one button without a name).
 4. Later: explain a diagram on the device, a trash for boards.
 
-### PDF (teal, tool)
-1. **Backup** for saved forms, invoices, shop products and bill numbers. Bills can't be made again.
-2. "Keep my data", as people keep business details there.
-3. Settings order: Appearance, Storage, Versions, About. "Settings" in bold like the rest.
-4. Changes in other tabs, most of all bill numbers.
-5. Long list of tools: search first, recent and favourite tools at the top.
+### PDF (teal, tool): brought up to level 2 in 2.2
+`src/lib/store.ts` (`useSaved`) is the smallest good pattern for saved values shared by every tab, and `src/lib/backup.ts` for backing up an app that keeps many separate values.
+1. A new key for people's work must be added to `backup.ts`.
+2. Later: summarise and translate a document's text on the device, a list of past invoices.
 
 ### Todos (teal, tool)
 1. Versions as its own section in Settings; icons in the side list.
