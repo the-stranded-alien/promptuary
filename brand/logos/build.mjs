@@ -71,19 +71,26 @@ if (process.argv.includes('--png')) {
   const { chromium } = createRequire(from)('playwright-core')
   const browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage()
-  const shot = async (svg, size, file, transparent) => {
-    await page.setViewportSize({ width: size, height: size })
-    await page.setContent(`<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`)
-    await page.screenshot({ path: file, omitBackground: transparent })
+  // Drawn on a canvas. Screenshots taken right after changing the window's size came out torn.
+  const shot = async (svg, size, file) => {
+    const url = await page.evaluate(async ([source, px]) => {
+      const image = new Image()
+      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
+      await image.decode()
+      const canvas = Object.assign(document.createElement('canvas'), { width: px, height: px })
+      canvas.getContext('2d').drawImage(image, 0, 0, px, px)
+      return canvas.toDataURL('image/png')
+    }, [svg, size])
+    writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'))
   }
   for (const id of Object.keys(APPS)) {
     const dir = join(HERE, 'png', id)
     mkdirSync(dir, { recursive: true })
-    await shot(mark(id), 192, join(dir, 'icon-192.png'), true)
-    await shot(mark(id), 512, join(dir, 'icon-512.png'), true)
+    await shot(mark(id), 192, join(dir, 'icon-192.png'))
+    await shot(mark(id), 512, join(dir, 'icon-512.png'))
     // Phones crop these to a circle or a rounded square, so they are opaque with room around the mark
-    await shot(mark(id, { background: '#FFFFFF', inset: 150 }), 512, join(dir, 'icon-512-maskable.png'), false)
-    await shot(mark(id, { background: '#FFFFFF', inset: 70 }), 180, join(dir, 'apple-touch-icon.png'), false)
+    await shot(mark(id, { background: '#FFFFFF', inset: 150 }), 512, join(dir, 'icon-512-maskable.png'))
+    await shot(mark(id, { background: '#FFFFFF', inset: 70 }), 180, join(dir, 'apple-touch-icon.png'))
   }
   await browser.close()
   console.log('PNG icons written to brand/logos/png/')

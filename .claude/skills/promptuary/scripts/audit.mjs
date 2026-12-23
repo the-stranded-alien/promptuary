@@ -31,7 +31,8 @@ function walk(dir, out = []) {
   return out
 }
 const git = (dir, ...a) => { try { return execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() } catch { return '' } }
-const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '')
+// Todos adds .theme-scope to the light set, for its theme previews (said at the top of its copy)
+const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(':root, .theme-scope {', ':root {').replace(/\s+/g, '')
 
 function audit([key, app]) {
   const dir = join(ROOT, app.folder)
