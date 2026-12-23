@@ -1,18 +1,19 @@
 # Apps that update on a schedule
 
-Contents: [What runs](#what-runs) · [Rules for every scheduled run](#rules-for-every-scheduled-run) · [Newsletter](#newsletter) · [Blog](#blog) · [Working on these apps](#working-on-these-apps) · [Is it still running?](#is-it-still-running) · [Adding a schedule](#adding-a-schedule) · [Upkeep for the other apps](#upkeep-for-the-other-apps)
+Contents: [What runs](#what-runs) · [Rules for every scheduled run](#rules-for-every-scheduled-run) · [Newsletter](#newsletter) · [Blog](#blog) · [Research](#research) · [Working on these apps](#working-on-these-apps) · [Is it still running?](#is-it-still-running) · [Adding a schedule](#adding-a-schedule) · [Upkeep for the other apps](#upkeep-for-the-other-apps)
 
 ## What runs
 
-Times are Asia/Kolkata. Both are Claude cloud scheduled tasks, on Claude's servers: nothing runs on the user's computer.
+Times are Asia/Kolkata. All are Claude cloud scheduled tasks, on Claude's servers: nothing runs on the user's computer.
 
 | App | When | Does | Follows |
 |---|---|---|---|
 | Newsletter | 11:59 and 23:59 daily | 11:59 adds to today's page. 23:59 starts the next day's | `facet/.claude/skills/publish-edition/SKILL.md` |
 | Blog | 07:00 daily | writes and publishes one or two technical posts | `blogs/.claude/skills/promptuary-blog-post/SKILL.md` |
+| Research | 09:30 on Monday, Wednesday, Friday | looks for new papers, explains one only if it is good enough | `research/.claude/skills/promptuary-research-paper/SKILL.md` |
 | every other app | never | content doesn't age, so nothing publishes by itself | |
 
-The user manages them at [Newsletter task](https://claude.ai/code/routines/trig_01CvQu7qCq6dnmVBM8JxFRqs) and [Blog task](https://claude.ai/code/routines/trig_01JwXPQidwWHGGuxHqXHS4da). Don't create, change, pause or run a scheduled task unless the user asks.
+The user manages them at [Newsletter task](https://claude.ai/code/routines/trig_01CvQu7qCq6dnmVBM8JxFRqs), [Blog task](https://claude.ai/code/routines/trig_01JwXPQidwWHGGuxHqXHS4da) and [Research task](https://claude.ai/code/routines/trig_01KXjMkq8gUVDyDLSfKtS9zJ). Don't create, change, pause or run a scheduled task unless the user asks.
 
 **The app's own publishing skill is the authority.** This file has only what's common. If they differ, follow the app's and correct this one.
 
@@ -46,10 +47,16 @@ Nobody is watching, so a run must be safe when things go wrong.
 - Research first, at least five solid sources with three primary. Check every citation.
 - Before pushing: `npm run check:posts -- --links`, `npm run lint`, `npm run build`.
 
+## Research
+
+- Publishing nothing is a normal run, so `tokens.json` has no `staleAfterHours` for it. Look at the task's own reports to see that it runs.
+- One paper a run at most, two only when both are outstanding. The whole paper is read first.
+- Before pushing: `npm run check:facts -- <slug>`, `npm run check:papers -- --links`, `npm run lint`, `npm test`, `npm run build`.
+
 ## Working on these apps
 
 - **Pull first**, and again before pushing. New commits arrive every day.
-- Don't push app changes within half an hour of a run (07:00, 11:59, 23:59): both would touch `main`.
+- Don't push app changes within half an hour of a run (07:00, 09:30, 11:59, 23:59): both would touch `main`.
 - App work and content go in separate commits. App work never edits published content.
 - Changing the shape of content: read the old shape too, change the schema, the publishing skill and the tests in one commit, then watch the next run.
 - Test with fixed sample content (`facet/e2e/content/`), not the real thing, which changes daily.

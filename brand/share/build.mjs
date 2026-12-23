@@ -26,6 +26,7 @@ const CARDS = {
   notes:      { line: 'Quick notes that stay on your device', to: 'notes/public' },
   newsletter: { line: 'Engineering and AI reading, every day' },
   blog:       { line: 'Technical deep dives, with code and sources', to: 'blogs/public' },
+  research:   { line: 'The papers that matter, in plain words', to: 'research/public' },
   ai:         { line: 'A free course on AI and data science', to: 'ai/site' },
   learn:      { line: 'A free course on software engineering', to: 'learn/site' },
   'ai-frameworks': { line: 'A free course on building AI agents', to: 'ai-frame/web/static' },

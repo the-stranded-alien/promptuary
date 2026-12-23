@@ -126,5 +126,6 @@ For apps that work with files (Markdown, Draw, PDF):
 | Tasks | localStorage `pm-*` | `pm-*` | none |
 | AI Vault | localStorage `ai-vault-data` (`-unreadable` for what can't be read) | `ai-vault-prefs`, `ai-vault-last-version`, `ai-vault-last-backup`, `ai-vault-backup-asked` | `storage` event |
 | Blog | localStorage `promptuary-blog:library` (saved posts, history) | `promptuary-blog:settings` | `storage` event |
+| Research | localStorage `promptuary-research:library` (saved papers, history) | `promptuary-research:settings`, `:last-version`, `:last-backup` | `storage` event |
 
 Check the code before relying on this table.

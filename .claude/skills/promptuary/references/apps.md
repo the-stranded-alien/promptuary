@@ -41,6 +41,7 @@ Done in every app on 2026-12-23: the tab says the app's name, each has its own l
 | PDF | 2 (2.2) | full | yes | yes | yes | all |
 | Dev | 2 (0.1) | full | yes | yes | yes, settings | all |
 | Blog | 2 (2.2.0) | full | yes | yes | yes | all |
+| Research | 2 (0.1.0) | full | yes | yes | yes | all |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
 | Tasks | 2 (0.3.0) | full | yes | yes | yes | all |
 
@@ -62,6 +63,12 @@ A focus timer with tasks. Its saved-value store and shared timer are the pattern
 Its looks (Glass, Brutal, Retro, Minimal) and 12 themes are its own and stay. Best small example of an offline copy for a content site, and of saved items with backup.
 1. It publishes itself every day at 07:00 IST. Fetch before working and again before pushing.
 2. Later: search inside the text of posts, series of posts.
+
+### Research (amber, content): 0.1, at level 2
+Grew from the Blog's shell, with one look (squared paper) and System, Light, Dark and Sepia. `scripts/check-facts.mjs` compares every number on a page with the paper's own text: take it from there if another app needs facts checked against a source.
+1. It publishes itself on Monday, Wednesday and Friday at 09:30 IST. Fetch before working and again before pushing.
+2. Pages from the start are `depth: brief`, written from the main parts of each paper. New ones are `deep`, and the checks refuse anything else.
+3. Later: rewrite the most important brief pages in depth, series of papers on one subject.
 
 ### Draw (magenta, tool): brought up to level 2 in 1.0.0-rc.2
 The model for two tabs on one document, and for Undo everywhere.

@@ -114,7 +114,7 @@ function audit([key, app]) {
   // ---- State of the repo: for information, except stale content
   const dirty = git(dir, 'status', '--porcelain').split('\n').filter(Boolean).length
   add('Repo', 'nothing uncommitted', dirty ? null : true, dirty ? `${dirty} files: someone may be working here` : '')
-  if (content) {
+  if (content && app.staleAfterHours) { // Research may publish nothing for weeks
     const last = Number(git(dir, 'log', '-1', '--format=%ct', '--', app.content)) * 1000, hours = Math.round((Date.now() - last) / 36e5)
     add('Repo', `new content within ${app.staleAfterHours} hours`, last ? hours <= app.staleAfterHours : null, last ? `last local commit ${hours}h ago (git fetch first)` : 'no history')
   }

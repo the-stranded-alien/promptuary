@@ -19,6 +19,7 @@ Small, private, fast tools that run in your browser, plus a hub site and a newsl
 | Hub website | [`website/`](website/) | 🟣 violet | <https://promptuary.in> |
 | Newsletter | [`facet/`](facet/) | 🟡 amber | <https://news.promptuary.in> |
 | Blog: technical deep dives | [`blogs/`](blogs/) | 🟡 amber | <https://blogs.promptuary.in> |
+| Research: important papers in plain words | [`research/`](research/) | 🟡 amber | <https://research.promptuary.in> |
 | PDF: private PDF, image and document tools | [`pdf/`](pdf/) | 🟢 teal | <https://pdf.promptuary.in> |
 | Dev: everyday developer tools | [`dev/`](dev/) | 🟢 teal | <https://dev.promptuary.in> |
 | AI: a course on AI and data science | [`ai/`](ai/) | 🟣 violet | <https://ai.promptuary.in> |

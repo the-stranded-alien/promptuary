@@ -37,6 +37,7 @@ Promptuary/
 ├── macos-widget/           ← Mac desktop widget that opens each app's website (built by its build.sh)
 ├── ai_vault/               ← Promptuary AI Vault (prompts, skills, commands), own repo
 ├── facet/                  ← Promptuary Newsletter (editions, reading list, composer), own repo
+├── research/               ← Promptuary Research (papers explained in plain words), own repo
 ├── ai/                     ← AI course (AI and data science), own repo
 ├── learn/                  ← Learn course (software engineering), own repo
 ├── ai-frame/               ← AI Frameworks course (part of Learn), own repo

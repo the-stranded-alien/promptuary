@@ -27,7 +27,7 @@ The logo is an isometric cube folded around a **P**. Five coloured facets meet a
 | Facet | Logo hex | Pillar | Used by |
 |---|---|---|---|
 | **Violet** | `#581CF9` | **AI skills**. Also the primary brand colour | Hub website, Markdown, AI Vault, AI features in every app |
-| **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter, Blog |
+| **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter, Blog, Research |
 | **Teal** | `#21A98D` | **Dev tools**: utilities, data, builders | Todos, PDF, Dev |
 | **Coral** | `#F75153` | **Focus**: time, tasks, attention | Tasks (Pomodoro) |
 | **Magenta** | `#EB2C87` | **Create**: drawing, design, media | Draw |
@@ -188,6 +188,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | `notes/` | Notes | amber | notes.promptuary.in | Next.js 16 static export |
 | `facet/` | Newsletter (editions, reading list, composer) | amber | news.promptuary.in | Next.js 16 static export |
 | `blogs/` | Blog (technical posts) | amber | blogs.promptuary.in | React 19 + Vite, prerendered |
+| `research/` | Research (papers explained in plain words) | amber | research.promptuary.in | React 19 + Vite, prerendered |
 | `ai-frame/` | AI Frameworks (part of Learn: Pydantic AI, LangChain, LangGraph, Temporal) | amber | ai-frameworks.promptuary.in | Static HTML + JS modules, no build; optional local FastAPI backend |
 | `ai/` | AI (a course on AI and data science) | violet | ai.promptuary.in | Static HTML + JS modules, built from Markdown by a small script |
 | `learn/` | Learn (a course on software engineering, from programming to system design) | amber | learn.promptuary.in | Static HTML + JS modules, the same engine as AI |
