@@ -71,7 +71,7 @@ Reference: `markdown/src/backup.js` (zip). If someone has real work and hasn't b
 ## Undo, trash, history
 
 - Every delete has Undo in a toast. Undo puts it back **where it was**: same place, same selection, same links.
-- Confirm only what can't be undone. Undo is better than asking "Are you sure?".
+- Confirm only what can't be undone. Undo is better than asking "Are you sure?". While a dialog is open, show the message inside it: nothing behind a dialog can be clicked.
 - Bigger things go to a Trash for 30 days (Todos has it).
 - Editors keep about 30 versions of each document, with a readable comparison. Take one before any large automatic change: AI edits, replace all, restore.
 - In text fields, use the browser's own editing so ⌘Z keeps working. Setting `value` from code wipes the undo history.
@@ -84,6 +84,8 @@ People have two tabs open. Without care the older one overwrites the newer.
 - A tab that hears of a change reloads that item. If the user is typing in it, keep their text and offer a choice; don't swap it under them.
 - Save single items, not the whole list, so two tabs editing different things don't clash.
 - Settings follow in every open tab at once.
+- When both tabs changed the same document, remember what storage held when you last looked. Different now: merge the two against it, then save (`draw/src/lib/sceneMerge.ts`). Do the comparing and saving in one database transaction or one queue.
+- Undo in one tab must not bring back or remove what the other did.
 
 ## Storage section
 
@@ -111,13 +113,13 @@ For apps that work with files (Markdown, Draw, PDF):
 | App | User's work | Settings | Other tabs |
 |---|---|---|---|
 | Markdown | IndexedDB `markdown-workspace` | `markdown-*` | BroadcastChannel |
-| Draw | IndexedDB `forgeboard-workspace`, `forgeboard-my-icons` | `forgeboard-*` | none |
+| Draw | IndexedDB `forgeboard-workspace`, `forgeboard-my-icons` | `forgeboard-*` | BroadcastChannel; a board changed in both is merged by element |
 | Todos | IndexedDB `todos-db` | localStorage | BroadcastChannel `todos-sync` |
 | Newsletter | IndexedDB `facet` | `facet-prefs` | yes |
 | PDF | localStorage `pdf-*` (drafts and form details) | `pdf-*` | none |
 | Notes | localStorage `notes-list`, `notes-content-<id>` | `tt-theme`, `notes-contrast` | `storage` event |
 | Tasks | localStorage `pm-*` | `pm-*` | none |
 | AI Vault | localStorage `ai-vault-data` | `ai-vault-prefs` | `storage` event |
-| Blog | none | `promptuary-blog:*` | settings only |
+| Blog | localStorage `promptuary-blog:library` (saved posts, history) | `promptuary-blog:settings` | `storage` event |
 
 Check the code before relying on this table.

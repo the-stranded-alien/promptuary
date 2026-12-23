@@ -199,7 +199,7 @@ Build once per app, use everywhere. Markdown's versions are the reference (`mark
 
 ## Words
 
-Follow `promptuary-brand`. In short: sentence case, plain words, verbs on buttons, British spelling in Promptuary's own writing (colour, favourite). Draw still uses American spelling: change it as a whole or not at all, never half.
+Follow `promptuary-brand`. In short: sentence case, plain words, verbs on buttons, British spelling in Promptuary's own writing (colour, favourite). Change an app as a whole or not at all, never half. Names in code and saved data keep their spelling.
 
 | Say | Not |
 |---|---|

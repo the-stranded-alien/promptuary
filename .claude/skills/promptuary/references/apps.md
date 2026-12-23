@@ -1,6 +1,6 @@
 # The apps: where each one is, and what to do next
 
-Measured 2026-12-22 on the live sites and the source. **Run `audit.mjs` and `family-check.mjs` again before starting:** this page gets old. Update an app's row when its level changes.
+Measured 2026-12-22, updated 2026-12-23 on the live sites and the source. **Run `audit.mjs` and `family-check.mjs` again before starting:** this page gets old. Update an app's row when its level changes.
 
 ## Best version of each thing
 
@@ -20,6 +20,8 @@ Copy from here, then adapt.
 | Settings, Help, ⌘K, What's new, theme and offline in a small Next.js app | `notes/src/components/`, `notes/src/lib/look.ts`, `pwa.ts`, `notes/scripts/offline.mjs` |
 | Keeping the last build's files | `markdown/scripts/keep-previous-assets.mjs` |
 | Migrations and crash recovery | `draw/` (`pdrawFormat`, workspace database) |
+| Two tabs changing one document | `draw/src/lib/sceneMerge.ts`, `tabs.ts`, `components/studio/useBoards.ts` |
+| Messages inside an open dialog | `draw/src/components/studio/Toasts.tsx`, `blogs/src/components/ToastRegion.tsx` |
 
 ## All apps, first
 
@@ -27,8 +29,8 @@ The same small changes in every app, best done as one short round:
 
 1. The tab says "Promptuary …" → the app's name only.
 2. All share one favicon → its own logo, in the header and install icons too.
-3. `og:site_name` is missing in Markdown, Draw, PDF and Todos.
-4. Header ends with Settings, then Help. Only Markdown, Notes and Tasks do today.
+3. `og:site_name` is missing in Markdown, PDF and Todos.
+4. Header ends with Settings, then Help. Markdown, Notes, Tasks, Blog and Draw do.
 5. Mark at 28px, and the name in the app's colour.
 
 The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
@@ -40,16 +42,16 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 | Markdown | 3, with small gaps in 1 | full | yes | yes | zip | **build only** |
 | Todos | 2 | side list, no Versions section | yes | yes | yes | lint, tests, build |
 | Newsletter | 2 | 780px, order differs | yes | yes | yes | all |
-| Draw | 2, 1 not finished | side list, own names | yes | yes | yes | all |
+| Draw | 2 (1.0.0-rc.2) | full | yes | yes | yes | all |
 | AI Vault | 2, small library | 780px, order differs | yes | yes | yes | all |
 | PDF | 2 except backup | order differs | yes | yes | **no** | all |
-| Blog | 1 not finished | 880px, own style | **no** | search | not needed | **build and posts only** |
+| Blog | 2 (2.2.0) | full | yes | yes | yes | all |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
 | Tasks | 2 (0.3.0) | full | yes | yes | yes | all |
 
 ## App by app
 
-Order of work: **Blog**, then Draw, PDF, Todos, AI Vault, Newsletter, Markdown. Blog is furthest from the family. Notes and Tasks are done.
+Order of work: PDF, Todos, AI Vault, Newsletter, Markdown. Notes, Tasks, Blog and Draw are done.
 
 ### Notes (amber, tool): brought up to level 2 in 0.3.0
 Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for small apps.**
@@ -61,21 +63,17 @@ A focus timer with tasks. Its saved-value store and shared timer are the pattern
 1. Later: rename a task, choose its number of sessions, reorder by dragging, a weekly chart of focus time.
 2. Todos has a Pomodoro as well. Keep both simple, and don't grow the same feature twice.
 
-### Blog (amber, content)
-1. Manifest, service worker, apple icon.
-2. Unit tests and a browser check with axe. CI on Node 24 with lint and tests. It publishes daily with only a build check.
-3. Settings 760px and radius 18, with sections named as in the family: Appearance, Accessibility, Reading, Features, Storage, Versions, About.
-4. Header 56px, not 65.
-5. It has a switch for on-device AI, under its own name. Call it Hide AI features, in Features.
-6. Its looks (Glass, Brutal, Retro, Minimal) are its own and stay.
+### Blog (amber, content): brought up to level 2 in 2.2.0
+Its looks (Glass, Brutal, Retro, Minimal) and 12 themes are its own and stay. Best small example of an offline copy for a content site, and of saved items with backup.
+1. It publishes itself every day at 07:00 IST. Fetch before working and again before pushing.
+2. Later: search inside the text of posts, series of posts.
 
-### Draw (magenta, tool)
-1. **It asks `esm.sh` for Chinese fonts on every visit.** Its security policy blocks them (230 errors), so nothing leaves, but the cause should go. `EXCALIDRAW_ASSET_PATH` is set, and Excalidraw still adds its own CDN as a second place to look: serve that font from the app, or take the fallback out.
-2. Header 56px, not 52. No `h1`. One button without a name; five `title=` tooltips.
-3. Sections: "Data & backup" → Storage, "Behavior" → Features, add Versions, Shortcuts → Help.
-4. Apple icon, brand tokens (three icon rules behind), Node 24, changes in other tabs, Hide AI features.
-5. American spelling ("color", "Behavior"): change all of it at once.
-6. `forgeboard-*` names stay for ever.
+### Draw (magenta, tool): brought up to level 2 in 1.0.0-rc.2
+The model for two tabs on one document, and for Undo everywhere.
+1. After an upgrade of the canvas engine the build stops if `scripts/after-build.mjs` finds nothing to change. Look at what the engine does now, then adjust it.
+2. `forgeboard-*` names stay for ever.
+3. Its canvas toolbar belongs to the engine, so `family-check` skips it (tooltips by `title=`, one button without a name).
+4. Later: explain a diagram on the device, a trash for boards.
 
 ### PDF (teal, tool)
 1. **Backup** for saved forms, invoices, shop products and bill numbers. Bills can't be made again.

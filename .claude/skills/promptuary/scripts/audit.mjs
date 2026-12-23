@@ -73,7 +73,7 @@ function audit([key, app]) {
   add('Look', 'no browser dialogs', !native.length, native.map(([f]) => f).slice(0, 2).join(', '))
 
   // ---- Shell
-  const settings = code.filter(([f]) => /settings/i.test(f)).map(([, t]) => t).join('\n')
+  const settings = code.filter(([f]) => /settings|sections|storage(panel|section)/i.test(f)).map(([, t]) => t).join('\n')
   const sections = ['Appearance', 'Storage', 'Versions', 'About'].filter((s) => !new RegExp(`(label|title)[:=]\\s*["']${s}["']`).test(settings))
   add('Shell', 'the standard Settings sections', !sections.length, sections.length ? `missing: ${sections.join(', ')}` : '')
   seen('Shell', 'command palette or search (⌘K)', /CommandPalette|<Palette|metaKey[^\n]*["']k["']|["']k["'][^\n]*metaKey/i)
@@ -103,7 +103,7 @@ function audit([key, app]) {
   add('Quality', 'real-Chrome checks with axe', tests.some((p) => /axe/.test(read(p)) && /playwright/.test(read(p))) || files.some((p) => /axe/.test(read(p)) && /playwright/.test(read(p))))
   add('Quality', 'CI runs lint', /lint/.test(ci) || (/run check/.test(ci) && /lint/.test(check)))
   add('Quality', 'CI runs tests', /npm (run )?test\b/.test(ci) || (/run check/.test(ci) && /test/.test(check)))
-  add('Quality', 'CI uses Node 24', /node-version:\s*["']?24/.test(ci), ci.match(/node-version:\s*(\S+)/)?.[1] ?? 'no workflow')
+  add('Quality', 'CI uses Node 24', /node-version:\s*["']?24/.test(ci) || (/node-version-file:\s*\.nvmrc/.test(ci) && /^v?24/.test(read(join(dir, '.nvmrc')))), ci.match(/node-version:\s*(\S+)/)?.[1] ?? 'no workflow')
   const release = has(/const RELEASES\b/) || ['public/whats-new.json'].find((f) => existsSync(join(dir, f)))
   add('Quality', 'release notes in the app', !!release, release || 'no RELEASES list')
   const shown = release && read(join(dir, release)).match(/APP_VERSION\s*=\s*["']([\w.-]+)["']|["']?version["']?:\s*["']([\w.-]+)["']/)?.slice(1).find(Boolean)

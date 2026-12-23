@@ -48,6 +48,7 @@ async function check({ key, app, url }) {
       try { man = manifest && JSON.parse(await get(manifest.href)) } catch { /* reported as missing */ }
       const probe = document.createElement('i'); probe.style.color = 'var(--accent)'; document.body.append(probe)
       const accent = getComputedStyle(probe).color; probe.remove()
+      // Draw's canvas engine draws its own toolbar (.excalidraw), which isn't ours to change.
       return {
         title: document.title, facet: root.dataset.facet, accent, lang: root.lang,
         header: header && Math.round(header.getBoundingClientRect().height),
@@ -57,8 +58,8 @@ async function check({ key, app, url }) {
         worker: !!(await navigator.serviceWorker?.getRegistration().catch(() => null)),
         main: document.querySelectorAll('main').length, h1: document.querySelectorAll('h1').length,
         overflow: root.scrollWidth - innerWidth,
-        nativeTips: document.querySelectorAll('button[title], a[title]').length,
-        unlabelled: [...document.querySelectorAll('button, a[href]')].filter((e) => e.offsetParent && !e.textContent.trim() && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') && !e.querySelector('img[alt]:not([alt=""])')).length,
+        nativeTips: [...document.querySelectorAll('button[title], a[title]')].filter((e) => !e.closest('.excalidraw')).length,
+        unlabelled: [...document.querySelectorAll('button, a[href]')].filter((e) => e.offsetParent && !e.closest('.excalidraw') && !e.textContent.trim() && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby') && !e.querySelector('img[alt]:not([alt=""])')).length,
         blankIcons: [...document.querySelectorAll('svg *')].filter((e) => { const s = getComputedStyle(e); return /^rgb\(10, 11, [1-4]\)$/.test(s.fill) || /^rgb\(10, 11, [1-4]\)$/.test(s.stroke) }).length,
       }
     })
