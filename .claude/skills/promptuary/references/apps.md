@@ -29,8 +29,8 @@ The same small changes in every app, best done as one short round:
 
 1. The tab says "Promptuary …" → the app's name only.
 2. All share one favicon → its own logo, in the header and install icons too.
-3. `og:site_name` is missing in Markdown and Todos.
-4. Header ends with Settings, then Help. Markdown, Notes, Tasks, Blog, Draw and PDF do.
+3. `og:site_name` is missing in Markdown.
+4. Header ends with Settings, then Help. Markdown, Notes, Tasks, Blog, Draw, PDF and Todos do.
 5. Mark at 28px, and the name in the app's colour.
 
 The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
@@ -40,7 +40,7 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 | App | Level today | Settings | Offline | Palette | Backup | Checks in CI |
 |---|---|---|---|---|---|---|
 | Markdown | 3, with small gaps in 1 | full | yes | yes | zip | **build only** |
-| Todos | 2 | side list, no Versions section | yes | yes | yes | lint, tests, build |
+| Todos | 2 (0.3) | full | yes | yes | yes | all |
 | Newsletter | 2 | 780px, order differs | yes | yes | yes | all |
 | Draw | 2 (1.0.0-rc.2) | full | yes | yes | yes | all |
 | AI Vault | 2, small library | 780px, order differs | yes | yes | yes | all |
@@ -51,7 +51,7 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 
 ## App by app
 
-Order of work: Todos, AI Vault, Newsletter, Markdown. Notes, Tasks, Blog, Draw and PDF are done.
+Order of work: AI Vault, Newsletter, Markdown. Notes, Tasks, Blog, Draw, PDF and Todos are done.
 
 ### Notes (amber, tool): brought up to level 2 in 0.3.0
 Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for small apps.**
@@ -80,10 +80,10 @@ The model for two tabs on one document, and for Undo everywhere.
 1. A new key for people's work must be added to `backup.ts`.
 2. Later: summarise and translate a document's text on the device, a list of past invoices.
 
-### Todos (teal, tool)
-1. Versions as its own section in Settings; icons in the side list.
-2. Header order: theme moves left of Settings and Help.
-3. Has no `CLAUDE.md`. Its `sw.js` and AI are good models for others.
+### Todos (teal, tool): brought up to level 2 in 0.3
+`src/components/RestoreDialog.jsx` is the best restore (what's inside, add or replace, undo), `src/db.js` reports every failed write, and `e2e/run.mjs` runs all browser checks side by side.
+1. Its copy of the brand tokens adds `.theme-scope` for the theme previews. Keep that when re-copying.
+2. Later: plan a day from a paragraph, on the device.
 
 ### AI Vault (violet, library)
 1. Apple icon and a maskable icon. Settings 760px, About last.

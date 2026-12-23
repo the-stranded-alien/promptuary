@@ -86,6 +86,7 @@ People have two tabs open. Without care the older one overwrites the newer.
 - Settings follow in every open tab at once.
 - When both tabs changed the same document, remember what storage held when you last looked. Different now: merge the two against it, then save (`draw/src/lib/sceneMerge.ts`). Do the comparing and saving in one database transaction or one queue.
 - Numbers that must be used once (bills) are taken before the work starts, from the newest saved value.
+- Change one field, not the whole item, in one transaction, and undo the same way (`changeTask` in `todos/src/db.js`).
 - Undo in one tab must not bring back or remove what the other did.
 
 ## Storage section
@@ -115,7 +116,7 @@ For apps that work with files (Markdown, Draw, PDF):
 |---|---|---|---|
 | Markdown | IndexedDB `markdown-workspace` | `markdown-*` | BroadcastChannel |
 | Draw | IndexedDB `forgeboard-workspace`, `forgeboard-my-icons` | `forgeboard-*` | BroadcastChannel; a board changed in both is merged by element |
-| Todos | IndexedDB `todos-db` | localStorage | BroadcastChannel `todos-sync` |
+| Todos | IndexedDB `todos-db` | `todos-*` | BroadcastChannel `todos-sync`, `storage` event for settings |
 | Newsletter | IndexedDB `facet` | `facet-prefs` | yes |
 | PDF | localStorage `pdf-*` (drafts, forms, products, bill number) | `pdf-*` | `storage` event |
 | Notes | localStorage `notes-list`, `notes-content-<id>` | `tt-theme`, `notes-contrast` | `storage` event |

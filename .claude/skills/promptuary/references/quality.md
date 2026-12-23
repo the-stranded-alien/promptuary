@@ -124,3 +124,10 @@ New dependencies need a reason: size, licence, last release, and whether fifty l
 - A service worker from another project on the same `localhost` port serves old files. Unregister it, or use another port.
 - `position: fixed` inside something with a filter or transform is positioned by that element, not the window.
 - OPFS can stand in for a disk folder in tests: the system file dialog can't be automated.
+
+## Mistakes already made once
+
+- An error boundary with a changing `key` rebuilds the view and loses what's being typed. Reset it with a prop.
+- A test that fails one time in four is usually a real bug. Find it before running again.
+- Look at every picture that ships. Icons came out torn from a script nobody checked.
+- `failed += await run()` in parallel loops loses counts. Await first, then add.
