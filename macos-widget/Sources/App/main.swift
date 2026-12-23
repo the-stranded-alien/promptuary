@@ -1,6 +1,7 @@
 import AppKit
 import OSLog
 import SwiftUI
+import WidgetKit
 
 /// The app that carries the widget. A click on a widget icon starts it with a link: it opens the
 /// website and quits, without a window or a Dock icon. Opened by hand, it shows the same icons.
@@ -27,7 +28,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // A link that started the app can arrive just after launch.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-            if !self.openedLink { self.showWindow() }
+            guard !self.openedLink else { return }
+            // Redraws widgets already on the desktop after an update.
+            WidgetCenter.shared.reloadAllTimelines()
+            self.showWindow()
         }
     }
 

@@ -26,6 +26,11 @@ compile "$EXT/Contents/MacOS/PromptuaryWidget" -module-name PromptuaryWidget -pa
 
 cp Resources/App-Info.plist "$APP/Contents/Info.plist"
 cp Resources/Widget-Info.plist "$EXT/Contents/Info.plist"
+# A new number for every build, so macOS does not reuse what it kept from the last one.
+BUILD="$(date +%Y%m%d%H%M%S)"
+for plist in "$APP/Contents/Info.plist" "$EXT/Contents/Info.plist"; do
+  /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$plist"
+done
 cp -R Resources/icons "$APP/Contents/Resources/"
 cp -R Resources/icons "$EXT/Contents/Resources/"
 
@@ -51,6 +56,8 @@ if [[ "${1:-}" == --install ]]; then
     echo "$TARGET is a different app. Move it away, then run this again." >&2
     exit 1
   fi
+  # Stop the old copy first: macOS can keep using its widget after the files are gone.
+  pkill -f "$TARGET/Contents/" || true
   rm -rf "$TARGET"
   # Moved, not copied, so macOS does not list the widget twice.
   mv "$APP" "$TARGET"

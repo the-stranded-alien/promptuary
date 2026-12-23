@@ -23,6 +23,8 @@ struct LauncherView: View {
 
     var body: some View {
         grid
+            // The icons never change, so show them while macOS loads the widget, not grey boxes.
+            .unredacted()
             .widgetURL(PromptuaryApp.hub.link)
             .containerBackground(.background, for: .widget)
     }

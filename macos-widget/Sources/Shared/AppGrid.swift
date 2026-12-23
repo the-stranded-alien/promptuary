@@ -1,4 +1,4 @@
-import AppKit
+import ImageIO
 import SwiftUI
 import WidgetKit
 
@@ -68,7 +68,7 @@ struct AppGrid: View {
     private func tile(_ app: PromptuaryApp) -> some View {
         Link(destination: app.link) {
             VStack(spacing: nameLines > 1 ? 2 : 4) {
-                AppIcon(id: app.id)
+                AppIcon(id: app.id, size: iconSize)
                     .frame(width: iconSize, height: iconSize)
                 VStack(spacing: 0) {
                     // Each line shrinks on its own: one wrapped text is cut short instead.
@@ -99,11 +99,11 @@ extension AppGrid {
 
 private struct AppIcon: View {
     let id: String
+    let size: CGFloat
 
     var body: some View {
-        if let url = Bundle.main.url(forResource: id, withExtension: "png", subdirectory: "icons"),
-           let image = NSImage(contentsOf: url) {
-            let icon = Image(nsImage: image).resizable()
+        if let picture = Self.load(id, pixels: Int(size * 2)) {
+            let icon = Image(decorative: picture, scale: 2).resizable()
             if #available(macOS 15.0, *) {
                 // Without this, a tinted or clear desktop flattens each icon to a plain hexagon.
                 icon.widgetAccentedRenderingMode(.fullColor).scaledToFit()
@@ -111,5 +111,16 @@ private struct AppIcon: View {
                 icon.scaledToFit()
             }
         }
+    }
+
+    /// Decodes the icon at the size it is drawn. macOS gives a widget little memory, and
+    /// a widget that goes over it stays blank.
+    private static func load(_ id: String, pixels: Int) -> CGImage? {
+        guard let url = Bundle.main.url(forResource: id, withExtension: "png", subdirectory: "icons"),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: pixels,
+        ] as CFDictionary)
     }
 }
