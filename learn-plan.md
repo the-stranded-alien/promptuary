@@ -1,17 +1,12 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 4 are done. Paused before phase 5.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 5 are done.**
 
-**Where to pick up (2026-12-23)**
+**Where to pick up (2026-12-24)**
 
-- Done: 1 to 4. Versions: Learn 0.4, AI 0.4, AI Frameworks 0.8.
-- Next: phase 5, One library. A first draft exists but was never run or tested, and no course has it. It is kept outside this repo, in `~/.claude/plans/2854e649-c68c-4625-961d-1d5041187a97-drafts/phase-5-draft.patch`. Apply it here with `git apply`, then:
-  - add the names `library` and `remember` to `KEYS` in each `config.js`, as `<prefix>-library` and `<prefix>-remember`
-  - use `lessonButtons` instead of `listenButton` in `ai-frame/web/static/app.js`
-  - sync the kit, run `npm run assets` for the new icon, then build and test
-- The draft keeps the old list of finished lessons where it is, and adds a second name for saved lessons and history. Nothing has to be moved, which is safer than the first idea below. Cards wait for phase 9.
-- Still to do, in order: 5, 6, 7, 8, 9, 10.
+- Done: 1 to 5. Versions: Learn 0.5, AI 0.5, AI Frameworks 0.9.
+- Still to do, in order: 6, 7, 8, 9, 10.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -196,11 +191,11 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *Progress, saved lessons and backup behave the same.*
 
-- [ ] One model: `done`, `saved`, `history` (with % read), `cards`, `settings`. The old progress lists are read and moved over, and stay untouched for two releases.
-- [ ] A **Library** page: Continue, Saved, Done.
-- [ ] A lesson can be marked done, or not done, by hand. Today it only happens by pressing Next.
-- [ ] Backup format 2, still reading format 1: shows what is inside, adds without deleting, brings settings back, offers Undo.
-- [ ] Changes show in other open tabs.
+- [x] One model: done, saved, history (with % read) and settings. The list of finished lessons stays where it always was, and saved lessons and history get a name of their own. Nothing had to be moved. Cards come with phase 9.
+- [x] A **Library** page: Continue, Saved, Done.
+- [x] A lesson can be marked done, or not done, by hand. Today it only happens by pressing Next.
+- [x] Backup format 2, still reading format 1: shows what is inside, adds without deleting, brings settings back, offers Undo.
+- [x] Changes show in other open tabs.
 
 **Done when:** back up, empty the browser, restore gives the same data in all three, also from a backup made today.
 
