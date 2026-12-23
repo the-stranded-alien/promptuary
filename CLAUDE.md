@@ -34,6 +34,7 @@ Promptuary/
 ├── scripts/sync-learn-kit.sh ← the same for learn-kit/, in the three courses
 ├── learn-kit/              ← what Learn, AI and AI Frameworks share. Change it here, never in a course
 ├── learn-plan.md           ← the ten phases that bring the three courses to common ground
+├── scripts/learn-links.mjs ← checks `learn-kit/links.json`, the related lessons in two courses
 ├── scripts/link-skills.sh  ← makes the root skills available inside an app folder
 ├── .claude/skills/         ← promptuary and promptuary-* skills (below)
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
@@ -57,6 +58,7 @@ Promptuary/
 | `promptuary-landing` | Hub website, product landing pages, heroes, bento features, galleries |
 | `promptuary-charts` | ECharts charts, dashboards, KPI tiles |
 | `promptuary-motion` | anime.js animation, React Bits effects, micro-interactions |
+| `promptuary-learn` | The three courses: the shared `learn-kit/`, lessons, paths, links between courses, the quarterly recheck |
 | `promptuary-new-app` | Scaffolding a new app or site folder |
 | `promptuary-email` | Newsletter issues, email templates, newsletter app |
 | `promptuary-ship` | Verification and release checklist before calling anything done |

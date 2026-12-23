@@ -106,17 +106,12 @@ The model for browser checks: `scripts/browser.mjs` runs four groups side by sid
 1. What it exports asks no other server for anything (`src/exportAssets.js`). Keep it so.
 2. Later: `src/App.jsx` is very large. Move parts out when you touch them.
 
-### AI and Learn (amber): courses, live since 2026-12-23
-- `ai.promptuary.in`: a course on AI. `learn.promptuary.in`: software engineering, cloud, distributed systems, databases, AI and system design. Static pages, free, no account.
-- Folders `ai/` and `learn/`, each its own repo with a `CLAUDE.md` on how lessons are written. They share one engine with AI Frameworks: `learn-kit/`, copied into each by `scripts/sync-learn-kit.sh --write`. Never change a copy inside a course.
-- What a course has: everything in level 1, plus a clear path through lessons, progress saved in the browser with backup, search across lessons, code that can be copied, diagrams as text, offline lessons, read aloud, printed pages.
-- Lessons go out of date: each shows when it was last checked. Every fact has a source, as in the Blog.
-- AI exists in both. Learn links to the AI course for the depth and doesn't copy it.
-
-### AI Frameworks (amber, course, part of Learn)
-- Folder `ai-frame/`, address `ai-frameworks.promptuary.in`. It is the first Learn course. The broader AI course (`ai`) is a separate product.
-- It adopts the family look without React: the header, Settings, Help and search are plain modules in `web/static/shell.js`, and icons come from `tools/build-icons.mjs`.
-- Live since 2026-12-23. Only `web/static` is deployed. Still missing: offline lessons (service worker). Its header is 2px taller because of the thick line.
+### Learn, AI and AI Frameworks (amber): three courses, one engine
+- `learn.promptuary.in` (software engineering, 247 lessons), `ai.promptuary.in` (AI and data science, 198) and `ai-frameworks.promptuary.in` (Pydantic AI, LangChain, LangGraph and Temporal, 57). Static pages, free, no account. Folders `learn/`, `ai/` and `ai-frame/`, each its own repo.
+- They share `learn-kit/`, copied into each by `scripts/sync-learn-kit.sh --write`. Never change a copy inside a course. How it all works is in the `promptuary-learn` skill.
+- All three have: two looks, a real address for each lesson (old `/#lesson` links work), offline reading, one library with backup and undo, paths, a quiz and flash cards that come back, listening, on-device summaries and translation where the browser can, a ⌘K that finds lessons, actions, Settings and Help, and "Go deeper" links to each other.
+- Lessons go out of date: each shows when it was last checked, corrections are shown in the lesson, and there is a recheck every quarter.
+- Only AI Frameworks has live offices, which need its backend on the reader's own computer. Only `web/static` is deployed.
 
 ## Agreed exceptions
 

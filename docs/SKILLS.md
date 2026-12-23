@@ -25,6 +25,7 @@ Community skills supply *technique*. They never override Promptuary colours, fon
 | **promptuary-landing** | ours | Hub site and product landing pages |
 | **promptuary-charts** | ours | ECharts dashboards and KPI tiles |
 | **promptuary-motion** | ours | anime.js presets, React Bits effects |
+| **promptuary-learn** | ours | Any work on the three courses or `learn-kit/` |
 | **promptuary-new-app** | ours | Scaffolding a new app or site |
 | **promptuary-email** | ours | Newsletter and email templates |
 | **promptuary-ship** | ours | Verification and release checklist |

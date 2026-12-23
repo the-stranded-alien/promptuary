@@ -1639,3 +1639,4 @@ html:not(.js) .apps-menu:is(:hover, :focus-within) .apps-panel { opacity: 1; vis
 .planned.three h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .planned.three .plan:focus-within { outline: 4px solid var(--accent-ink); outline-offset: 4px; }
 @media (max-width: 960px) { .planned.three .plan { grid-column: 1 / -1; } }
+.plan-go { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 4px; }

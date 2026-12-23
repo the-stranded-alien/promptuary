@@ -26,12 +26,12 @@ Written 2026-12-06, rewritten 2026-12-23. This plan says where every project sta
 | **Newsletter** | `facet/` | amber | news.promptuary.in | 2.1.0 | An edition every day, published by a scheduled task at 11:59 and 23:59 IST. No email yet |
 | **Blog** | `blogs/` | amber | blogs.promptuary.in | 2.2.2 | Over 130 technical posts. A scheduled task adds one or two a day at 07:00 IST |
 | **Research** | `research/` | amber | research.promptuary.in | 0.1.0 | 115 papers from January 2025 on, explained in plain words. A scheduled task looks for new ones on Monday, Wednesday and Friday at 09:30 IST, and publishes only a good one |
-| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.13 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
+| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.13 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 57 lessons in 12 modules, seven paths, 64 examples, quiz and flash cards |
 | **AI** | `ai/` | amber | ai.promptuary.in | 0.9 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
 | **Learn** | `learn/` | amber | learn.promptuary.in | 0.9 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
 | **Dev** | `dev/` | teal | dev.promptuary.in | 0.1 | Eleven developer tools. What people paste is never saved or sent. More tools are being written |
 
-Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, backup and restore, an offline copy (AI Frameworks doesn't have one yet), and browser checks that must pass before it deploys. What each one still lacks is in [`apps.md`](.claude/skills/promptuary/references/apps.md).
+Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, backup and restore, an offline copy, and browser checks that must pass before it deploys. What each one still lacks is in [`apps.md`](.claude/skills/promptuary/references/apps.md).
 
 **Shared foundation (done):** `brand/` (tokens, logos, ECharts theme, motion, icons), `docs/`, the `promptuary` family skill with its checking scripts, eight `promptuary-*` skills, 18 community skills, the Design System page.
 
@@ -84,8 +84,8 @@ D2 and D3 were settled by what we launched. Say so if you want to reopen them.
 
 What's left from the launch:
 
-- [x] `family-check.mjs` on the four new addresses. Dev passes. The courses have a 2px taller header, which waits for the design review. AI Frameworks has no offline copy yet (step 3).
-- [ ] Keep one copy of the course engine. AI and Learn share most of `tools/` and `site/`, and the copies already differ in places.
+- [x] `family-check.mjs` on the four new addresses. Dev passes. The courses have a 2px taller header, which waits for the design review. AI Frameworks got its offline copy on 2026-12-24.
+- [x] Keep one copy of the course engine: `learn-kit/`, since 2026-12-23 (see `learn-plan.md`).
 - [ ] Finish and release the new tools for Dev. Then update the number of tools on the hub: it says eleven in several places.
 
 ### Step 2: Loose ends (S each)
@@ -111,7 +111,7 @@ Each round: run the audit, pick from the table, build, verify, release. Suggeste
 | 7 | **Newsletter** | Test on real phones | Email, if D5 is ever reopened |
 | 8 | **Blog** | Search inside posts | Series of posts |
 | 9 | **Markdown** | Split the very large `src/App.jsx` | The desktop app in `markdown/desktop-app-plan.md` |
-| 10 | **AI Frameworks** | Offline lessons | Recheck lessons when a framework changes |
+| 10 | **AI Frameworks** | Done with `learn-plan.md` (2026-12-24) | Recheck lessons when a framework changes |
 | 11 | **Dev** | The tools being written now | A share target, so text can be sent to it from other apps |
 | 12 | **AI and Learn** | Fix what the first readers trip over | Recheck lessons each quarter, a Run button once Code exists |
 

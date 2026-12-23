@@ -1,12 +1,12 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 9 are done.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **all ten phases are done.**
 
 **Where to pick up (2026-12-24)**
 
-- Done: 1 to 9. Versions: Learn 0.9, AI 0.9, AI Frameworks 0.13.
-- Still to do, in order: 10.
+- Done: all ten phases, on 2026-12-24. Versions: Learn 0.9, AI 0.9, AI Frameworks 0.13.
+- Nothing is left in this plan. How to work on the courses from here: the `promptuary-learn` skill. Next recheck: March 2027.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -252,12 +252,12 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *It stays common ground after this plan is finished.*
 
-- [ ] The full check on all three: both looks, every theme with and without high contrast, 320 to 1440px, keyboard only, two tabs, offline, and data from today's versions.
-- [ ] Speed: Lighthouse Performance 90 or more, the other three 100. Charts and search load only when needed.
-- [ ] Hub: one **Learn** section with the three courses and "Which course is for you?". Up-to-date numbers and pictures.
-- [ ] A `promptuary-learn` skill: how the kit works, how to add a lesson, a feature or a fourth course.
-- [ ] Update `apps.md`, `PLAN.md` and each course's `CLAUDE.md`. AI Frameworks' file still says not to link it from the hub.
-- [ ] A recheck every quarter: links, framework versions, dates. The date on a lesson changes only after a real check.
+- [x] The full check on all three: both looks, every theme with and without high contrast, 320 to 1440px, keyboard only, two tabs, offline, and data from today's versions.
+- [x] Speed: Lighthouse Performance 90 or more, the other three 100. Charts and search load only when needed.
+- [x] Hub: one **Learn** section with the three courses and "Which course is for you?". Up-to-date numbers and pictures.
+- [x] A `promptuary-learn` skill: how the kit works, how to add a lesson, a feature or a fourth course.
+- [x] Update `apps.md`, `PLAN.md` and each course's `CLAUDE.md`. AI Frameworks' file still says not to link it from the hub.
+- [x] A recheck every quarter: links, framework versions, dates. The date on a lesson changes only after a real check.
 
 **Done when:** all three pass the same checks, and one change to the kit reaches all of them with one command.
 
@@ -291,8 +291,9 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 Research, the Blog and the Newsletter (a plan of their own), accounts, sync through a server, certificates, comments, a merged address, a Run button for code (waits for the **Code** idea in `PLAN.md`), a separate Recall app, new courses.
 
-## 8. Next
+## 8. How it ended
 
-1. You say yes to **L5 and L6**, or change them.
-2. Phase 1 starts with tests for saved data in Learn, and the calm design is drawn for you to look at.
-3. Commits and pushes happen only when you ask.
+- **Speed, measured on the live pages on 2026-12-24:** Lighthouse Performance 97 to 100 on seven pages, and 100 for Accessibility, Best Practices and SEO.
+- **Found on the way and fixed:** charts that were never drawn on slow computers, nine places where a path had a lesson before one that it needs, and hidden quizzes that appeared a moment late with less motion.
+- **Shared subjects** (graphs, privacy, planning, estimation) are about different things in Learn and AI. Nothing had to go.
+- **Not tested on real phones,** only in Chrome at phone widths. Summarise and Translate were tested with a stand-in for the browser's AI, not with the real model.
