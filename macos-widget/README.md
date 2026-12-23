@@ -23,7 +23,7 @@ Keep Promptuary.app in Applications: the widget lives inside it. To uninstall, d
 2. Put its icon at `Resources/icons/<id>.png` (256 × 256, transparent).
 3. Run `./build.sh --install` again.
 
-The layouts are at the end of `LauncherBoard` in `Sources/Shared/Launcher.swift`: a list of cards per row and how wide each one is. A category with more than five apps needs a wider card there.
+The layouts are at the end of `LauncherBoard` in `Sources/Shared/Launcher.swift`: a list of cards per row and how wide each one is. A category with more than five apps needs a wider card there. Put a short name between two long ones, so that names don't touch.
 
 ## How a click works
 

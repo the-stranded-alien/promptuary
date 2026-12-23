@@ -56,6 +56,7 @@ struct AppSection: Identifiable {
 
     static let websites = AppSection(name: "Websites", apps: [
         .hub,
+        .init("research", "Research", "research.promptuary.in"),
         .init("blogs", "Blog", "blogs.promptuary.in"),
         .init("news", "Newsletter", "news.promptuary.in"),
     ])

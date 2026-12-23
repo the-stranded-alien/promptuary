@@ -73,7 +73,7 @@ struct ToolsWidget: Widget {
 }
 
 struct WebsitesWidget: Widget {
-    var body: some WidgetConfiguration { category(.websites, "Promptuary, the blog and the newsletter.") }
+    var body: some WidgetConfiguration { category(.websites, "Promptuary, the blog, research and the newsletter.") }
 }
 
 struct LearnWidget: Widget {

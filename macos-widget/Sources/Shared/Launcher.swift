@@ -14,8 +14,6 @@ struct LauncherBoard: View {
         var header: CGFloat
         /// Each row's cards and how many grid units each one spans. Rows add up to the same total.
         var rows: [[(card: Card, units: Int)]]
-        /// The Promptuary card has its name beside the icon, not under it.
-        var wideHub = false
     }
 
     enum Card { case apps, tools, websites, learn, hub }
@@ -72,25 +70,13 @@ struct LauncherBoard: View {
 
     private var hub: some View {
         Link(destination: PromptuaryApp.hub.link) {
-            Group {
-                if layout.wideHub {
-                    HStack(spacing: 14) {
-                        AppIcon(id: "hub", size: layout.icon + 6)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Promptuary").font(.system(size: 19, weight: .bold)).modifier(Tone(.primary))
-                            Text("All apps").font(.system(size: 13)).modifier(Tone(.secondary))
-                        }
-                    }
-                } else {
-                    VStack(spacing: layout.icon * 0.1) {
-                        AppIcon(id: "hub", size: layout.icon + 4)
-                        Text("Promptuary")
-                            .font(.system(size: layout.name + 1, weight: .bold))
-                            .modifier(Tone(.primary))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                    }
-                }
+            VStack(spacing: layout.icon * 0.1) {
+                AppIcon(id: "hub", size: layout.icon + 4)
+                Text("Promptuary")
+                    .font(.system(size: layout.name + 1, weight: .bold))
+                    .modifier(Tone(.primary))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
             .padding(.horizontal, layout.inset)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -105,14 +91,14 @@ struct LauncherBoard: View {
 extension LauncherBoard.Layout {
     static let medium = Self(
         padding: 8, gap: 6, radius: 14, inset: 5, icon: 29, name: 8, header: 8,
-        // Half units, so "Frameworks" and "Newsletter" both get about 41 points.
-        rows: [[(.apps, 10), (.tools, 6)], [(.learn, 7), (.websites, 5), (.hub, 4)]])
+        // Half units, so Learn and Websites, with three icons each, get the same room.
+        rows: [[(.apps, 10), (.tools, 6)], [(.learn, 6), (.websites, 6), (.hub, 4)]])
     static let large = Self(
-        padding: 11, gap: 8, radius: 16, inset: 8, icon: 44, name: 10.5, header: 10,
-        rows: [[(.apps, 5)], [(.learn, 3), (.websites, 2)], [(.tools, 3), (.hub, 2)]])
+        padding: 11, gap: 8, radius: 16, inset: 8, icon: 40, name: 10, header: 10,
+        rows: [[(.apps, 10)], [(.learn, 5), (.websites, 5)], [(.tools, 6), (.hub, 4)]])
     static let extraLarge = Self(
         padding: 14, gap: 10, radius: 18, inset: 10, icon: 66, name: 12, header: 11,
-        rows: [[(.apps, 5), (.tools, 3)], [(.learn, 3), (.websites, 2), (.hub, 3)]], wideHub: true)
+        rows: [[(.apps, 5), (.tools, 3)], [(.learn, 3), (.websites, 3), (.hub, 2)]])
 }
 
 /// One category in a widget of its own, with a card per app.
@@ -165,6 +151,9 @@ private struct AppTile: View {
                     .modifier(Tone(.primary))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
+                    // A long name may reach a little past its tile, over the free space beside a
+                    // short one. So keep two long names apart in the lists in Apps.swift.
+                    .padding(.horizontal, -4)
                     // The same height for names that shrink, so icons in a row stay level.
                     .frame(height: size * 1.25)
             }
