@@ -12,6 +12,7 @@ Then, in each course: `npm run build && npm test && npm run lint && npm run chec
 | Here | In a course | What |
 |---|---|---|
 | `page/` | `site/kit/` (AI Frameworks: `web/static/kit/`) | the header, menu, lessons, Settings, Help, search, saved data, drawings, charts, quiz, `kit.css` |
+| `page/reader.js` | `kit/reader.js` | listen, summarise, translate, share, the reading line, print. To correct a lesson in public, add it to `corrections` in the course's `config.js` |
 | `tools/page.template.html` | `<lesson>/index.html` | the page around every lesson. `tools/pages.mjs` fills it, and writes the library, 404, sitemap and offline worker |
 | `tools/` | `tools/kit/` | build, search index, offline worker, icons, libraries, the check in Chrome, lint rules |
 | `test/` | `tests/kit/` | unit tests: saved data, backups, search, release notes |

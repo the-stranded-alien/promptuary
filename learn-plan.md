@@ -1,12 +1,12 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 6 are done.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 7 are done.**
 
 **Where to pick up (2026-12-24)**
 
-- Done: 1 to 6. Versions: Learn 0.6, AI 0.6, AI Frameworks 0.10.
-- Still to do, in order: 7, 8, 9, 10.
+- Done: 1 to 7. Versions: Learn 0.7, AI 0.7, AI Frameworks 0.11.
+- Still to do, in order: 8, 9, 10.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -216,12 +216,12 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *The best reading tools, on every lesson.*
 
-- [ ] The reader bar, modelled on Research's. Listen with voice, speed and pause, new in AI Frameworks.
-- [ ] Summarise and Translate on the device, only where the browser can. Code and formulas are never translated.
-- [ ] The same line of facts, and a thin bar that shows how far you have read.
-- [ ] Levels and "Read first" for AI Frameworks.
-- [ ] A "Report a mistake" link and visible corrections on every lesson.
-- [ ] Print: one clean style, always Calm.
+- [x] The reader bar, modelled on Research's. Listen with voice, speed and pause, new in AI Frameworks.
+- [x] Summarise and Translate on the device, only where the browser can. Code and formulas are never translated.
+- [x] The same line of facts, and a thin bar that shows how far you have read.
+- [x] Levels and "Read first" for AI Frameworks.
+- [x] A "Report a mistake" link and visible corrections on every lesson.
+- [x] Print: one clean style, always Calm.
 
 **Done when:** every tool works by keyboard and at 320px, and every lesson is complete without AI.
 
