@@ -37,7 +37,7 @@ Done in every app on 2026-12-23: the tab says the app's name, each has its own l
 | Todos | 2 (0.4) | full | yes | yes | yes | all |
 | Newsletter | 2 (2.1) | full | yes | yes | yes | all |
 | Draw | 2 (1.0.0-rc.2) | full | yes | yes | yes | all |
-| AI Vault | 2 (1.1), small library | full | yes | yes | yes | all |
+| AI Vault | 2 (2.0), and level 3 for folder sync, version history and the tour | full | yes | yes | yes | all |
 | PDF | 2 (2.2) | full | yes | yes | yes | all |
 | Dev | 2 (0.1) | full | yes | yes | yes, settings | all |
 | Blog | 2 (2.2.0) | full | yes | yes | yes | all |
@@ -94,7 +94,8 @@ The model for two tabs on one document, and for Undo everywhere.
 
 ### AI Vault (violet, library): brought up to level 2 in 1.1
 A Next.js static site with a full offline copy: `worker/sw.js` keeps the shell at once and every page in the background, `scripts/offline.mjs` writes the lists. `useTopDialog` in `components/ui.tsx` draws messages inside the open dialog.
-1. Later: try a prompt on the device, own prompts, import and export of single items, Open in Markdown.
+Since 2.0: people's own entries (IndexedDB, `lib/ownDb.ts`), import and export, sync to a folder (`lib/sync.ts`), bundles (`lib/bundles.ts`), tool guides with sources and dates, a tour. `scripts/index.mjs` keeps shared data out of every page: copy that for any static site whose pages carry the same large index.
+1. Later: try a prompt on the device, share one entry by link, Open in Markdown.
 
 ### Newsletter (amber, content): brought up to level 2 in 2.1
 1. It publishes itself at 11:59 and 23:59 IST. Fetch before working and again before pushing. `VERSION` in `public/sw.js` changes with an app release only.

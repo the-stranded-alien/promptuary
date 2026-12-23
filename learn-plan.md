@@ -1,12 +1,12 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 7 are done.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 8 are done.**
 
 **Where to pick up (2026-12-24)**
 
-- Done: 1 to 7. Versions: Learn 0.7, AI 0.7, AI Frameworks 0.11.
-- Still to do, in order: 8, 9, 10.
+- Done: 1 to 8. Versions: Learn 0.8, AI 0.8, AI Frameworks 0.12.
+- Still to do, in order: 9, 10.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -229,11 +229,11 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *A new reader knows where to begin, and a returning one carries on at once.*
 
-- [ ] ⌘K finds lessons, actions and Settings sections, with recent lessons when empty. Matches are marked.
-- [ ] Help that can be searched, with answers that open the feature. What's new, once after an update.
-- [ ] The same shape for each first page: what this is, Start or Continue, paths, modules.
-- [ ] Paths for AI Frameworks, such as "Only Pydantic AI" or "Reliable agents". Paths show how far you are.
-- [ ] Filters by level, module, length and done, in "Every lesson".
+- [x] ⌘K finds lessons, actions and Settings sections, with recent lessons when empty. Matches are marked.
+- [x] Help that can be searched, with answers that open the feature. What's new, once after an update.
+- [x] The same shape for each first page: what this is, Start or Continue, paths, modules.
+- [x] Paths for AI Frameworks, such as "Only Pydantic AI" or "Reliable agents". Paths show how far you are.
+- [x] Filters by level, module, length and done, in "Every lesson".
 
 **Done when:** from each first page, a new reader reaches a suitable first lesson in two clicks, and a returning one reaches their place in one.
 

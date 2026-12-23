@@ -17,7 +17,7 @@ Written 2026-12-06, rewritten 2026-12-23. This plan says where every project sta
 |---|---|---|---|---|---|
 | **Hub** | `website/` | violet | promptuary.in | none | Home, and a page for each of the eleven apps and three courses. Brutal, Glass and Retro looks |
 | **Markdown** | `markdown/` | violet | markdown.promptuary.in | 4.8.0 | Reader, editor and presenter. The family's reference app, and the only one at level 3 |
-| **AI Vault** | `ai_vault/` | violet | vault.promptuary.in | 1.1.1 | 96 entries: 39 prompts, 26 commands, 17 skills, 8 workflows, 6 evals |
+| **AI Vault** | `ai_vault/` | violet | vault.promptuary.in | 2.0.0 | 171 entries, 10 bundles and guides to nine AI tools. People keep their own entries beside them, and can sync to a folder |
 | **Draw** | `draw/` | magenta | draw.promptuary.in | 1.0.0-rc.3 | Diagrams and whiteboards. Safe in two tabs, undo for every delete |
 | **PDF** | `pdf/` | teal | pdf.promptuary.in | 2.3.0 | 73 PDF, image and document tools |
 | **Todos** | `todos/` | teal | todos.promptuary.in | 0.4.1 | Board, calendar, repeats, reminders, Plan my day, Pomodoro, share links |
@@ -26,9 +26,9 @@ Written 2026-12-06, rewritten 2026-12-23. This plan says where every project sta
 | **Newsletter** | `facet/` | amber | news.promptuary.in | 2.1.0 | An edition every day, published by a scheduled task at 11:59 and 23:59 IST. No email yet |
 | **Blog** | `blogs/` | amber | blogs.promptuary.in | 2.2.2 | Over 130 technical posts. A scheduled task adds one or two a day at 07:00 IST |
 | **Research** | `research/` | amber | research.promptuary.in | 0.1.0 | 115 papers from January 2025 on, explained in plain words. A scheduled task looks for new ones on Monday, Wednesday and Friday at 09:30 IST, and publishes only a good one |
-| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.11 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
-| **AI** | `ai/` | amber | ai.promptuary.in | 0.7 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
-| **Learn** | `learn/` | amber | learn.promptuary.in | 0.7 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
+| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.12 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
+| **AI** | `ai/` | amber | ai.promptuary.in | 0.8 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
+| **Learn** | `learn/` | amber | learn.promptuary.in | 0.8 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
 | **Dev** | `dev/` | teal | dev.promptuary.in | 0.1 | Eleven developer tools. What people paste is never saved or sent. More tools are being written |
 
 Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, backup and restore, an offline copy (AI Frameworks doesn't have one yet), and browser checks that must pass before it deploys. What each one still lacks is in [`apps.md`](.claude/skills/promptuary/references/apps.md).
@@ -94,7 +94,7 @@ What's left from the launch:
 - [x] Every site has `sitemap.xml`, `robots.txt` and a share picture (`brand/share/build.mjs`). Dev's picture goes out with its next release. All 14 use the same logo now.
 - [x] Brand sync: `scripts/sync-brand.sh` says which copies are out of date. All 24 match (2026-12-23).
 - [x] Root docs list AI, Learn, AI Frameworks and Dev as live.
-- [ ] AI Vault: add our own `promptuary-*` skills as entries.
+- [x] AI Vault: add our own `promptuary-*` skills as entries. Done in 1.10.0, rewritten for any project.
 
 ### Step 3: Improve every app (one at a time)
 
@@ -102,7 +102,7 @@ Each round: run the audit, pick from the table, build, verify, release. Suggeste
 
 | Order | App | Improve first | Then |
 |---|---|---|---|
-| 1 | **AI Vault** | Your own prompts, saved on the device | Try a prompt on the device, share or import one entry, more content |
+| 1 | **AI Vault** | Your own prompts, saved on the device (done in 2.0) | Try a prompt on the device, share one entry by link |
 | 2 | **Todos** | Sync to a folder, so tasks reach a second device | Plan a day from a paragraph, tasks from messy text, a weekly review |
 | 3 | **Notes** | Tags and pinned notes | Version history, Open in Markdown, images (needs a move to IndexedDB) |
 | 4 | **Draw** | 1.0.0 (D7) | A trash for boards, explain a diagram on the device |

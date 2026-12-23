@@ -12,6 +12,8 @@ Then, in each course: `npm run build && npm test && npm run lint && npm run chec
 | Here | In a course | What |
 |---|---|---|
 | `page/` | `site/kit/` (AI Frameworks: `web/static/kit/`) | the header, menu, lessons, Settings, Help, search, saved data, drawings, charts, quiz, `kit.css` |
+| `page/paths.js`, `page/find.js` | `kit/` | paths, Continue and filters; the search on ⌘K and Help. Common Help topics are in `find.js`, a course adds its own in `config.js` |
+| `tools/lists.mjs` | | makes the paths, the cards and "Every lesson". It stops when a path has a lesson before one that it needs |
 | `page/reader.js` | `kit/reader.js` | listen, summarise, translate, share, the reading line, print. To correct a lesson in public, add it to `corrections` in the course's `config.js` |
 | `tools/page.template.html` | `<lesson>/index.html` | the page around every lesson. `tools/pages.mjs` fills it, and writes the library, 404, sitemap and offline worker |
 | `tools/` | `tools/kit/` | build, search index, offline worker, icons, libraries, the check in Chrome, lint rules |
