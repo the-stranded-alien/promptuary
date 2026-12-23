@@ -25,13 +25,7 @@ Copy from here, then adapt.
 
 ## All apps, first
 
-The same small changes in every app, best done as one short round:
-
-1. The tab says "Promptuary …" → the app's name only.
-2. All share one favicon → its own logo, in the header and install icons too.
-3. `og:site_name` is missing in Markdown.
-4. Header ends with Settings, then Help. Markdown, Notes, Tasks, Blog, Draw, PDF and Todos do.
-5. Mark at 28px, and the name in the app's colour.
+Done in every app on 2026-12-23: the tab says the app's name, each has its own logo, `og:site_name`, Settings then Help last in the header, a 28px mark. `family-check.mjs` finds it if one slips back.
 
 The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
 
@@ -39,11 +33,11 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 
 | App | Level today | Settings | Offline | Palette | Backup | Checks in CI |
 |---|---|---|---|---|---|---|
-| Markdown | 3, with small gaps in 1 | full | yes | yes | zip | **build only** |
-| Todos | 2 (0.3) | full | yes | yes | yes | all |
-| Newsletter | 2 | 780px, order differs | yes | yes | yes | all |
+| Markdown | 3 (4.7) | full | yes | yes | zip | all |
+| Todos | 2 (0.4) | full | yes | yes | yes | all |
+| Newsletter | 2 (2.1) | full | yes | yes | yes | all |
 | Draw | 2 (1.0.0-rc.2) | full | yes | yes | yes | all |
-| AI Vault | 2, small library | 780px, order differs | yes | yes | yes | all |
+| AI Vault | 2 (1.1), small library | full | yes | yes | yes | all |
 | PDF | 2 (2.2) | full | yes | yes | yes | all |
 | Blog | 2 (2.2.0) | full | yes | yes | yes | all |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
@@ -51,7 +45,7 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 
 ## App by app
 
-Order of work: AI Vault, Newsletter, Markdown. Notes, Tasks, Blog, Draw, PDF and Todos are done.
+Every app is at level 2 or higher. What's left for each is under "Later".
 
 ### Notes (amber, tool): brought up to level 2 in 0.3.0
 Its Settings, Help, palette, What's new, offline copy and checks are small, in TypeScript and Next.js: **the best starting point for small apps.**
@@ -85,18 +79,18 @@ The model for two tabs on one document, and for Undo everywhere.
 1. Its copy of the brand tokens adds `.theme-scope` for the theme previews. Keep that when re-copying.
 2. Later: plan a day from a paragraph, on the device.
 
-### AI Vault (violet, library)
-1. Apple icon and a maskable icon. Settings 760px, About last.
-2. Later: try a prompt on the device, own prompts, import and export of single items, Open in Markdown.
+### AI Vault (violet, library): brought up to level 2 in 1.1
+A Next.js static site with a full offline copy: `worker/sw.js` keeps the shell at once and every page in the background, `scripts/offline.mjs` writes the lists. `useTopDialog` in `components/ui.tsx` draws messages inside the open dialog.
+1. Later: try a prompt on the device, own prompts, import and export of single items, Open in Markdown.
 
-### Newsletter (amber, content)
-1. Settings 760px, About last. Its AI switch gets the family name, Hide AI features.
+### Newsletter (amber, content): brought up to level 2 in 2.1
+1. It publishes itself at 11:59 and 23:59 IST. Fetch before working and again before pushing. `VERSION` in `public/sw.js` changes with an app release only.
 2. Its reading fonts, outline icons and bold name are agreed exceptions.
 
 ### Markdown (violet, tool): the reference
-1. CI runs only the build, on Node 20. It should run lint, 197 tests and browser checks: the reference app has the weakest gate.
-2. `package.json` says 0.0.0. Brand tokens are three icon rules behind. No `CLAUDE.md`; no link to the other apps.
-3. Exported websites with some styles load fonts from Google. Bundle them or use system fonts.
+The model for browser checks: `scripts/browser.mjs` runs four groups side by side, `scripts/browser-checks.mjs` has axe in all 14 themes with and without high contrast, header buttons on the screen at 11 widths, exports opened with no network, and offline.
+1. What it exports asks no other server for anything (`src/exportAssets.js`). Keep it so.
+2. Later: `src/App.jsx` is very large. Move parts out when you touch them.
 
 ### AI and Learn (planned courses)
 - `ai.promptuary.in`: a course on AI. `learn.promptuary.in`: software engineering, cloud, distributed systems, databases, AI and system design. Static pages, free, no account.

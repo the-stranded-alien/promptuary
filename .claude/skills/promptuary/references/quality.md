@@ -29,7 +29,7 @@ Every app checks:
 1. It opens with no console errors and no failed requests, and makes **no request to another site**.
 2. The main job, start to finish, and it's still there after a reload.
 3. Light, dark, each extra theme, all with and without high contrast: axe finds nothing, also with Settings, a menu and a dialog open.
-4. 1440, 1280, 1100, 900, 768, 390, 320: no sideways scrolling, header items don't overlap.
+4. 1440, 1280, 1100, 900, 768, 390, 320: no sideways scrolling, header items don't overlap, and **every header button is inside the screen**. A header that hides its overflow doesn't scroll sideways: Markdown's Settings and Help were unreachable on phones, and no check noticed.
 5. By keyboard alone: reach and use everything, focus is visible, Escape closes the top thing and focus returns.
 6. Delete and Undo. Back up and restore. Two tabs.
 7. Offline: reload without a network.
@@ -38,7 +38,9 @@ Every app checks:
 
 Then **look at the screenshots**. A test can't see that something is ugly.
 
-Keep it quick: about a minute for each script. Run independent parts at the same time, at most five pages at once, or the machine slows down and tests fail for no reason. Wait for a thing to appear, not for a fixed time, except about 400ms for animations before axe.
+Keep it quick: about a minute for each script. Run independent parts at the same time, at most five pages at once, or the machine slows down and tests fail for no reason. Wait for a thing to appear, not for a fixed time, and up to 10 seconds: GitHub's machine is several times slower. Before axe, wait until no animation is running.
+
+Try new checks on slow cores before pushing: `taskpolicy -b node e2e/…`. On GitHub, print the failure as `::error title=…::…`, so the reason is on the run's page (`todos/e2e/run.mjs`). Start Chrome with `channel: 'chrome'`, never a path that exists only on a Mac.
 
 ## CI
 
@@ -128,6 +130,10 @@ New dependencies need a reason: size, licence, last release, and whether fifty l
 ## Mistakes already made once
 
 - An error boundary with a changing `key` rebuilds the view and loses what's being typed. Reset it with a prop.
-- A test that fails one time in four is usually a real bug. Find it before running again.
+- A test that fails one time in four is usually a real bug. Find it before running again. One in Todos looked like slow timing three times over; it was two bugs, undo of the wrong action and quick add taking the focus back after saving. Name the step that failed before guessing, and make the slow part slow on purpose to prove the fix.
+- Never give focus after waiting for something. The person may have moved on.
+- `git push` belongs after `&&`, behind the checks. A push went out with a failed check because the commands were joined by `;`.
+- What an app exports must not load fonts or styles from another site either.
+- A theme with its own accent must set every accent token, not just `--accent`.
 - Look at every picture that ships. Icons came out torn from a script nobody checked.
 - `failed += await run()` in parallel loops loses counts. Await first, then add.

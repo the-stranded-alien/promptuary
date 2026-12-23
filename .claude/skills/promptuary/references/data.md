@@ -86,6 +86,8 @@ People have two tabs open. Without care the older one overwrites the newer.
 - Settings follow in every open tab at once.
 - When both tabs changed the same document, remember what storage held when you last looked. Different now: merge the two against it, then save (`draw/src/lib/sceneMerge.ts`). Do the comparing and saving in one database transaction or one queue.
 - Numbers that must be used once (bills) are taken before the work starts, from the newest saved value.
+- Undo waits for changes that are still being saved, and undo and redo run one at a time. Otherwise a quick ⌘Z undoes the action before (`tracked` and `inTurn` in `todos/src/useStore.jsx`).
+- Note the time when a button is pressed, before reading the database.
 - Change one field, not the whole item, in one transaction, and undo the same way (`changeTask` in `todos/src/db.js`).
 - Undo in one tab must not bring back or remove what the other did.
 
@@ -117,11 +119,11 @@ For apps that work with files (Markdown, Draw, PDF):
 | Markdown | IndexedDB `markdown-workspace` | `markdown-*` | BroadcastChannel |
 | Draw | IndexedDB `forgeboard-workspace`, `forgeboard-my-icons` | `forgeboard-*` | BroadcastChannel; a board changed in both is merged by element |
 | Todos | IndexedDB `todos-db` | `todos-*` | BroadcastChannel `todos-sync`, `storage` event for settings |
-| Newsletter | IndexedDB `facet` | `facet-prefs` | yes |
+| Newsletter | IndexedDB `facet` | `facet-prefs`, `facet-last-version`, `facet-last-backup`, `facet-backup-asked` | yes |
 | PDF | localStorage `pdf-*` (drafts, forms, products, bill number) | `pdf-*` | `storage` event |
 | Notes | localStorage `notes-list`, `notes-content-<id>` | `tt-theme`, `notes-contrast` | `storage` event |
 | Tasks | localStorage `pm-*` | `pm-*` | none |
-| AI Vault | localStorage `ai-vault-data` | `ai-vault-prefs` | `storage` event |
+| AI Vault | localStorage `ai-vault-data` (`-unreadable` for what can't be read) | `ai-vault-prefs`, `ai-vault-last-version`, `ai-vault-last-backup`, `ai-vault-backup-asked` | `storage` event |
 | Blog | localStorage `promptuary-blog:library` (saved posts, history) | `promptuary-blog:settings` | `storage` event |
 
 Check the code before relying on this table.
