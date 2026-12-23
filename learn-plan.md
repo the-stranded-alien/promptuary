@@ -1,7 +1,17 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **proposed, nothing started.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 4 are done. Paused before phase 5.**
+
+**Where to pick up (2026-12-23)**
+
+- Done: 1 to 4. Versions: Learn 0.4, AI 0.4, AI Frameworks 0.8.
+- Next: phase 5, One library. A first draft exists but was never run or tested, and no course has it. It is kept outside this repo, in `~/.claude/plans/2854e649-c68c-4625-961d-1d5041187a97-drafts/phase-5-draft.patch`. Apply it here with `git apply`, then:
+  - add the names `library` and `remember` to `KEYS` in each `config.js`, as `<prefix>-library` and `<prefix>-remember`
+  - use `lessonButtons` instead of `listenButton` in `ai-frame/web/static/app.js`
+  - sync the kit, run `npm run assets` for the new icon, then build and test
+- The draft keeps the old list of finished lessons where it is, and adds a second name for saved lessons and history. Nothing has to be moved, which is safer than the first idea below. Cards wait for phase 9.
+- Still to do, in order: 5, 6, 7, 8, 9, 10.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -9,7 +19,7 @@ Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live 
 
 ---
 
-## 1. Where the three are today
+## 1. Where the three were before phase 1
 
 | | Learn | AI | AI Frameworks |
 |---|---|---|---|
