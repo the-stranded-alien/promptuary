@@ -1,0 +1,29 @@
+# learn-kit
+
+What the three courses share: **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). Each course is its own repo and deploys alone, so each holds a copy. **Change it here, never in a course.**
+
+```bash
+scripts/sync-learn-kit.sh            # which copies are out of date?
+scripts/sync-learn-kit.sh --write    # copy the kit into the three courses
+```
+
+Then, in each course: `npm run build && npm test && npm run lint && npm run check`.
+
+| Here | In a course | What |
+|---|---|---|
+| `page/` | `site/kit/` (AI Frameworks: `web/static/kit/`) | the header, menu, lessons, Settings, Help, search, saved data, drawings, charts, quiz, `kit.css` |
+| `tools/` | `tools/kit/` | build, search index, offline worker, icons, libraries, the check in Chrome, lint rules |
+| `test/` | `tests/kit/` | unit tests: saved data, backups, search, release notes |
+
+## What a course has of its own
+
+| File | What |
+|---|---|
+| `config.js` | name, words for Settings and Help, version, release notes, storage names. **Never rename a storage name:** it holds people's progress |
+| `app.js` | starts the kit, and adds parts only this course has |
+| `style.css` | loaded after `kit/kit.css`: only what differs |
+| `course.js`, `chapters/`, `scenes.js`, `chart-list.js` | the lessons, drawings and charts |
+| `tools/course.mjs` | what the tools need to know: folder, port, which lessons the check tries |
+| `tests/saved-data.json` | what an earlier version really stored. **Never change it.** Add a new file when the format grows |
+
+`build.mjs` is for courses written in Markdown (Learn and AI). The lessons of AI Frameworks are HTML, so it has its own small `tools/build.mjs`.

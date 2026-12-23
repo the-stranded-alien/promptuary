@@ -47,6 +47,8 @@ function audit([key, app]) {
   const rows = [], add = (area, name, ok, note = '') => rows.push([area, name, ok, note])
   const seen = (area, name, re) => { const f = has(re); add(area, name, !!f, f || 'not found') }
   const content = app.kind === 'content'
+  // The folder that is published as it is: public/ in most apps, the whole page in a course
+  const pub = ['site', 'web/static'].find((f) => app.kind === 'course' && existsSync(join(dir, f, 'index.html'))) ?? 'public'
 
   // ---- Identity
   const head = [has(/<title>/), 'src/app/layout.tsx', 'app/layout.tsx', 'lib/taxonomy.ts'].filter(Boolean).map((f) => read(join(dir, f))).join('\n')
@@ -55,10 +57,10 @@ function audit([key, app]) {
   const branded = (plain.length ? plain : titles).filter((t) => /promptuary/i.test(t))
   add('Identity', `tab title is “${app.name}”, without Promptuary`, titles.length ? !branded.length : null, titles.length ? titles.slice(0, 2).join(' | ') : 'title not found: check in a browser')
   const mark = strip(read(join(ROOT, app.logo)))
-  const icons = ['public/favicon.svg', 'app/icon.svg', 'src/app/icon.svg'].filter((f) => existsSync(join(dir, f)))
+  const icons = [`${pub}/favicon.svg`, 'app/icon.svg', 'src/app/icon.svg'].filter((f) => existsSync(join(dir, f)))
   add('Identity', 'own logo as the favicon', icons.some((f) => strip(read(join(dir, f))) === mark), icons[0] ? `${icons[0]} is not ${app.logo}` : 'no SVG favicon')
   add('Identity', `data-facet="${app.facet}"`, code.some(([, t]) => new RegExp(`data-facet=["']${app.facet}["']`).test(t)))
-  add('Identity', `CNAME is ${app.domain}`, read(join(dir, 'public/CNAME')).trim() === app.domain)
+  add('Identity', `CNAME is ${app.domain}`, read(join(dir, pub, 'CNAME')).trim() === app.domain)
   const manifest = has(/"?display"?:\s*["']standalone["']/) || files.map((p) => relative(dir, p)).find((f) => /manifest\.(webmanifest|ts)$/.test(f))
   add('Identity', 'web app manifest', !!manifest, manifest || 'missing')
 
@@ -74,11 +76,11 @@ function audit([key, app]) {
   add('Look', 'no browser dialogs', !native.length, native.map(([f]) => f).slice(0, 2).join(', '))
 
   // ---- Shell
-  const settings = code.filter(([f]) => /settings|sections|storage(panel|section)/i.test(f)).map(([, t]) => t).join('\n')
-  const sections = ['Appearance', 'Storage', 'Versions', 'About'].filter((s) => !new RegExp(`(label|title)[:=]\\s*["']${s}["']`).test(settings))
+  const settings = code.filter(([f]) => /settings|sections|storage(panel|section)|kit\/shell/i.test(f)).map(([, t]) => t).join('\n')
+  const sections = ['Appearance', 'Storage', 'Versions', 'About'].filter((s) => !new RegExp(`(label|title)[:=]\\s*["']${s}["']|\\["[a-z]+", "${s}"`).test(settings))
   add('Shell', 'the standard Settings sections', !sections.length, sections.length ? `missing: ${sections.join(', ')}` : '')
   seen('Shell', 'command palette or search (⌘K)', /CommandPalette|<Palette|metaKey[^\n]*["']k["']|["']k["'][^\n]*metaKey/i)
-  const keys = code.find(([f]) => /shortcuts/i.test(basename(f)))?.[0] || has(/Shortcuts(Dialog|Sheet|Modal)|const SHORTCUTS\b|(label|title):\s*["'](Keyboard )?[Ss]hortcuts["']/)
+  const keys = code.find(([f]) => /shortcuts/i.test(basename(f)))?.[0] || has(/Shortcuts(Dialog|Sheet|Modal)|const SHORTCUTS\b|(label|title):\s*["'](Keyboard )?[Ss]hortcuts["']|<h3>Shortcuts</)
   add('Shell', 'shortcuts listed in the app', !!keys, keys || 'not found')
   seen('Shell', 'link to the other apps', /https:\/\/promptuary\.in/)
 
@@ -100,7 +102,7 @@ function audit([key, app]) {
   // ---- Quality
   const ci = existsSync(join(dir, '.github/workflows')) ? readdirSync(join(dir, '.github/workflows')).map((f) => read(join(dir, '.github/workflows', f))).join('\n') : ''
   const check = pkg.scripts?.check ?? ''
-  add('Quality', 'unit tests', tests.some((p) => /\.(test|spec)\./.test(p)) && /vitest/.test(pkg.scripts?.test ?? ''), `${tests.length} test files`)
+  add('Quality', 'unit tests', tests.some((p) => /\.(test|spec)\./.test(p)) && /vitest|node --test/.test(pkg.scripts?.test ?? ''), `${tests.length} test files`)
   add('Quality', 'real-Chrome checks with axe', tests.some((p) => /axe/.test(read(p)) && /playwright/.test(read(p))) || files.some((p) => /axe/.test(read(p)) && /playwright/.test(read(p))))
   add('Quality', 'CI runs lint', /lint/.test(ci) || (/run check/.test(ci) && /lint/.test(check)))
   add('Quality', 'CI runs tests', /npm (run )?test\b/.test(ci) || (/run check/.test(ci) && /test/.test(check)))

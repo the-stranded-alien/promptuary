@@ -31,6 +31,9 @@ Promptuary/
 │   └── SKILLS.md           ← every skill, when to use it, precedence, security notes
 ├── skills-lock.json        ← pinned versions of community skills (npx skills)
 ├── scripts/sync-brand.sh   ← says which apps have an outdated copy of the brand files (--write updates them)
+├── scripts/sync-learn-kit.sh ← the same for learn-kit/, in the three courses
+├── learn-kit/              ← what Learn, AI and AI Frameworks share. Change it here, never in a course
+├── learn-plan.md           ← the ten phases that bring the three courses to common ground
 ├── scripts/link-skills.sh  ← makes the root skills available inside an app folder
 ├── .claude/skills/         ← promptuary and promptuary-* skills (below)
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)

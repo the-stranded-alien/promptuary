@@ -107,7 +107,7 @@ The model for browser checks: `scripts/browser.mjs` runs four groups side by sid
 
 ### AI (violet) and Learn (amber): courses, live since 2026-12-23
 - `ai.promptuary.in`: a course on AI. `learn.promptuary.in`: software engineering, cloud, distributed systems, databases, AI and system design. Static pages, free, no account.
-- Folders `ai/` and `learn/`, each its own repo with a `CLAUDE.md` on how lessons are written. They share one engine, as two copies: a fix in one usually belongs in the other.
+- Folders `ai/` and `learn/`, each its own repo with a `CLAUDE.md` on how lessons are written. They share one engine with AI Frameworks: `learn-kit/`, copied into each by `scripts/sync-learn-kit.sh --write`. Never change a copy inside a course.
 - What a course has: everything in level 1, plus a clear path through lessons, progress saved in the browser with backup, search across lessons, code that can be copied, diagrams as text, offline lessons, read aloud, printed pages.
 - Lessons go out of date: each shows when it was last checked. Every fact has a source, as in the Blog.
 - AI exists in both. Learn links to the AI course for the depth and doesn't copy it.
