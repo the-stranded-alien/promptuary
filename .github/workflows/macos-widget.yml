@@ -41,9 +41,14 @@ jobs:
           sleep 2
           open 'promptuary-widget://open/draw'
           sleep 8
-          log show --last 1m --style compact --predicate 'process == "Promptuary"' | grep 'Opening https://draw.promptuary.in/'
-          ! pgrep -x Promptuary
+          log show --last 1m --style compact --predicate 'process == "Promptuary"' > app.log
+          echo "Log lines: $(wc -l < app.log)"; grep -iE 'opening|promptuary.in|openurl|denied|error' app.log | head -40 || true
+          echo "Running:"; pgrep -lx 'Promptuary|Safari' || true
+          grep -q 'Opening https://draw.promptuary.in/' app.log
+          pgrep -x Safari
+          if pgrep -x Promptuary; then echo "The app did not quit"; exit 1; fi
       - name: Draw the layouts
+        if: always()
         run: |
           cd macos-widget && mkdir previews
           swiftc -swift-version 5 -target "$(uname -m)-apple-macos14.0" Sources/Shared/*.swift Sources/Preview/main.swift -o /Applications/Promptuary.app/Contents/MacOS/preview

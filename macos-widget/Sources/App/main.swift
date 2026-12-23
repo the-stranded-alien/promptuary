@@ -1,9 +1,11 @@
 import AppKit
+import OSLog
 import SwiftUI
 
 /// The app that carries the widget. A click on a widget icon starts it with a link: it opens the
 /// website and quits, without a window or a Dock icon. Opened by hand, it shows the same icons.
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let log = Logger(subsystem: "in.promptuary.widget", category: "links")
     private var window: NSWindow?
     private var openedLink = false
 
@@ -11,7 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         openedLink = true
         let sites = urls.compactMap { PromptuaryApp.matching($0)?.site }
         for site in sites {
-            NSLog("Opening %@", site.absoluteString)
+            // Public, or newer macOS versions may record the address as "<private>".
+            log.notice("Opening \(site.absoluteString, privacy: .public)")
             NSWorkspace.shared.open(site)
         }
         if window == nil {
