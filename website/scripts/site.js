@@ -62,7 +62,7 @@
     root.classList.toggle('dark', dark)
     var label = dark ? 'Switch to light theme' : 'Switch to dark theme'
     themeBtn.setAttribute('aria-label', label)
-    themeBtn.setAttribute('title', label)
+    themeBtn.setAttribute('data-tip', label)
     syncThemeColor()
   }
   function syncThemeColor() {

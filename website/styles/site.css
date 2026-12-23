@@ -1440,6 +1440,13 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
   .js .reveal, .js .reveal:not(.in), .js .section-head.reveal > *, .js .section-head.reveal:not(.in) > * { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; filter: none !important; transition: none !important; }
 }
 
+/* ---- Hover text for buttons that are only an icon: the same words as the label ---- */
+.icon-btn[data-tip] { position: relative; }
+.icon-btn[data-tip]::after { content: attr(data-tip); position: absolute; z-index: 5; top: calc(100% + 14px); right: 0; padding: 6px 10px; font: 600 12.5px/1.3 var(--font-sans); letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--surface); background: var(--text-1); border-radius: 8px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 140ms var(--ease-out), visibility 0s linear 140ms; }
+.icon-btn[data-tip]:focus-visible::after { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (hover: hover) { .icon-btn[data-tip]:hover::after { opacity: 1; visibility: visible; transition-delay: 300ms; } }
+[data-style="retro"] .icon-btn[data-tip]::after { border-radius: 4px; }
+
 /* ---- Apps dropdown in the header: open an app, or read its page here ---- */
 .apps-btn { padding-right: 10px; }
 .apps-btn .i-icon { transition: rotate 240ms var(--ease-out); }
@@ -1451,8 +1458,8 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
 [data-style="brutal"] .apps-panel { border: 3px solid var(--ink-line); border-radius: 16px; box-shadow: 6px 6px 0 var(--hard); }
 [data-style="retro"] .apps-panel { border-radius: 8px; box-shadow: 0 0 0 1px var(--accent-border), 0 18px 50px -12px var(--accent); }
 .am-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.am-wide { grid-column: span 2; }
-.am-row, .am-all { position: relative; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 14px; min-height: 92px; padding: 12px; border-radius: 14px; transition: background-color 160ms var(--ease-out); }
+.am-wide { grid-column: auto / -1; }
+.am-row, .am-all { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 88px; padding: 12px; border-radius: 14px; transition: background-color 160ms var(--ease-out); }
 .am-row:hover, .am-row:focus-within, .am-all:hover { background: var(--accent-soft); }
 [data-style="brutal"] :is(.am-row:hover, .am-row:focus-within, .am-all:hover) { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 [data-style="brutal"] :is(.am-row, .am-all) { border-radius: 10px; }
@@ -1464,8 +1471,13 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
 .am-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* the whole tile opens the app */
 :is(.am-open, .am-all) b { font: 700 16px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--text-1); }
 .am-open > span:not(.sr-only), .am-all > span > span { font-size: 13.5px; line-height: 1.35; color: var(--text-2); }
+.am-open b { line-height: 19px; padding-right: 72px; margin-bottom: 4px; }
 .am-open em { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/1.4 var(--font-mono); font-style: normal; color: var(--accent-ink); }
-.am-page { position: absolute; z-index: 1; top: 6px; right: 8px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-strong); font: 600 12.5px/1 var(--font-sans); color: var(--text-1); text-decoration: none; background: var(--surface); }
+/* On the line of the name: the text is 66px high and centred in the row */
+.am-page { position: absolute; z-index: 1; top: calc(50% - 36px); right: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-strong); font: 600 12.5px/1 var(--font-sans); color: var(--text-1); text-decoration: none; background: var(--surface); }
+.am-row:has(.am-open:hover) b, .am-all:hover b { text-decoration: underline; text-decoration-color: var(--accent-ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.am-open em .i-icon { transition: translate 160ms var(--ease-out); }
+.am-open:hover em .i-icon { translate: 2px -2px; }
 .am-page:hover, .am-page:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
 .am-page[aria-current="page"]:not(:hover, :focus-visible) { background: var(--accent-soft); border-color: var(--accent-border); }
 [data-style="brutal"] .am-page { border: 2px solid var(--ink-line); border-radius: 8px; }
@@ -1482,7 +1494,7 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
 .menu-apps li > a:first-child { display: flex; align-items: center; gap: 12px; flex: 1; }
 .menu-apps li > a:first-child::before { content: ""; width: 11px; height: 11px; border-radius: 4px; background: var(--accent); }
 .menu .menu-apps a.mm-open { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; font-size: 14px; color: var(--accent-ink); }
-@media (prefers-reduced-motion: reduce) { .apps-panel, .apps-btn .i-icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .apps-panel, .apps-btn .i-icon, .am-open em .i-icon, .icon-btn[data-tip]::after { transition: none; } .am-open:hover em .i-icon { translate: none; } }
 html:not(.js) .apps-menu:is(:hover, :focus-within) .apps-panel { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
 
 /* ---- Pictures of PDF: files being merged, a signed page, an equation ---- */
