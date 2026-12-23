@@ -151,14 +151,14 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *You can read for an hour without tiring, and the three are clearly one set.*
 
-- [ ] **Design first:** one lesson, one first page and Settings in Calm, light and dark. You approve them before anything is built.
-- [ ] Build Calm as the default in `kit.css`. Today's look becomes Bold, `data-look="bold"`. The choice is set before the first paint, so nothing flashes.
-- [ ] Reading column of 65 to 75 letters, generous line height, softened black and white, quiet code blocks.
-- [ ] Drawings and charts in both looks.
-- [ ] Header at 56px plus a 1px line, in both looks.
-- [ ] **AI turns amber:** colour setting, icons, the "Start here" module, share picture, and the logo from `brand/logos/build.mjs`. The spark stays, on amber, and must not be mistaken for the other two at 16px.
-- [ ] Root changes that go with it: `BRAND.md`, `tokens.json`, the logo table in `look.md`, the exceptions in `apps.md`, and AI's panel, page and menu entry on the hub.
-- [ ] Buttons for on-device AI features stay violet. That is the family's rule, whatever the app's colour.
+- [x] **Design first:** one lesson, one first page and Settings in Calm, light and dark. You approve them before anything is built.
+- [x] Build Calm as the default in `kit.css`. Today's look becomes Bold, `data-look="bold"`. The choice is set before the first paint, so nothing flashes.
+- [x] Reading column of 65 to 75 letters, generous line height, softened black and white, quiet code blocks.
+- [x] Drawings and charts in both looks.
+- [x] Header at 56px plus a 1px line, in both looks.
+- [x] **AI turns amber:** colour setting, icons, the "Start here" module, share picture, and the logo from `brand/logos/build.mjs`. The spark stays, on amber, and must not be mistaken for the other two at 16px.
+- [x] Root changes that go with it: `BRAND.md`, `tokens.json`, the logo table in `look.md`, the exceptions in `apps.md`, and AI's panel, page and menu entry on the hub.
+- [x] Buttons for on-device AI features stay violet. That is the family's rule, whatever the app's colour.
 
 **Done when:** `family-check` passes on all three, no accessibility violations in either look with any theme, and you have approved screenshots at 1280 and 390.
 

@@ -21,7 +21,7 @@ Every app has its own mark: the Promptuary cube in shades of the app's colour, w
 | Blog | amber | open book | `brand/logos/blog.svg` |
 | Research | amber | flask | `brand/logos/research.svg` |
 | AI Frameworks (part of Learn) | amber | three layers | `brand/logos/ai-frameworks.svg` |
-| AI | violet | spark | `brand/logos/ai.svg` |
+| AI | amber | spark | `brand/logos/ai.svg` |
 | Learn | amber | graduation cap | `brand/logos/learn.svg` |
 
 **Never edit these files or draw a new mark by hand.** Change `brand/logos/build.mjs` and run it with `--png`. For a new app: same hexagon, its facet's shades, one solid symbol that still reads at 16px and doesn't look like another app with the same colour. White symbol on violet, magenta, teal and coral; `#13111F` on amber. Look at it at 16, 28 and 112px on white and on `#16142A`.

@@ -133,7 +133,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 
 **Hub site looks.** promptuary.in lets visitors switch between three looks (`<html data-style="glass | retro | brutal">`, each with light and dark): **Brutal** (the default: neubrutalism with 3px ink lines, flat facet fills, hard offset shadows), **Glass** (glassmorphism over the facet aurora) and **Retro** (retro-futurism: neon horizon, grid floor, mono labels). The site opens in light mode; dark is the visitor's choice. They are a hub-site feature and live in `website/styles/site.css`. Every look uses the same tokens, logo, icons and copy, and drops its decoration under high contrast, reduced motion and reduced transparency.
 
-**Avoid:** neumorphism (fails contrast), brutalism and neubrutalism outside the hub's opt-in Brutal look and AI Frameworks (agreed 2026-12-23), skeuomorphism, heavy 3D on work surfaces, and dark-pattern urgency UI.
+**Avoid:** neumorphism (fails contrast), brutalism and neubrutalism outside the hub's Brutal look and the courses' Bold look, which readers choose in Settings (agreed 2026-12-23: the default there is Calm), skeuomorphism, heavy 3D on work surfaces, and dark-pattern urgency UI.
 
 ---
 
@@ -190,7 +190,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | `blogs/` | Blog (technical posts) | amber | blogs.promptuary.in | React 19 + Vite, prerendered |
 | `research/` | Research (papers explained in plain words) | amber | research.promptuary.in | React 19 + Vite, prerendered |
 | `ai-frame/` | AI Frameworks (part of Learn: Pydantic AI, LangChain, LangGraph, Temporal) | amber | ai-frameworks.promptuary.in | Static HTML + JS modules, no build; optional local FastAPI backend |
-| `ai/` | AI (a course on AI and data science) | violet | ai.promptuary.in | Static HTML + JS modules, built from Markdown by a small script |
+| `ai/` | AI (a course on AI and data science) | amber | ai.promptuary.in | Static HTML + JS modules, built from Markdown by a small script |
 | `learn/` | Learn (a course on software engineering, from programming to system design) | amber | learn.promptuary.in | Static HTML + JS modules, the same engine as AI |
 
 All apps use IconPark. The same list for scripts is `apps` in [`tokens/tokens.json`](tokens/tokens.json). One repo per app, at `<app>.promptuary.in`. Browser data doesn't follow a change of address, so a move needs a backup and restore notice on the old one.

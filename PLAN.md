@@ -26,9 +26,9 @@ Written 2026-12-06, rewritten 2026-12-23. This plan says where every project sta
 | **Newsletter** | `facet/` | amber | news.promptuary.in | 2.1.0 | An edition every day, published by a scheduled task at 11:59 and 23:59 IST. No email yet |
 | **Blog** | `blogs/` | amber | blogs.promptuary.in | 2.2.2 | Over 130 technical posts. A scheduled task adds one or two a day at 07:00 IST |
 | **Research** | `research/` | amber | research.promptuary.in | 0.1.0 | 115 papers from January 2025 on, explained in plain words. A scheduled task looks for new ones on Monday, Wednesday and Friday at 09:30 IST, and publishes only a good one |
-| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.5.1 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
-| **AI** | `ai/` | violet | ai.promptuary.in | 0.1.1 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
-| **Learn** | `learn/` | amber | learn.promptuary.in | 0.1.1 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
+| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.7 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
+| **AI** | `ai/` | amber | ai.promptuary.in | 0.3 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
+| **Learn** | `learn/` | amber | learn.promptuary.in | 0.3 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
 | **Dev** | `dev/` | teal | dev.promptuary.in | 0.1 | Eleven developer tools. What people paste is never saved or sent. More tools are being written |
 
 Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, backup and restore, an offline copy (AI Frameworks doesn't have one yet), and browser checks that must pass before it deploys. What each one still lacks is in [`apps.md`](.claude/skills/promptuary/references/apps.md).

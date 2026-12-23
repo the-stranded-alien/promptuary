@@ -105,7 +105,7 @@ The model for browser checks: `scripts/browser.mjs` runs four groups side by sid
 1. What it exports asks no other server for anything (`src/exportAssets.js`). Keep it so.
 2. Later: `src/App.jsx` is very large. Move parts out when you touch them.
 
-### AI (violet) and Learn (amber): courses, live since 2026-12-23
+### AI and Learn (amber): courses, live since 2026-12-23
 - `ai.promptuary.in`: a course on AI. `learn.promptuary.in`: software engineering, cloud, distributed systems, databases, AI and system design. Static pages, free, no account.
 - Folders `ai/` and `learn/`, each its own repo with a `CLAUDE.md` on how lessons are written. They share one engine with AI Frameworks: `learn-kit/`, copied into each by `scripts/sync-learn-kit.sh --write`. Never change a copy inside a course.
 - What a course has: everything in level 1, plus a clear path through lessons, progress saved in the browser with backup, search across lessons, code that can be copied, diagrams as text, offline lessons, read aloud, printed pages.
@@ -122,7 +122,7 @@ The model for browser checks: `scripts/browser.mjs` runs four groups side by sid
 | App | Differs in | Why |
 |---|---|---|
 | Newsletter | reading fonts, outline icons, larger name | it's for reading (agreed 2026-12-22) |
-| AI Frameworks | neubrutalism; a choice of lesson and code fonts, size and spacing | asked for by the user (agreed 2026-12-23) |
+| The three courses | two looks, Calm (default) and Bold (neubrutalism); a choice of lesson and code fonts, size and spacing | asked for by the user (agreed 2026-12-23) |
 | Blog | four looks, 12 themes | part of its identity |
 | Hub | Brutal, Glass and Retro looks; the five-colour logo | it stands for all of them |
 | Draw | start-up size | the canvas library |

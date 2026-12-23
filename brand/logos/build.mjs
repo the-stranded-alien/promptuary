@@ -41,7 +41,7 @@ export const APPS = {
   // The Learn section: each course in it is amber
   'ai-frameworks': { facet: 'amber', name: 'AI Frameworks', ink: '<g fill="G" stroke="none"><path d="M512 336a22 22 0 0 1 10 2L676 415a14 14 0 0 1 0 25L522 517a22 22 0 0 1-20 0L348 440a14 14 0 0 1 0-25L502 338a22 22 0 0 1 10-2Z"/></g><path d="M364 514 512 588 660 514M364 602 512 676 660 602" stroke-width="42"/>' },
   // Planned: the two courses
-  ai:         { facet: 'violet',  name: 'AI',         ink: '<path fill="G" stroke="none" d="M512 338C528 452 572 496 686 512 572 528 528 572 512 686 496 572 452 528 338 512 452 496 496 452 512 338Z"/>' },
+  ai:         { facet: 'amber',   name: 'AI',         ink: '<path fill="G" stroke="none" d="M512 338C528 452 572 496 686 512 572 528 528 572 512 686 496 572 452 528 338 512 452 496 496 452 512 338Z"/>' },
   learn:      { facet: 'amber',   name: 'Learn',      ink: '<path fill="G" stroke="none" d="M512 372a14 14 0 0 1 6 1L700 453a10 10 0 0 1 0 18L518 551a14 14 0 0 1-12 0L324 471a10 10 0 0 1 0-18L506 373a14 14 0 0 1 6-1ZM420 548 500 583a30 30 0 0 0 24 0L604 548V612C604 660 420 660 420 612Z"/><path d="M684 480V596" stroke-width="28"/>' },
 }
 
