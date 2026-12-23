@@ -12,7 +12,8 @@ Needs Apple's Command Line Tools (`xcode-select --install`), not Xcode.
 
 Then right-click the desktop, choose **Edit Widgets**, search for **Promptuary** and drag a size out:
 
-Every size (Medium, Large, Extra Large) shows all the icons with their names, under a dividing bar for each category: Apps, Tools, Websites and Learn.
+- **Promptuary** (Medium, Large, Extra Large): every app, in a card for each category.
+- **Apps**, **Tools**, **Websites**, **Learn** (Medium): one category each, with bigger icons.
 
 Keep Promptuary.app in Applications: the widget lives inside it. To uninstall, delete the app.
 
@@ -22,7 +23,7 @@ Keep Promptuary.app in Applications: the widget lives inside it. To uninstall, d
 2. Put its icon at `Resources/icons/<id>.png` (256 × 256, transparent).
 3. Run `./build.sh --install` again.
 
-Large gives each category one row of up to five icons. Medium and Extra Large put two categories in a row, up to eight icons together. Beyond that, change the sizes at the end of `AppGrid` in `Sources/Shared/AppGrid.swift`.
+The layouts are at the end of `LauncherBoard` in `Sources/Shared/Launcher.swift`: a list of cards per row and how wide each one is. A category with more than five apps needs a wider card there.
 
 ## How a click works
 

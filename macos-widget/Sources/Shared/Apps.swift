@@ -4,11 +4,14 @@ import Foundation
 struct PromptuaryApp: Identifiable {
     let id: String
     let name: String
+    /// For places too narrow for the full name.
+    let shortName: String
     let site: URL
 
-    init(_ id: String, _ name: String, _ host: String) {
+    init(_ id: String, _ name: String, _ host: String, short: String? = nil) {
         self.id = id
         self.name = name
+        shortName = short ?? name
         site = URL(string: "https://\(host)/")!
     }
 
@@ -29,34 +32,37 @@ struct PromptuaryApp: Identifiable {
     static let all = AppSection.all.flatMap(\.apps)
 }
 
-/// A named group of apps, shown under its own dividing bar.
+/// A named group of apps, shown in its own card and available as its own widget.
 struct AppSection: Identifiable {
     let name: String
     let apps: [PromptuaryApp]
     var id: String { name }
 
-    static let all: [AppSection] = [
-        AppSection(name: "Apps", apps: [
-            .init("markdown", "Markdown", "markdown.promptuary.in"),
-            .init("draw", "Draw", "draw.promptuary.in"),
-            .init("notes", "Notes", "notes.promptuary.in"),
-            .init("todos", "Todos", "todos.promptuary.in"),
-            .init("tasks", "Tasks", "tasks.promptuary.in"),
-        ]),
-        AppSection(name: "Tools", apps: [
-            .init("pdf", "PDF", "pdf.promptuary.in"),
-            .init("dev", "Dev", "dev.promptuary.in"),
-            .init("vault", "AI Vault", "vault.promptuary.in"),
-        ]),
-        AppSection(name: "Websites", apps: [
-            .hub,
-            .init("blogs", "Blog", "blogs.promptuary.in"),
-            .init("news", "Newsletter", "news.promptuary.in"),
-        ]),
-        AppSection(name: "Learn", apps: [
-            .init("ai", "AI", "ai.promptuary.in"),
-            .init("learn", "Learn", "learn.promptuary.in"),
-            .init("ai-frameworks", "AI Frameworks", "ai-frameworks.promptuary.in"),
-        ]),
-    ]
+    static let all = [apps, tools, websites, learn]
+
+    static let apps = AppSection(name: "Apps", apps: [
+        .init("markdown", "Markdown", "markdown.promptuary.in"),
+        .init("draw", "Draw", "draw.promptuary.in"),
+        .init("notes", "Notes", "notes.promptuary.in"),
+        .init("todos", "Todos", "todos.promptuary.in"),
+        .init("tasks", "Tasks", "tasks.promptuary.in"),
+    ])
+
+    static let tools = AppSection(name: "Tools", apps: [
+        .init("pdf", "PDF", "pdf.promptuary.in"),
+        .init("dev", "Dev", "dev.promptuary.in"),
+        .init("vault", "AI Vault", "vault.promptuary.in"),
+    ])
+
+    static let websites = AppSection(name: "Websites", apps: [
+        .hub,
+        .init("blogs", "Blog", "blogs.promptuary.in"),
+        .init("news", "Newsletter", "news.promptuary.in"),
+    ])
+
+    static let learn = AppSection(name: "Learn", apps: [
+        .init("ai", "AI", "ai.promptuary.in"),
+        .init("learn", "Learn", "learn.promptuary.in"),
+        .init("ai-frameworks", "AI Frameworks", "ai-frameworks.promptuary.in", short: "Frameworks"),
+    ])
 }

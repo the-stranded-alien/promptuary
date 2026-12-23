@@ -1,13 +1,12 @@
 import AppKit
 import SwiftUI
 
-// Draws the widget's grid at each size, so a build can be checked without a desktop.
+// Draws the widgets at each size, so a build can be checked without a desktop.
 // Usage: preview <output folder>, run from inside the app bundle so it finds the icons.
-@MainActor func draw(_ name: String, _ size: CGSize, _ scheme: ColorScheme, _ grid: AppGrid, padding: CGFloat = 16) {
-    let view = grid
-        .padding(padding)
+@MainActor func draw(_ name: String, _ size: CGSize, _ scheme: ColorScheme, _ board: some View) {
+    let view = board
         .frame(width: size.width, height: size.height)
-        .background(scheme == .dark ? Color(white: 0.12) : .white)
+        .background(BoardBackground())
         .environment(\.colorScheme, scheme)
     // Not ImageRenderer: it needs a GPU, which build machines may not have.
     let host = NSHostingView(rootView: view)
@@ -31,8 +30,11 @@ import SwiftUI
 _ = NSApplication.shared
 MainActor.assumeIsolated {
     for (label, scheme) in [("light", ColorScheme.light), ("dark", .dark)] {
-        draw("medium-\(label)", CGSize(width: 329, height: 155), scheme, .medium, padding: 8)
-        draw("large-\(label)", CGSize(width: 329, height: 345), scheme, .large)
-        draw("extra-large-\(label)", CGSize(width: 690, height: 318), scheme, .extraLarge)
+        draw("medium-\(label)", CGSize(width: 329, height: 155), scheme, LauncherBoard(layout: .medium))
+        draw("large-\(label)", CGSize(width: 329, height: 345), scheme, LauncherBoard(layout: .large))
+        draw("extra-large-\(label)", CGSize(width: 690, height: 318), scheme, LauncherBoard(layout: .extraLarge))
+        for section in AppSection.all {
+            draw("category-\(section.name.lowercased())-\(label)", CGSize(width: 329, height: 155), scheme, CategoryBoard(section: section))
+        }
     }
 }
