@@ -75,8 +75,8 @@ The model for two tabs on one document, and for Undo everywhere.
 1. A new key for people's work must be added to `backup.ts`.
 2. Later: summarise and translate a document's text on the device, a list of past invoices.
 
-### Dev (teal, tool): new in 0.1, at level 2
-Eleven small tools. Its production build has a content security policy that allows no other site, the pattern for any app that promises nothing leaves the device: `dev/vite.config.ts`, with the theme script in `public/theme.js`.
+### Dev (teal, tool): 0.2, at level 2
+45 tools in nine groups. Its canvas graph (`dev/src/lib/graph/`) handles very large data and has a text version beside it: take it from there if another app needs a graph of data. The folding sidebar groups with a filter come from PDF. Its production build has a content security policy that allows no other site, the pattern for any app that promises nothing leaves the device: `dev/vite.config.ts`, with the theme script in `public/theme.js`.
 1. What people paste is never saved. A test looks for it in every kind of browser storage.
 2. Later: SQL and XML formatting, Markdown tables, QR codes, a share target.
 
