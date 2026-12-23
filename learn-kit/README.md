@@ -12,6 +12,7 @@ Then, in each course: `npm run build && npm test && npm run lint && npm run chec
 | Here | In a course | What |
 |---|---|---|
 | `page/` | `site/kit/` (AI Frameworks: `web/static/kit/`) | the header, menu, lessons, Settings, Help, search, saved data, drawings, charts, quiz, `kit.css` |
+| `tools/page.template.html` | `<lesson>/index.html` | the page around every lesson. `tools/pages.mjs` fills it, and writes the library, 404, sitemap and offline worker |
 | `tools/` | `tools/kit/` | build, search index, offline worker, icons, libraries, the check in Chrome, lint rules |
 | `test/` | `tests/kit/` | unit tests: saved data, backups, search, release notes |
 

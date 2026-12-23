@@ -1,12 +1,12 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 5 are done.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 6 are done.**
 
 **Where to pick up (2026-12-24)**
 
-- Done: 1 to 5. Versions: Learn 0.5, AI 0.5, AI Frameworks 0.9.
-- Still to do, in order: 6, 7, 8, 9, 10.
+- Done: 1 to 6. Versions: Learn 0.6, AI 0.6, AI Frameworks 0.10.
+- Still to do, in order: 7, 8, 9, 10.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -203,12 +203,12 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *Every lesson can be found, shared and kept.*
 
-- [ ] The build writes a real page for each lesson, such as `learn.promptuary.in/raft/`, with its own title, description, share data and `LearningResource` markup.
-- [ ] Old links such as `#raft/how-it-works` still open the right place.
-- [ ] Full sitemaps, a helpful 404 page, readable without JavaScript.
-- [ ] AI Frameworks still works from a subfolder, and Connect still works.
-- [ ] Offline copy for AI Frameworks. The same rule everywhere: what you opened or saved is kept, and "Keep all lessons" says how large it is.
-- [ ] Keep the last build's files for one release, so an open tab doesn't break after a deploy.
+- [x] The build writes a real page for each lesson, such as `learn.promptuary.in/raft/`, with its own title, description, share data and `LearningResource` markup.
+- [x] Old links such as `#raft/how-it-works` still open the right place.
+- [x] Full sitemaps, a helpful 404 page, readable without JavaScript.
+- [x] AI Frameworks still works from a subfolder, and Connect still works.
+- [x] Offline copy for AI Frameworks. The same rule everywhere: what you opened or saved is kept, and "Keep all lessons" says how large it is.
+- [x] Keep the last build's files for one release, so an open tab doesn't break after a deploy.
 
 **Done when:** every old link in a test list works, every lesson opens offline after "Keep all lessons", and each one is in a sitemap.
 
