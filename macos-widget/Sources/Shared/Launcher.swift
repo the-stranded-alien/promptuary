@@ -105,7 +105,8 @@ struct LauncherBoard: View {
 extension LauncherBoard.Layout {
     static let medium = Self(
         padding: 8, gap: 6, radius: 14, inset: 5, icon: 29, name: 8, header: 8,
-        rows: [[(.apps, 5), (.tools, 3)], [(.learn, 3), (.websites, 3), (.hub, 2)]])
+        // Half units, so "Frameworks" and "Newsletter" both get about 41 points.
+        rows: [[(.apps, 10), (.tools, 6)], [(.learn, 7), (.websites, 5), (.hub, 4)]])
     static let large = Self(
         padding: 11, gap: 8, radius: 16, inset: 8, icon: 44, name: 10.5, header: 10,
         rows: [[(.apps, 5)], [(.learn, 3), (.websites, 2)], [(.tools, 3), (.hub, 2)]])
