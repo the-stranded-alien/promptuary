@@ -3,145 +3,222 @@
 > *Promptuary* (Latin *promptuarium*): a storehouse, a place you draw what you need from, ready to hand.
 > **The unified hub for AI skills, knowledge, and dev tools.**
 
-Written 2026-12-06. This plan covers where every Promptuary project stands today, the decisions that need an owner, and the order of work from here. Sizes are rough: **S** is a day or less of focused work, **M** a few days, **L** a week or more.
+Written 2026-12-06, rewritten 2026-12-23. This plan says where every project stands, what still needs a decision, the order of work, and what else we could build. Sizes are rough: **S** is a day or less of focused work, **M** a few days, **L** a week or more.
+
+**In one paragraph:** the first version of every app is live, on the brand, and at level 2 or higher of the family standard. Two full courses, AI and Learn, and a new app, Dev, joined them on 2026-12-23, and the hub presents all of them. The order from here is: close the loose ends, improve each app in turn, then add new apps one at a time.
 
 ---
 
 ## 1. Where we are
 
-| Project | Folder | Facet | Address | State | Repo |
+### Live
+
+| Project | Folder | Facet | Address | Version | What it is today |
 |---|---|---|---|---|---|
-| **Hub website** | `website/` | violet | promptuary.in | **Live.** Home, `/markdown/`, `/draw/`, `/newsletter/`, `/blog/`, `/pdf/`, `/todos/`, `/tasks/`; Brutal, Glass (liquid glass) and Retro looks | root repo `promptuary` |
-| **Markdown** | `markdown/` | violet | markdown.promptuary.in | **Live, 4.6.** Brand migrated, 0 audit issues, 197 tests | `promptuary-markdown` |
-| **Draw** | `draw/` | magenta | draw.promptuary.in | **Live, 1.0.0-rc.1.** Brand migrated, e2e + visual + axe tests | `promptuary-draw` |
-| **Blog** | `blogs/` | amber | blogs.promptuary.in | **Live, 2.1.0, launched 2026-12-22.** Technical posts only; 4 looks × 12 themes, on-device listen/summarize/translate; daily cloud task adds 1–2 researched posts | `promptuary-blogs` |
-| **PDF** | `pdf/` | teal | pdf.promptuary.in | **Live, 1.1, launched 2026-12-22.** Thirteen PDF, image and document tools that run in the browser | `promptuary-pdf` |
-| **AI Vault** | `ai_vault/` | violet | [vault.promptuary.in](https://vault.promptuary.in) | **Live, 1.0.0** (2026-12-22). Search, favourites, notes, 27 unit + 7 browser tests | `promptuary-vault` |
-| **Todos** | `todos/` | teal | todos.promptuary.in | **Live, on brand (0.2.0, 2026-12-22).** 9.3k lines, 16 test files, IconPark already, 18 batches done (trash, repeats, reminders, board, Pomodoro, share links, on-device AI). Original repo `todos` | `promptuary-todos` |
-| **Tasks** (Pomodoro) | `tasks/` | coral | tasks.promptuary.in | **Live since 2026-12-22,** on brand (0.2.0). Small Next.js timer app, IconPark, unit tests and a real-Chrome check (`npm run check`) | `promptuary-tasks` |
-| **Notes** | `notes/` | amber | [notes.promptuary.in](https://notes.promptuary.in) | **Live, on the brand, 0.2.0** (2026-12-22). Search, Undo, backup, 10 unit tests + real-Chrome checks | `promptuary-notes` |
-| **Newsletter** | `facet/` | amber | news.promptuary.in | **2.0.1 live since 2026-12-22**, published twice a day by a Claude scheduled task. Every version from 1.1 to 2.0 in `facet/PLAN.md` is released. An edition for every day since 1 November, views, archive, reading list, notes, Compose with email export, stats, print and PDF, offline; 159 unit + 53 browser tests. Sending email is not set up yet | `promptuary-facet` |
-| **AI** (course) | — | violet | ai.promptuary.in | Planned: a static course on AI | — |
-| **Learn** (course) | — | amber | learn.promptuary.in | Planned: a static course on software engineering, cloud, distributed systems, databases, AI and system design | — |
+| **Hub** | `website/` | violet | promptuary.in | none | Home, and a page for each of the ten apps and three courses. Brutal, Glass and Retro looks |
+| **Markdown** | `markdown/` | violet | markdown.promptuary.in | 4.7.0 | Reader, editor and presenter. The family's reference app, and the only one at level 3 |
+| **AI Vault** | `ai_vault/` | violet | vault.promptuary.in | 1.1.0 | 96 entries: 39 prompts, 26 commands, 17 skills, 8 workflows, 6 evals |
+| **Draw** | `draw/` | magenta | draw.promptuary.in | 1.0.0-rc.2 | Diagrams and whiteboards. Safe in two tabs, undo for every delete |
+| **PDF** | `pdf/` | teal | pdf.promptuary.in | 2.2.0 | 73 PDF, image and document tools |
+| **Todos** | `todos/` | teal | todos.promptuary.in | 0.4.0 | Board, calendar, repeats, reminders, Plan my day, Pomodoro, share links |
+| **Tasks** | `tasks/` | coral | tasks.promptuary.in | 0.3.0 | A small focus timer with tasks |
+| **Notes** | `notes/` | amber | notes.promptuary.in | 0.3.1 | A small rich text editor |
+| **Newsletter** | `facet/` | amber | news.promptuary.in | 2.1.0 | An edition every day, published by a scheduled task at 11:59 and 23:59 IST. No email yet |
+| **Blog** | `blogs/` | amber | blogs.promptuary.in | 2.2.1 | Over 130 technical posts. A scheduled task adds one or two a day at 07:00 IST |
+| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.5 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
+| **AI** | `ai/` | violet | ai.promptuary.in | 0.1 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
+| **Learn** | `learn/` | amber | learn.promptuary.in | 0.1 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
+| **Dev** | `dev/` | teal | dev.promptuary.in | 0.1 | Eleven developer tools. What people paste is never saved or sent. More tools are being written |
 
-**Shared foundation (done):** `brand/` (tokens, Tailwind bridge, ECharts theme, motion presets, IconPark wrapper, components registry), `docs/ENGINEERING.md`, `docs/UI-LIBRARIES.md`, 8 `promptuary-*` skills, 18 reviewed community skills, and the Design System page.
+Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, backup and restore, an offline copy (AI Frameworks doesn't have one yet), and browser checks that must pass before it deploys. What each one still lacks is in [`apps.md`](.claude/skills/promptuary/references/apps.md).
 
-**Overlaps to resolve:** Markdown already has Daily Notes (overlaps **Notes**), and Todos already has Pomodoro in focus mode (overlaps **Tasks**). See decisions D1 and D2.
+**Shared foundation (done):** `brand/` (tokens, logos, ECharts theme, motion, icons), `docs/`, the `promptuary` family skill with its checking scripts, eight `promptuary-*` skills, 18 community skills, the Design System page.
 
 ---
 
 ## 2. Principles every step keeps
 
-1. **Private by default.** No accounts, no servers holding user data, no telemetry. Anything that must touch a server (newsletter sending) is the exception, chosen deliberately and explained to users.
-2. **Never lose data.** Undo, version history, backups, and a migration path whenever storage changes shape.
-3. **One brand.** Tokens only, the app's facet, IconPark only, Inter / JetBrains Mono bundled, the brand voice.
-4. **Accessible and verified.** Zero axe violations in every theme, real Chrome on the production build, 390px without horizontal scroll.
-5. **Ship small and versioned.** Every deploy bumps the version and adds release notes; CI must pass before Pages deploys.
+1. **Private by default.** No accounts, no servers holding user data, no telemetry. Anything that must touch a server is the exception, chosen deliberately and explained to users.
+2. **Never lose data.** Undo, backups, and a tested migration whenever storage changes shape.
+3. **One brand.** Tokens only, the app's facet, IconPark only, the brand voice. Exceptions are listed in `apps.md`.
+4. **Accessible and verified.** Zero axe violations in every theme, real Chrome on the production build, no sideways scrolling on phones.
+5. **Ship small and versioned.** Every deploy has a version and release notes, and passes its checks first.
+6. **Finish before adding.** One new app at a time, and only when the one before it is finished.
 
 ---
 
-## 3. Decisions needed
+## 3. Decisions
+
+### Settled
+
+| # | Decision | Outcome |
+|---|---|---|
+| **D1** | Notes | Stays its own app (2026-12-22) |
+| **D2** | Tasks | Launched as its own app on 2026-12-22, not folded into Todos. Tasks stays the simple timer. Don't grow the same feature in both |
+| **D3** | Todos' facet | Stays teal, as launched |
+| **D6** | Lessons | Two static courses on their own addresses (2026-12-22) |
+| **D8** | When the courses go live | Both went live on 2026-12-23, with every lesson they link to |
+| **D9** | The next new app | Dev, live on 2026-12-23 |
+
+D2 and D3 were settled by what we launched. Say so if you want to reopen them.
+
+### Open
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
-| **D1** | What happens to **Notes**? | **Decided 2026-12-22: Notes stays its own app.** Earlier suggestion: **Fold it into Markdown** and retire the separate app. Markdown's Daily Notes become the "quick notes" experience; add a fast capture view if needed. | Notes is 690 lines with no tests; Markdown already stores notes privately with search, sync and export. Two editors split effort and confuse the story. |
-| **D2** | What happens to **Tasks** (Pomodoro)? | **Fold it into Todos.** Todos already has Pomodoro in focus mode; port anything Tasks does better (sounds, stats), then retire Tasks. | One focus-and-tasks app is easier to make excellent than two thin ones. |
-| **D3** | Todos' facet | If D2 is accepted, move Todos to **coral (Focus)** and keep teal free for future dev utilities. | Teal is "Dev tools"; a to-do app is a focus tool. |
-| **D4** | Old-domain data for Todos and AI Vault | Keep the old `*.guptasahil.in` sites alive for a while with a banner and an **Export** button, then a static "moved" page. | Browser data belongs to the old address. You waived this for Markdown and Draw; Todos is the app most likely to hold real personal data. |
-| **D5** | Newsletter sending service | **Buttondown** or **Resend** (skill available) with double opt-in; the signup form is the only server touchpoint on the site. | Keeps the "no server" promise for the tools while making the newsletter possible. |
-| **D6** | Lessons format | **Decided 2026-12-22: two courses on their own addresses,** ai.promptuary.in and learn.promptuary.in, both static. Earlier suggestion: start as **static pages on the hub** (`/lessons/…`) written in Markdown, before deciding whether it needs its own app. | Lowest effort; good for SEO; reuses the website looks. |
-| **D7** | Draw 1.0.0 final | Promote **rc.1 → 1.0.0** after a week of real use with no data-loss bugs. | rc.1 has been live since the domain move. |
+| **D4** | The old Todos and Notes sites | Add a notice with an **Export** button, later a "moved" page | `todos.` and `notes.guptasahil.in` still serve the old apps. Browser data doesn't follow a new address |
+| **D5** | Newsletter by email | **Buttondown** or **Resend**, with double opt-in | It adds the first server that holds readers' addresses, so choose it deliberately |
+| **D7** | Draw 1.0.0 | Release after a week of rc.2 without a data-loss bug, so from 2026-12-30 | rc.2 changed how boards are saved |
+| **D10** | The look of AI and Learn | Keep the bold look they share with AI Frameworks, and record it in `brand/BRAND.md` | The brand allows that look for the hub and AI Frameworks only. The two courses use it without that being agreed |
+| **D11** | The next new app | **Recall** or **Prompt Lab** (section 6) | Recall is smaller and the courses can feed it. Prompt Lab does more for the AI pillar |
 
 ---
 
 ## 4. The order of work
 
-### Phase 0: Housekeeping (S, do first)
+### Step 1: Launch AI, Learn and Dev (done 2026-12-23)
 
-- [ ] **Brand sync tooling.** Add `scripts/sync-brand.sh` that copies `brand/tokens/promptuary.css` (and the Tailwind bridge) into each migrated app, plus a CI check in each app that fails when its copy drifts from a pinned brand version. Re-sync Markdown and Draw now (they lack the new slot-3/slot-4 icon rules).
-- [ ] **CI runtime.** Markdown's workflow still builds on Node 20, which GitHub has deprecated; move it to Node 22 (or 24 as in Todos) and bump `actions/*` to versions on Node 24.
-- [ ] **Markdown follow-ups:** published websites still link Google Fonts for non-default document styles (bundle them like the app does); fix the occasional table-editor test flake.
-- [ ] **Website basics:** `sitemap.xml`, `robots.txt`, a proper Open Graph image per page (logo + prism on the brand background), and `og:image` alt text.
-- [ ] **Root map.** Add `Prompts/` (AI Vault) and this plan to the map in `CLAUDE.md`, and the `/markdown/` and `/draw/` pages to the website section.
+- [x] AI, Learn and Dev are in their own repos and live on their own addresses.
+- [x] On the hub: a page and a panel for AI, Learn, AI Frameworks and Dev, a "Which course is for you?" section in place of "Planned next", and a wider Apps menu.
 
-### Phase 1: AI Vault, the "AI skills" core (M–L)
+What's left from the launch:
 
-The tagline promises AI skills first, and AI Vault is the product that delivers it. It already works and has content.
+- [ ] **You:** turn on **Enforce HTTPS** for AI, Learn and Dev. All three still answer on plain `http://` (checked 2026-12-23).
+- [ ] Run `family-check.mjs` on the four new addresses, and fix what it finds.
+- [ ] Keep one copy of the course engine. AI and Learn share most of `tools/` and `site/`, and the copies already differ in places.
+- [ ] Finish and release the new tools for Dev. Then update the number of tools on the hub: it says eleven in several places.
 
-- [x] Rename the folder (to `ai_vault/`) and the product to **Promptuary AI Vault**. Repo `promptuary-vault`; domain **vault.promptuary.in**; violet facet.
-- [ ] Brand migration with the `promptuary-ui` checklist: tokens, IconPark wrapper, bundled fonts, light/dark/high contrast, axe in every theme, 390px.
-- [ ] Content model: keep `config/resources.json` + `resources/` as the source; add schema validation in CI so a bad entry can't break the build.
-- [ ] Features that make it a tool, not just a list: search across everything, copy with one click, **favourites and personal notes stored locally**, "Use in Claude / ChatGPT" copy formats, filter by type and tag, and a "what's new" list.
-- [ ] Bring in the root `.claude/skills/promptuary-*` and the reviewed community skills as browsable entries (with sources and licences).
-- [ ] Tests (Vitest for the data and search; one Playwright smoke + axe pass), version 1.0, release notes.
-- [x] Website: add an AI Vault card and a `/vault/` page in the same style as Markdown and Draw.
+### Step 2: Loose ends (S each)
 
-### Phase 2: Todos (+ Tasks), the "Focus" tool (L)
+- [x] **Enforce HTTPS** on the hub, the nine first apps and AI Frameworks (checked 2026-12-23).
+- [ ] Hub: add `sitemap.xml` and `robots.txt` (both are 404), and a share picture for each page. All 14 use the same logo now.
+- [ ] Brand sync: `scripts/sync-brand.sh` and a check in each app's CI. All copies match today, apart from Todos' deliberate addition, so this is a good moment.
+- [x] Root docs list AI, Learn, AI Frameworks and Dev as live.
+- [ ] AI Vault: add our own `promptuary-*` skills as entries.
+- [ ] Old addresses: do what D4 decides.
 
-- [ ] Decide D2 and D3. If accepted, port Tasks' best parts into Todos' Pomodoro and retire Tasks.
-- [ ] Brand migration: Todos is already close (IconPark, tokens, themes from its own plan). Switch to the shared `brand/` tokens, the Promptuary lock-up and icons, and the facet colour.
-- [ ] Finish its own plan's open items: **sync to a folder** (L), **Plan my day** (M), **on-device AI smart quick-add and weekly review** (M).
-- [ ] Domain move to **todos.promptuary.in** with the old-address export banner (D4).
-- [ ] New repo `promptuary-todos`, CI gate, release notes, website card and `/todos/` page.
+### Step 3: Improve every app (one at a time)
 
-### Phase 3: Knowledge: Newsletter and the two courses (M each)
+Each round: run the audit, pick from the table, build, verify, release. Suggested order, by how much a user gains:
 
-- [x] **The Newsletter's site and composer** (`facet/`): editions on the web with an archive, RSS, reading list and notes on the device, and Compose, which exports each edition as JSON and as `promptuary-email` HTML.
-- [x] **The Newsletter, on the hub:** available now on the home page, with a page at `/newsletter/`.
-- [ ] **The Newsletter, by email:** pick the service (D5); build the signup (amber accent, double opt-in) and decide how often it goes out; put the service's unsubscribe tag in the exported email.
-- [ ] **Courses:** AI at ai.promptuary.in and Learn at learn.promptuary.in (D6). Agree an outline for each, then start with five lessons, including real workflows with the apps: writing prompts in Markdown, drawing an architecture in Draw, using AI Vault. Link them from the app pages.
+| Order | App | Improve first | Then |
+|---|---|---|---|
+| 1 | **AI Vault** | Your own prompts, saved on the device | Try a prompt on the device, share or import one entry, more content |
+| 2 | **Todos** | Sync to a folder, so tasks reach a second device | Plan a day from a paragraph, tasks from messy text, a weekly review |
+| 3 | **Notes** | Tags and pinned notes | Version history, Open in Markdown, images (needs a move to IndexedDB) |
+| 4 | **Draw** | 1.0.0 (D7) | A trash for boards, explain a diagram on the device |
+| 5 | **PDF** | Summarise and translate a document on the device | A list of past invoices |
+| 6 | **Tasks** | Rename and reorder tasks, choose the number of sessions | A weekly chart of focus time |
+| 7 | **Newsletter** | Email (D5) | Test on real phones and in Gmail, Outlook and Apple Mail |
+| 8 | **Blog** | Search inside posts | Series of posts |
+| 9 | **Markdown** | Split the very large `src/App.jsx` | The desktop app in `markdown/desktop-app-plan.md` |
+| 10 | **AI Frameworks** | Offline lessons | Recheck lessons when a framework changes |
+| 11 | **Dev** | The tools being written now | A share target, so text can be sent to it from other apps |
+| 12 | **AI and Learn** | Fix what the first readers trip over | Recheck lessons each quarter, a Run button once Code exists |
 
-### Phase 4: Retire or fold the leftovers (S each)
+**Across all apps: make them work together.** This is what turns separate apps into one hub.
 
-- [x] **Notes** is its own app (D1 decided 2026-12-22). No longer planned: if D1 is accepted, add an import path in Markdown for Notes' saved data (it is HTML from TipTap, which Markdown's paste-to-Markdown already handles), leave a "moved" page on notes.guptasahil.in with an export button, and remove Notes from the roadmap and brand map.
-- [ ] **Tasks:** after Phase 2, the same retirement path.
-- [ ] Update `brand/BRAND.md` §10, `tokens.json` and the Design System page each time a product moves, merges or retires.
+- [ ] "Open in…" between apps: a note into Markdown, a checklist into Todos, a Vault prompt into Notes, a Markdown file into PDF. Each app has its own private storage, so this needs a small shared handover format. Design it once.
+- [ ] One backup guide on the hub: how to move everything to a new computer.
 
-### Phase 5: The hub as a real home (ongoing)
+### Step 4: The hub as a real home (M)
 
-- [ ] A **changelog page** (`/changelog/`) that gathers release notes from every app.
-- [ ] A **status of everything** strip on the home page (live / beta / planned) driven by one JSON file, so the site never goes stale.
-- [ ] Per-tool screenshots or short looping videos (generated from the apps' own e2e tests) to replace the illustrations where helpful.
-- [ ] Lighthouse targets kept: Performance ≥ 90, Accessibility 100, Best practices 100, SEO 100.
+- [ ] One JSON file that lists every app, its state and version. The home page, menus and app pages read from it, so nothing goes stale.
+- [ ] `/changelog/`, gathering release notes from every app.
+- [ ] Real screenshots or short recordings on the app pages.
+- [ ] Measure Lighthouse. Targets: Performance 90 or more, the other three 100.
 
----
+### Step 5: New apps
 
-## 5. Per-project checklist ("migrated" means all of these)
-
-1. Own repo `promptuary-<name>`, deploys on push to `main` only after lint, tests and build pass.
-2. Address `<name>.promptuary.in`, CNAME + DNS, HTTPS on.
-3. Brand: tokens copied from `brand/` (synced by script), facet set, Promptuary lock-up, IconPark through the wrapper, bundled fonts, no `title=` tooltips, no native dialogs.
-4. Light, dark and high contrast with zero axe violations; 390px with no horizontal scroll; reduced motion respected.
-5. Never lose data: undo, backups, storage-format version with tested migrations.
-6. Offline: service worker with versioned caches; installable.
-7. Version number, release notes, Help updated.
-8. A page on promptuary.in with every feature, and a card on the home page.
-
-| Project | Migrated? | Missing |
-|---|---|---|
-| Markdown | ✅ | Brand sync script, Node 22 CI |
-| Draw | ✅ | Brand sync script, 1.0.0 final |
-| AI Vault | ✅ | Live at vault.promptuary.in |
-| Todos | ⬜ | Brand, repo, domain, page (Phase 2) |
-| Tasks, Notes | — | Folded in if D1/D2 are accepted |
+One at a time, from section 6, after at least the first three apps in step 3 have had their round.
 
 ---
 
-## 6. Risks
+## 5. Risks
 
-| Risk | Mitigation |
+| Risk | What we do |
 |---|---|
-| Brand copies drift between apps | Sync script + CI drift check (Phase 0) |
-| Users lose data when an app changes address | Export banner on the old address before switching DNS (D4) |
-| Two overlapping apps each stay half-finished | Fold Notes and Tasks in (D1, D2) |
-| GitHub Actions runtime deprecations break deploys | Keep workflows on a supported Node and current `actions/*` versions; Phase 0 |
-| The newsletter adds the first server dependency | One clearly-labelled signup form, double opt-in, no tracking pixels (D5) |
-| Website copy goes stale as tools ship | One status JSON for the site (Phase 5) |
+| Too many apps, none excellent | One new app at a time, and only if it passes the test in section 6 |
+| Scheduled posts publish a mistake with nobody watching | Checks before every deploy. Read a sample each week |
+| Lessons go out of date, the ones on AI fastest | Every lesson shows when it was checked. Recheck the AI ones each quarter |
+| Users lose data when an address changes | Notice and Export on the old address (D4) |
+| Brand copies drift apart | Sync script and CI check (step 2) |
+| Two apps grow the same feature | Section 6 says which app owns what |
 
 ---
 
-## 7. Next three actions
+## 6. What else we can build
 
-1. Answer D1–D7 (one line each is enough).
-2. Phase 0 housekeeping: brand sync script, re-sync Markdown and Draw, Node 22 in Markdown's CI.
-3. Start Phase 1: AI Vault brand migration and move to vault.promptuary.in.
+### The test
+
+A new app should pass all six:
+
+1. It clearly belongs to **AI skills, knowledge or dev tools**, or supports them.
+2. It works **without an account or a server of ours**.
+3. Being private is a **real advantage**, not a slogan.
+4. People would use it **every week**.
+5. It **reuses** something we have, and gives something back to another app.
+6. It is too big to be a feature of an app we already have.
+
+**Where the gaps are:** knowledge is well covered (Notes, Newsletter, Blog, the courses), and Dev now covers the everyday developer tools. AI skills has a library and a course, but nowhere to *try* things.
+
+### Recommended, in this order
+
+| # | App | Facet | What it does | Why it fits | Size |
+|---|---|---|---|---|---|
+| 1 | **Prompt Lab** | violet | Write a prompt with variables, run it on several models side by side with your own key, save versions, score the answers | The missing half of AI Vault: find a prompt there, improve it here, save it back. The AI course can use it for exercises | L |
+| 2 | **Recall** | amber | Flashcards that return just before you forget them | Both courses already have flash cards, but only for their own words. Cards can also come from Notes and Markdown. A reason to come back every day | M |
+| 3 | **Data** | teal | Open a CSV, Excel, JSON or Parquet file, ask questions in SQL, make a chart | Company data is exactly what people shouldn't upload. We have the chart theme, and Learn teaches the SQL | L |
+| 4 | **Code** | teal | Run Python, JavaScript and SQL in the browser, and save snippets | The courses show recorded output today. With this, every example gets a Run button | L |
+| 5 | **Images** | magenta | Mark up a screenshot, hide private parts, resize, remove a background | Hiding private parts on the device is a real reason to choose us. Feeds Blog, Draw and Markdown | M |
+
+**Dev** was first on this list, and went live on 2026-12-23.
+
+**Settle these before starting:**
+
+- **Prompt Lab** is an exception to "nothing leaves your device": prompts go to the model provider the user chose. The app must say so plainly, and must leave keys out of backups. Check first which providers accept calls straight from a browser.
+- **Data** and **Code** need large downloads (a database engine, a Python runtime). Load them only when needed, and test on a phone.
+- **Images** overlaps with PDF's *Compress image* and *Image converter*. Those stay in PDF. Images is for editing.
+
+### Not apps, but worth building
+
+| Idea | What it does | Size |
+|---|---|---|
+| **Browser extension** | Save a page or selection to Markdown, Notes, Todos or AI Vault. Uses the handover format from step 3 | M |
+| **Vault in the terminal** | One command that installs a skill or command from AI Vault into a project. People need skills there, not on a website | S to M |
+| **Vault for AI assistants** | A small MCP server that runs on the user's computer, so an assistant can search the Vault | S to M |
+| **More Learn courses** | In the style of AI Frameworks, one subject each: coding with AI assistants, PostgreSQL, Kubernetes. After the first readers have used AI and Learn | L each |
+
+### Better inside an app we have
+
+| Idea | Where it belongs |
+|---|---|
+| Builder for skills, `CLAUDE.md` and `AGENTS.md` files | AI Vault, together with "your own prompts" |
+| Token counter and model price comparison | Prompt Lab |
+| Slides | Markdown, which already presents |
+| Diagrams from text | Draw or Markdown |
+| Journal | Notes |
+| Habits | Todos, which already has repeats |
+| Resumes and invoices | PDF, which already has both |
+| Bookmarks and read later | The browser extension, saving to Markdown |
+
+### Not now
+
+| Idea | Why not |
+|---|---|
+| Our own AI chat | Many good ones exist, and it needs a server or the user's key. Prompt Lab is the useful part |
+| API client (like Postman) | Browsers block requests to most APIs. It would need a desktop app |
+| Live collaboration, team accounts | Needs servers that hold user data, against principle 1 |
+| Password manager | One mistake does great harm, and trusted ones exist |
+| Budgeting, health, recipes | Useful, but not AI skills, knowledge or dev tools |
+
+These ideas come from what we already have and where the gaps are. **Demand has not been researched.** Before starting any of them, spend a few hours on what people search for, what the best existing tools do badly, and what ours would do better.
+
+---
+
+## 7. Next actions
+
+1. **You:** turn on Enforce HTTPS for AI, Learn and Dev, and answer D4, D5, D10 and D11.
+2. Finish Dev's new tools, release them, and update the hub.
+3. Do the loose ends in step 2.
+4. Start the app rounds with AI Vault.

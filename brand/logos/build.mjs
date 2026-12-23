@@ -31,6 +31,7 @@ export const APPS = {
   draw:       { facet: 'magenta', name: 'Draw',       ink: '<g transform="rotate(45 512 512)" fill="G" stroke="none"><path d="M462 356a26 26 0 0 1 26-26h48a26 26 0 0 1 26 26v24H462ZM462 408H562V600L512 700 462 600Z"/></g>' },
   todos:      { facet: 'teal',    name: 'Todos',      ink: '<path d="M382 526 474 618 646 418" stroke-width="72"/>' },
   pdf:        { facet: 'teal',    name: 'PDF',        ink: '<path d="M390 588V398a26 26 0 0 1 26-26H548" stroke-width="46"/><path fill="G" stroke="none" d="M480 440H578L650 512V646a26 26 0 0 1-26 26H480a26 26 0 0 1-26-26V466a26 26 0 0 1 26-26Z"/>', cut: '<path d="M508 560H596M508 616H562" stroke-width="28"/>' },
+  dev:        { facet: 'teal',    name: 'Dev',        ink: '<path d="M376 404 484 512 376 620M540 628H660" stroke-width="66"/>' },
   tasks:      { facet: 'coral',   name: 'Tasks',      ink: '<circle cx="512" cy="512" r="130" stroke-width="56"/><path d="M512 446V516L556 546" stroke-width="44"/>' },
   notes:      { facet: 'amber',   name: 'Notes',      ink: '<path fill="G" stroke="none" d="M428 358H550L632 440V640a28 28 0 0 1-28 28H428a28 28 0 0 1-28-28V386a28 28 0 0 1 28-28Z"/>', cut: '<path d="M456 510H576M456 584H536" stroke-width="36"/>' },
   newsletter: { facet: 'amber',   name: 'Newsletter', ink: '<rect x="352" y="396" width="320" height="236" rx="32" fill="G" stroke="none"/>', cut: '<path d="M368 432 512 540 656 432" stroke-width="36" fill="none"/>' },

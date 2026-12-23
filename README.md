@@ -20,6 +20,10 @@ Small, private, fast tools that run in your browser, plus a hub site and a newsl
 | Newsletter | [`facet/`](facet/) | 🟡 amber | <https://news.promptuary.in> |
 | Blog: technical deep dives | [`blogs/`](blogs/) | 🟡 amber | <https://blogs.promptuary.in> |
 | PDF: private PDF, image and document tools | [`pdf/`](pdf/) | 🟢 teal | <https://pdf.promptuary.in> |
+| Dev: everyday developer tools | [`dev/`](dev/) | 🟢 teal | <https://dev.promptuary.in> |
+| AI: a course on AI and data science | [`ai/`](ai/) | 🟣 violet | <https://ai.promptuary.in> |
+| Learn: a course on software engineering | [`learn/`](learn/) | 🟡 amber | <https://learn.promptuary.in> |
+| AI Frameworks: a course on building agents | [`ai-frame/`](ai-frame/) | 🟡 amber | <https://ai-frameworks.promptuary.in> |
 
 Each product is its own git repository and deploys to GitHub Pages on its own. This root repo holds only the brand system, the skills and the hub `website/`. The `.gitignore` is an allow-list, so app folders are never tracked here. Every app lives at `<app>.promptuary.in`.
 

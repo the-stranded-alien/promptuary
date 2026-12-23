@@ -121,6 +121,7 @@ For apps that work with files (Markdown, Draw, PDF):
 | Todos | IndexedDB `todos-db` | `todos-*` | BroadcastChannel `todos-sync`, `storage` event for settings |
 | Newsletter | IndexedDB `facet` | `facet-prefs`, `facet-last-version`, `facet-last-backup`, `facet-backup-asked` | yes |
 | PDF | localStorage `pdf-*` (drafts, forms, products, bill number) | `pdf-*` | `storage` event |
+| Dev | none: what's pasted stays in the tab's memory, on purpose | `dev-*` | `storage` event for settings |
 | Notes | localStorage `notes-list`, `notes-content-<id>` | `tt-theme`, `notes-contrast` | `storage` event |
 | Tasks | localStorage `pm-*` | `pm-*` | none |
 | AI Vault | localStorage `ai-vault-data` (`-unreadable` for what can't be read) | `ai-vault-prefs`, `ai-vault-last-version`, `ai-vault-last-backup`, `ai-vault-backup-asked` | `storage` event |

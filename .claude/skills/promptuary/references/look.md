@@ -14,13 +14,14 @@ Every app has its own mark: the Promptuary cube in shades of the app's colour, w
 | Draw | magenta | pencil | `brand/logos/draw.svg` |
 | Todos | teal | tick | `brand/logos/todos.svg` |
 | PDF | teal | two pages | `brand/logos/pdf.svg` |
+| Dev | teal | prompt `>_` | `brand/logos/dev.svg` |
 | Tasks | coral | clock | `brand/logos/tasks.svg` |
 | Notes | amber | page | `brand/logos/notes.svg` |
 | Newsletter | amber | envelope | `brand/logos/newsletter.svg` |
 | Blog | amber | open book | `brand/logos/blog.svg` |
 | AI Frameworks (part of Learn) | amber | three layers | `brand/logos/ai-frameworks.svg` |
-| AI (planned) | violet | spark | `brand/logos/ai.svg` |
-| Learn (planned) | amber | graduation cap | `brand/logos/learn.svg` |
+| AI | violet | spark | `brand/logos/ai.svg` |
+| Learn | amber | graduation cap | `brand/logos/learn.svg` |
 
 **Never edit these files or draw a new mark by hand.** Change `brand/logos/build.mjs` and run it with `--png`. For a new app: same hexagon, its facet's shades, one solid symbol that still reads at 16px and doesn't look like another app with the same colour. White symbol on violet, magenta, teal and coral; `#13111F` on amber. Look at it at 16, 28 and 112px on white and on `#16142A`.
 

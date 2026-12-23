@@ -23,6 +23,7 @@ Promptuary/
 │   └── templates/
 │       ├── icons.jsx           ← IconPark wrapper (the only way to use icons)
 │       └── components.json     ← shadcn config with @react-bits and @kokonutui registries
+├── PLAN.md                 ← where every project stands, open decisions, the order of work, new ideas
 ├── docs/
 │   ├── ENGINEERING.md      ← standards for every app (distilled from markdown/Guidelines.md)
 │   ├── UI-LIBRARIES.md     ← IconPark, Watermelon UI, Kokonut UI, React Bits, ECharts, anime.js, uistyleguide.com
@@ -33,8 +34,10 @@ Promptuary/
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
 ├── ai_vault/               ← Promptuary AI Vault (prompts, skills, commands), own repo
 ├── facet/                  ← Promptuary Newsletter (editions, reading list, composer), own repo
+├── ai/                     ← AI course (AI and data science), own repo
+├── learn/                  ← Learn course (software engineering), own repo
 ├── ai-frame/               ← AI Frameworks course (part of Learn), own repo
-└── markdown/ notes/ todos/ tasks/ draw/ pdf/ blogs/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
+└── markdown/ notes/ todos/ tasks/ draw/ pdf/ dev/ blogs/   ← apps (separate repos, ignored by this repo's allow-list .gitignore)
 ```
 
 ## Skills

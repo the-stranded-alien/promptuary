@@ -1,6 +1,6 @@
 ---
 name: promptuary
-description: The family standard for every Promptuary app, and the process for bringing an app up to it. Covers identity (own logo, tab title), app shell, Settings, themes, icons, features, local storage and backup, browser features, on-device AI, accessibility, testing, deploying, releases and scheduled content. Use when asked to fine-tune, polish, align, upgrade, audit or "bring up to pace" any app in this folder (Markdown, Draw, PDF, Todos, Tasks, AI Vault, Notes, Newsletter, Blog, and the planned AI and Learn courses), when apps look or behave differently from each other, when adding a feature that other apps already have, or when asked what an app is missing.
+description: The family standard for every Promptuary app, and the process for bringing an app up to it. Covers identity (own logo, tab title), app shell, Settings, themes, icons, features, local storage and backup, browser features, on-device AI, accessibility, testing, deploying, releases and scheduled content. Use when asked to fine-tune, polish, align, upgrade, audit or "bring up to pace" any app in this folder (Markdown, Draw, PDF, Todos, Tasks, AI Vault, Notes, Newsletter, Blog, and the AI, Learn and AI Frameworks courses), when apps look or behave differently from each other, when adding a feature that other apps already have, or when asked what an app is missing.
 ---
 
 # Promptuary: one family of apps
@@ -26,7 +26,7 @@ Then use `promptuary-ui` to build, `promptuary-motion` to animate, `promptuary-c
 
 ## The levels
 
-Every app has a `kind` in `brand/tokens/tokens.json`: **tool** (Markdown, Draw, PDF, Todos, Tasks, Notes), **library** (AI Vault), **content** (Newsletter, Blog) or **course** (AI, Learn: planned). Finish a level before starting the next.
+Every app has a `kind` in `brand/tokens/tokens.json`: **tool** (Markdown, Draw, PDF, Dev, Todos, Tasks, Notes), **library** (AI Vault), **content** (Newsletter, Blog) or **course** (AI, Learn, AI Frameworks). Finish a level before starting the next.
 
 ### Level 1: Family. Every app, no exceptions
 

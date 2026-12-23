@@ -27,7 +27,7 @@ Copy from here, then adapt.
 
 Done in every app on 2026-12-23: the tab says the app's name, each has its own logo, `og:site_name`, Settings then Help last in the header, a 28px mark. `family-check.mjs` finds it if one slips back.
 
-The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog: `http://` still answers there without going to `https://`.
+The user must tick **Enforce HTTPS** for AI, Learn and Dev: `http://` still answers there without going to `https://` (checked 2026-12-23). Every other site is done.
 
 ## Where each app is
 
@@ -39,6 +39,7 @@ The user must tick **Enforce HTTPS** for PDF, Todos, Notes, Newsletter and Blog:
 | Draw | 2 (1.0.0-rc.2) | full | yes | yes | yes | all |
 | AI Vault | 2 (1.1), small library | full | yes | yes | yes | all |
 | PDF | 2 (2.2) | full | yes | yes | yes | all |
+| Dev | 2 (0.1) | full | yes | yes | yes, settings | all |
 | Blog | 2 (2.2.0) | full | yes | yes | yes | all |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
 | Tasks | 2 (0.3.0) | full | yes | yes | yes | all |
@@ -74,6 +75,11 @@ The model for two tabs on one document, and for Undo everywhere.
 1. A new key for people's work must be added to `backup.ts`.
 2. Later: summarise and translate a document's text on the device, a list of past invoices.
 
+### Dev (teal, tool): new in 0.1, at level 2
+Eleven small tools. Its production build has a content security policy that allows no other site, the pattern for any app that promises nothing leaves the device: `dev/vite.config.ts`, with the theme script in `public/theme.js`.
+1. What people paste is never saved. A test looks for it in every kind of browser storage.
+2. Later: SQL and XML formatting, Markdown tables, QR codes, a share target.
+
 ### Todos (teal, tool): brought up to level 2 in 0.3
 `src/components/RestoreDialog.jsx` is the best restore (what's inside, add or replace, undo), `src/db.js` reports every failed write, and `e2e/run.mjs` runs all browser checks side by side.
 1. Its copy of the brand tokens adds `.theme-scope` for the theme previews. Keep that when re-copying.
@@ -92,16 +98,17 @@ The model for browser checks: `scripts/browser.mjs` runs four groups side by sid
 1. What it exports asks no other server for anything (`src/exportAssets.js`). Keep it so.
 2. Later: `src/App.jsx` is very large. Move parts out when you touch them.
 
-### AI and Learn (planned courses)
+### AI (violet) and Learn (amber): courses, live since 2026-12-23
 - `ai.promptuary.in`: a course on AI. `learn.promptuary.in`: software engineering, cloud, distributed systems, databases, AI and system design. Static pages, free, no account.
-- Start from `promptuary-new-app` as content sites. Everything in level 1, plus: a clear path through lessons, progress saved in the browser with backup, search across lessons, code that can be copied, diagrams as text, offline lessons, read aloud, printed pages.
+- Folders `ai/` and `learn/`, each its own repo with a `CLAUDE.md` on how lessons are written. They share one engine, as two copies: a fix in one usually belongs in the other.
+- What a course has: everything in level 1, plus a clear path through lessons, progress saved in the browser with backup, search across lessons, code that can be copied, diagrams as text, offline lessons, read aloud, printed pages.
 - Lessons go out of date: each shows when it was last checked. Every fact has a source, as in the Blog.
 - AI exists in both. Learn links to the AI course for the depth and doesn't copy it.
 
 ### AI Frameworks (amber, course, part of Learn)
 - Folder `ai-frame/`, address `ai-frameworks.promptuary.in`. It is the first Learn course. The broader AI course (`ai`) is a separate product.
 - It adopts the family look without React: the header, Settings, Help and search are plain modules in `web/static/shell.js`, and icons come from `tools/build-icons.mjs`.
-- Live since 2026-12-23. Only `web/static` is deployed. Still missing: offline lessons (service worker), a link from the hub. Its header is 2px taller because of the thick line.
+- Live since 2026-12-23. Only `web/static` is deployed. Still missing: offline lessons (service worker). Its header is 2px taller because of the thick line.
 
 ## Agreed exceptions
 
