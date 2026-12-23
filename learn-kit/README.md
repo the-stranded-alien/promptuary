@@ -13,6 +13,8 @@ Then, in each course: `npm run build && npm test && npm run lint && npm run chec
 |---|---|---|
 | `page/` | `site/kit/` (AI Frameworks: `web/static/kit/`) | the header, menu, lessons, Settings, Help, search, saved data, drawings, charts, quiz, `kit.css` |
 | `page/paths.js`, `page/find.js` | `kit/` | paths, Continue and filters; the search on ⌘K and Help. Common Help topics are in `find.js`, a course adds its own in `config.js` |
+| `links.json` | `tools/deeper.json` | related lessons in two courses, shown as "Go deeper". The sync script checks that each lesson exists and that every path leads to another course |
+| `page/practice.js` | `kit/practice.js` | quiz and flash cards. What was missed or seen comes back after 1, 3, 7, 16 and 35 days (`answered` in `saved.js`) |
 | `tools/lists.mjs` | | makes the paths, the cards and "Every lesson". It stops when a path has a lesson before one that it needs |
 | `page/reader.js` | `kit/reader.js` | listen, summarise, translate, share, the reading line, print. To correct a lesson in public, add it to `corrections` in the course's `config.js` |
 | `tools/page.template.html` | `<lesson>/index.html` | the page around every lesson. `tools/pages.mjs` fills it, and writes the library, 404, sitemap and offline worker |

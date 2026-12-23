@@ -1,12 +1,12 @@
 # Learn plan: one common ground for three courses
 
 Covers **Learn** (`learn/`), **AI** (`ai/`) and **AI Frameworks** (`ai-frame/`). All three are courses, and all three are amber.
-Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 8 are done.**
+Written 2026-12-23 from the source, `audit.mjs`, `family-check.mjs` on the live sites, and screenshots. Revised the same day with your decisions. Status: **phases 1 to 9 are done.**
 
 **Where to pick up (2026-12-24)**
 
-- Done: 1 to 8. Versions: Learn 0.8, AI 0.8, AI Frameworks 0.12.
-- Still to do, in order: 9, 10.
+- Done: 1 to 9. Versions: Learn 0.9, AI 0.9, AI Frameworks 0.13.
+- Still to do, in order: 10.
 
 **In one paragraph:** the three courses are close relatives that already drift apart. The plan first protects what readers have saved, then puts the shared parts in one place. After that it gives all three a calm look made for long reading, with today's bold look as a choice in Settings, and the same Settings, data, reading tools, search and practice. Each course keeps what makes it special. No new app is started.
 
@@ -241,10 +241,10 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 
 *Three courses that teach together.*
 
-- [ ] Quiz and flash cards in AI Frameworks, from its quick checks and glossary.
-- [ ] Cards and missed questions come back after 1, 3, 7, 16 and 35 days. This stays small: the separate **Recall** app is still on hold.
-- [ ] One file, `learn-kit/links.json`, connects lessons on related subjects across the courses. The build turns it into "Go deeper", and stops at a dead link.
-- [ ] Settle who owns shared subjects. AI and Learn both have lessons on graphs, privacy, planning and estimation: check that each pair is really about different things.
+- [x] Quiz and flash cards in AI Frameworks, from its quick checks and glossary.
+- [x] Cards and missed questions come back after 1, 3, 7, 16 and 35 days. This stays small: the separate **Recall** app is still on hold.
+- [x] One file, `learn-kit/links.json`, connects lessons on related subjects across the courses. The build turns it into "Go deeper", and stops at a dead link.
+- [x] Settle who owns shared subjects. AI and Learn both have lessons on graphs, privacy, planning and estimation: check that each pair is really about different things. *Checked 2026-12-24: they are. Learn has graphs as a data structure, the law on personal data, planning a project, and estimating size. AI has graphs as data to learn from, anonymity in models, agents that plan, and estimating in statistics. Graphs and privacy link to each other.*
 
 **Done when:** every path links to another course where a good match exists, and no link is dead.
 

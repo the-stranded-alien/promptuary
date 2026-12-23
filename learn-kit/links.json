@@ -1,0 +1,24 @@
+{
+  "about": "Lessons on related subjects in two courses. Each pair works in both directions and becomes 'Go deeper'. After a change: scripts/sync-learn-kit.sh --write, then build the courses.",
+  "none": ["learn: Frontend engineer", "learn: Low-level design interviews"],
+  "pairs": [
+    ["learn/how-programs-run", "ai/python-basics"], ["learn/functions", "ai/python-functions"], ["learn/git-basics", "ai/good-code"],
+    ["learn/counting-and-chance", "ai/probability"], ["learn/numbers-in-memory", "ai/quantisation"], ["learn/modern-processors", "ai/gpus"],
+    ["learn/graphs", "ai/graphs"], ["learn/graph-algorithms", "ai/graph-uses"], ["learn/dynamic-programming", "ai/mdp"], ["learn/coding-interviews", "ai/interviews"],
+    ["learn/sql-basics", "ai/sql"], ["learn/sql-advanced", "ai/sql-windows"], ["learn/olap-and-columns", "ai/big-data"], ["learn/search-engines", "ai/ranking"],
+    ["learn/rest-apis", "ai/llm-api"], ["learn/background-jobs", "ai/orchestration"], ["learn/testing", "ai/llm-evaluation"], ["learn/ai-coding-tools", "ai/coding-agents"],
+    ["learn/planning", "ai/ml-lifecycle"], ["learn/privacy", "ai/privacy"], ["learn/common-attacks", "ai/prompt-injection"], ["learn/threat-modeling", "ai/agent-safety"],
+    ["learn/containers", "ai/serving-models"], ["learn/ci-cd", "ai/mlops-intro"], ["learn/deployment-strategies", "ai/release-models"], ["learn/observability", "ai/monitoring"],
+    ["learn/why-distributed", "ai/distributed"], ["learn/great-papers", "ai/read-a-paper"], ["learn/design-method", "ai/system-design"], ["learn/design-llm-serving", "ai/inference"], ["learn/career", "ai/portfolio"],
+
+    ["learn/validation-and-errors", "ai-frameworks/pydantic-output"], ["learn/idempotency", "ai-frameworks/temporal-reliability"], ["learn/outbox-and-sagas", "ai-frameworks/temporal-reliability"],
+    ["learn/background-jobs", "ai-frameworks/temporal-intro"], ["learn/design-job-scheduler", "ai-frameworks/temporal-basics"], ["learn/events-and-cqrs", "ai-frameworks/temporal-basics"],
+    ["learn/message-queues", "ai-frameworks/temporal-messages"], ["learn/wal-and-recovery", "ai-frameworks/langgraph-persistence"], ["learn/containers-inside", "ai-frameworks/harness-work"],
+
+    ["ai/what-is-an-agent", "ai-frameworks/agent-basics"], ["ai/what-is-an-agent", "ai-frameworks/plain-words"], ["ai/react-loop", "ai-frameworks/pydantic-agents"], ["ai/workflow-patterns", "ai-frameworks/patterns"],
+    ["ai/structured-output", "ai-frameworks/pydantic-output"], ["ai/tool-calling", "ai-frameworks/pydantic-tools"], ["ai/mcp", "ai-frameworks/pydantic-tools"], ["ai/agent-tools", "ai-frameworks/langchain-agents"],
+    ["ai/agent-memory", "ai-frameworks/langchain-memory"], ["ai/human-in-the-loop", "ai-frameworks/langgraph-persistence"], ["ai/multi-agent-systems", "ai-frameworks/langgraph-control"], ["ai/planning", "ai-frameworks/harness-helpers"],
+    ["ai/coding-agents", "ai-frameworks/harness-intro"], ["ai/agent-safety", "ai-frameworks/harness-safety"], ["ai/agent-evaluation", "ai-frameworks/pydantic-production"], ["ai/rag", "ai-frameworks/langchain-production"],
+    ["ai/agent-frameworks", "ai-frameworks/compare"], ["ai/agent-frameworks", "ai-frameworks/choose"], ["ai/long-running-agents", "ai-frameworks/temporal-intro"], ["ai/orchestration", "ai-frameworks/temporal-basics"]
+  ]
+}

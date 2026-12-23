@@ -15,6 +15,7 @@ same() { # same <from> <to>: is every file there, equal, and nothing else?
   elif ! diff -rq -x .DS_Store "$1" "$2" > /dev/null 2>&1; then echo "differs    $2"; out=1; fi
 }
 [ "$1" = --write ] && write=1
+if [ "$write" = 1 ]; then node scripts/learn-links.mjs || exit 1; else node scripts/learn-links.mjs --check || out=1; fi
 for course in learn:site ai:site ai-frame:web/static; do
   app=${course%%:*}; page=$app/${course#*:}
   [ -d "$app" ] || continue
