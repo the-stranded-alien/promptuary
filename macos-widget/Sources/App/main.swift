@@ -56,8 +56,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct WelcomeView: View {
     var body: some View {
         VStack(spacing: 16) {
-            AppGrid(columns: 7, iconSize: 64)
-                .frame(width: 640, height: 220)
+            AppGrid.extraLarge
+                .frame(width: 660, height: 290)
             Text("To add the widget, right-click the desktop, choose Edit Widgets and search for Promptuary.")
                 .font(.callout)
                 .foregroundStyle(.secondary)

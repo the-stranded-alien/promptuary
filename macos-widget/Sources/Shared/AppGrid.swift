@@ -2,32 +2,61 @@ import AppKit
 import SwiftUI
 import WidgetKit
 
-/// Every app as an icon with its name, linking to its website.
+/// Every app as an icon with its name, linking to its website, grouped into named sections.
 struct AppGrid: View {
-    let columns: Int
+    /// How many sections share a row.
+    let sectionsPerRow: Int
     let iconSize: CGFloat
     var nameSize: CGFloat = 11
     var nameLines = 1
+    var headerSize: CGFloat = 11
+    var rowSpacing: CGFloat = 8
 
-    private var rows: [[PromptuaryApp]] {
-        let all = PromptuaryApp.all
-        return stride(from: 0, to: all.count, by: columns).map {
-            Array(all[$0..<min($0 + columns, all.count)])
+    private let sectionGap: CGFloat = 14
+
+    private var rows: [[AppSection]] {
+        let all = AppSection.all
+        return stride(from: 0, to: all.count, by: sectionsPerRow).map {
+            Array(all[$0..<min($0 + sectionsPerRow, all.count)])
         }
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(rows.indices, id: \.self) { row in
-                HStack(spacing: 0) {
-                    ForEach(rows[row]) { app in
-                        tile(app)
-                    }
-                    // Keeps a short last row aligned with the columns above it.
-                    ForEach(rows[row].count..<max(columns, rows[row].count), id: \.self) { _ in
-                        Color.clear
+        VStack(spacing: rowSpacing) {
+            ForEach(rows.indices, id: \.self) { index in
+                GeometryReader { area in
+                    HStack(spacing: sectionGap) {
+                        ForEach(rows[index]) { section in
+                            block(section)
+                                .frame(width: width(of: section, in: rows[index], total: area.size.width))
+                        }
                     }
                 }
+            }
+        }
+    }
+
+    /// Sections in a row share its width by how many apps they hold, so icons are evenly spaced.
+    private func width(of section: AppSection, in row: [AppSection], total: CGFloat) -> CGFloat {
+        let apps = row.reduce(0) { $0 + $1.apps.count }
+        let free = total - sectionGap * CGFloat(row.count - 1)
+        return max(0, free * CGFloat(section.apps.count) / CGFloat(apps))
+    }
+
+    private func block(_ section: AppSection) -> some View {
+        VStack(spacing: 2) {
+            HStack(spacing: 6) {
+                Text(section.name)
+                    .font(.system(size: headerSize, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    .accessibilityAddTraits(.isHeader)
+                Rectangle()
+                    .fill(.primary.opacity(0.2))
+                    .frame(height: 1)
+            }
+            HStack(spacing: 0) {
+                ForEach(section.apps) { tile($0) }
             }
         }
     }
@@ -62,10 +91,10 @@ struct AppGrid: View {
 }
 
 extension AppGrid {
-    /// Medium is short on width, so names are smaller and "AI Frameworks" takes two lines.
-    static let medium = AppGrid(columns: 7, iconSize: 36, nameSize: 8.5, nameLines: 2)
-    static let large = AppGrid(columns: 4, iconSize: 50)
-    static let extraLarge = AppGrid(columns: 7, iconSize: 72)
+    /// Medium is short on space, so names are smaller and "AI Frameworks" takes two lines.
+    static let medium = AppGrid(sectionsPerRow: 2, iconSize: 30, nameSize: 8.5, nameLines: 2, headerSize: 9, rowSpacing: 2)
+    static let large = AppGrid(sectionsPerRow: 1, iconSize: 42)
+    static let extraLarge = AppGrid(sectionsPerRow: 2, iconSize: 72, headerSize: 13, rowSpacing: 12)
 }
 
 private struct AppIcon: View {

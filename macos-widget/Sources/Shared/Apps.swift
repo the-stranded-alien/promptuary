@@ -26,21 +26,37 @@ struct PromptuaryApp: Identifiable {
 
     static let hub = PromptuaryApp("hub", "Promptuary", "promptuary.in")
 
-    /// Same order as the Apps menu on promptuary.in, then the hub itself.
-    static let all: [PromptuaryApp] = [
-        .init("ai", "AI", "ai.promptuary.in"),
-        .init("learn", "Learn", "learn.promptuary.in"),
-        .init("ai-frameworks", "AI Frameworks", "ai-frameworks.promptuary.in"),
-        .init("markdown", "Markdown", "markdown.promptuary.in"),
-        .init("draw", "Draw", "draw.promptuary.in"),
-        .init("news", "Newsletter", "news.promptuary.in"),
-        .init("blogs", "Blog", "blogs.promptuary.in"),
-        .init("pdf", "PDF", "pdf.promptuary.in"),
-        .init("dev", "Dev", "dev.promptuary.in"),
-        .init("todos", "Todos", "todos.promptuary.in"),
-        .init("tasks", "Tasks", "tasks.promptuary.in"),
-        .init("vault", "AI Vault", "vault.promptuary.in"),
-        .init("notes", "Notes", "notes.promptuary.in"),
-        hub,
+    static let all = AppSection.all.flatMap(\.apps)
+}
+
+/// A named group of apps, shown under its own dividing bar.
+struct AppSection: Identifiable {
+    let name: String
+    let apps: [PromptuaryApp]
+    var id: String { name }
+
+    static let all: [AppSection] = [
+        AppSection(name: "Apps", apps: [
+            .init("markdown", "Markdown", "markdown.promptuary.in"),
+            .init("draw", "Draw", "draw.promptuary.in"),
+            .init("notes", "Notes", "notes.promptuary.in"),
+            .init("todos", "Todos", "todos.promptuary.in"),
+            .init("tasks", "Tasks", "tasks.promptuary.in"),
+        ]),
+        AppSection(name: "Tools", apps: [
+            .init("pdf", "PDF", "pdf.promptuary.in"),
+            .init("dev", "Dev", "dev.promptuary.in"),
+            .init("vault", "AI Vault", "vault.promptuary.in"),
+        ]),
+        AppSection(name: "Websites", apps: [
+            .hub,
+            .init("blogs", "Blog", "blogs.promptuary.in"),
+            .init("news", "Newsletter", "news.promptuary.in"),
+        ]),
+        AppSection(name: "Learn", apps: [
+            .init("ai", "AI", "ai.promptuary.in"),
+            .init("learn", "Learn", "learn.promptuary.in"),
+            .init("ai-frameworks", "AI Frameworks", "ai-frameworks.promptuary.in"),
+        ]),
     ]
 }
