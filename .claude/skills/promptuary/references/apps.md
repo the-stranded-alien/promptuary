@@ -27,7 +27,7 @@ Copy from here, then adapt.
 
 Done in every app on 2026-12-23: the tab says the app's name, each has its own logo, `og:site_name`, Settings then Help last in the header, a 28px mark. `family-check.mjs` finds it if one slips back.
 
-The user must tick **Enforce HTTPS** for AI, Learn and Dev: `http://` still answers there without going to `https://` (checked 2026-12-23). Every other site is done.
+**Enforce HTTPS** is on for every live site (checked 2026-12-23). A new site needs it ticked once its certificate is ready.
 
 ## Where each app is
 

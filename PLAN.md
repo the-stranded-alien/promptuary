@@ -5,7 +5,7 @@
 
 Written 2026-12-06, rewritten 2026-12-23. This plan says where every project stands, what still needs a decision, the order of work, and what else we could build. Sizes are rough: **S** is a day or less of focused work, **M** a few days, **L** a week or more.
 
-**In one paragraph:** the first version of every app is live, on the brand, and at level 2 or higher of the family standard. Two full courses, AI and Learn, and a new app, Dev, joined them on 2026-12-23, and the hub presents all of them. The order from here is: close the loose ends, improve each app in turn, then add new apps one at a time.
+**In one paragraph:** the first version of every app is live, on the brand, and at level 2 or higher of the family standard. Two full courses, AI and Learn, and a new app, Dev, joined them on 2026-12-23, and the hub presents all of them. The order from here is: close the loose ends, then refine each app in turn. New apps are on hold until that is done.
 
 ---
 
@@ -16,18 +16,18 @@ Written 2026-12-06, rewritten 2026-12-23. This plan says where every project sta
 | Project | Folder | Facet | Address | Version | What it is today |
 |---|---|---|---|---|---|
 | **Hub** | `website/` | violet | promptuary.in | none | Home, and a page for each of the ten apps and three courses. Brutal, Glass and Retro looks |
-| **Markdown** | `markdown/` | violet | markdown.promptuary.in | 4.7.0 | Reader, editor and presenter. The family's reference app, and the only one at level 3 |
-| **AI Vault** | `ai_vault/` | violet | vault.promptuary.in | 1.1.0 | 96 entries: 39 prompts, 26 commands, 17 skills, 8 workflows, 6 evals |
-| **Draw** | `draw/` | magenta | draw.promptuary.in | 1.0.0-rc.2 | Diagrams and whiteboards. Safe in two tabs, undo for every delete |
-| **PDF** | `pdf/` | teal | pdf.promptuary.in | 2.2.0 | 73 PDF, image and document tools |
-| **Todos** | `todos/` | teal | todos.promptuary.in | 0.4.0 | Board, calendar, repeats, reminders, Plan my day, Pomodoro, share links |
-| **Tasks** | `tasks/` | coral | tasks.promptuary.in | 0.3.0 | A small focus timer with tasks |
-| **Notes** | `notes/` | amber | notes.promptuary.in | 0.3.1 | A small rich text editor |
+| **Markdown** | `markdown/` | violet | markdown.promptuary.in | 4.8.0 | Reader, editor and presenter. The family's reference app, and the only one at level 3 |
+| **AI Vault** | `ai_vault/` | violet | vault.promptuary.in | 1.1.1 | 96 entries: 39 prompts, 26 commands, 17 skills, 8 workflows, 6 evals |
+| **Draw** | `draw/` | magenta | draw.promptuary.in | 1.0.0-rc.3 | Diagrams and whiteboards. Safe in two tabs, undo for every delete |
+| **PDF** | `pdf/` | teal | pdf.promptuary.in | 2.3.0 | 73 PDF, image and document tools |
+| **Todos** | `todos/` | teal | todos.promptuary.in | 0.4.1 | Board, calendar, repeats, reminders, Plan my day, Pomodoro, share links |
+| **Tasks** | `tasks/` | coral | tasks.promptuary.in | 0.3.1 | A small focus timer with tasks |
+| **Notes** | `notes/` | amber | notes.promptuary.in | 0.3.2 | A small rich text editor |
 | **Newsletter** | `facet/` | amber | news.promptuary.in | 2.1.0 | An edition every day, published by a scheduled task at 11:59 and 23:59 IST. No email yet |
-| **Blog** | `blogs/` | amber | blogs.promptuary.in | 2.2.1 | Over 130 technical posts. A scheduled task adds one or two a day at 07:00 IST |
-| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.5 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
-| **AI** | `ai/` | violet | ai.promptuary.in | 0.1 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
-| **Learn** | `learn/` | amber | learn.promptuary.in | 0.1 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
+| **Blog** | `blogs/` | amber | blogs.promptuary.in | 2.2.2 | Over 130 technical posts. A scheduled task adds one or two a day at 07:00 IST |
+| **AI Frameworks** | `ai-frame/` | amber | ai-frameworks.promptuary.in | 0.5.1 | The first Learn course: Pydantic AI, LangChain, LangGraph, Temporal. 60 lessons and 64 examples |
+| **AI** | `ai/` | violet | ai.promptuary.in | 0.1.1 | A course on AI and data science: 198 lessons in 21 modules, seven paths, quiz and flash cards |
+| **Learn** | `learn/` | amber | learn.promptuary.in | 0.1.1 | A course on software engineering: 247 lessons in 27 modules, ten paths, 27 worked design problems |
 | **Dev** | `dev/` | teal | dev.promptuary.in | 0.1 | Eleven developer tools. What people paste is never saved or sent. More tools are being written |
 
 Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, backup and restore, an offline copy (AI Frameworks doesn't have one yet), and browser checks that must pass before it deploys. What each one still lacks is in [`apps.md`](.claude/skills/promptuary/references/apps.md).
@@ -58,7 +58,10 @@ Every app has its own repo and its own logo, Settings, Help, a ⌘K palette, bac
 | **D3** | Todos' facet | Stays teal, as launched |
 | **D6** | Lessons | Two static courses on their own addresses (2026-12-22) |
 | **D8** | When the courses go live | Both went live on 2026-12-23, with every lesson they link to |
+| **D4** | The old Todos and Notes sites | No notice and no export. Nobody uses them yet (2026-12-23) |
 | **D9** | The next new app | Dev, live on 2026-12-23 |
+| **D10** | The look of AI and Learn | Stays as it is for now. We look at the design of everything together, later (2026-12-23) |
+| **D11** | More new apps | None for now. First we refine what we have. The ideas stay in section 6 (2026-12-23) |
 
 D2 and D3 were settled by what we launched. Say so if you want to reopen them.
 
@@ -66,11 +69,8 @@ D2 and D3 were settled by what we launched. Say so if you want to reopen them.
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
-| **D4** | The old Todos and Notes sites | Add a notice with an **Export** button, later a "moved" page | `todos.` and `notes.guptasahil.in` still serve the old apps. Browser data doesn't follow a new address |
-| **D5** | Newsletter by email | **Buttondown** or **Resend**, with double opt-in | It adds the first server that holds readers' addresses, so choose it deliberately |
+| **D5** | Should the Newsletter also go out by email? | No, for now: everything stays on the client, with no services (2026-12-23). It works on the web and by RSS. When there are regular readers, use a sending service such as **Buttondown** or **Resend** | It means keeping readers' email addresses with a service, the first personal data we would hold |
 | **D7** | Draw 1.0.0 | Release after a week of rc.2 without a data-loss bug, so from 2026-12-30 | rc.2 changed how boards are saved |
-| **D10** | The look of AI and Learn | Keep the bold look they share with AI Frameworks, and record it in `brand/BRAND.md` | The brand allows that look for the hub and AI Frameworks only. The two courses use it without that being agreed |
-| **D11** | The next new app | **Recall** or **Prompt Lab** (section 6) | Recall is smaller and the courses can feed it. Prompt Lab does more for the AI pillar |
 
 ---
 
@@ -83,19 +83,17 @@ D2 and D3 were settled by what we launched. Say so if you want to reopen them.
 
 What's left from the launch:
 
-- [ ] **You:** turn on **Enforce HTTPS** for AI, Learn and Dev. All three still answer on plain `http://` (checked 2026-12-23).
-- [ ] Run `family-check.mjs` on the four new addresses, and fix what it finds.
+- [x] `family-check.mjs` on the four new addresses. Dev passes. The courses have a 2px taller header, which waits for the design review. AI Frameworks has no offline copy yet (step 3).
 - [ ] Keep one copy of the course engine. AI and Learn share most of `tools/` and `site/`, and the copies already differ in places.
 - [ ] Finish and release the new tools for Dev. Then update the number of tools on the hub: it says eleven in several places.
 
 ### Step 2: Loose ends (S each)
 
-- [x] **Enforce HTTPS** on the hub, the nine first apps and AI Frameworks (checked 2026-12-23).
-- [ ] Hub: add `sitemap.xml` and `robots.txt` (both are 404), and a share picture for each page. All 14 use the same logo now.
-- [ ] Brand sync: `scripts/sync-brand.sh` and a check in each app's CI. All copies match today, apart from Todos' deliberate addition, so this is a good moment.
+- [x] **Enforce HTTPS** on every live site. Checked 2026-12-23: all 14 send `http://` to `https://`.
+- [x] Every site has `sitemap.xml`, `robots.txt` and a share picture (`brand/share/build.mjs`). Dev's picture goes out with its next release. All 14 use the same logo now.
+- [x] Brand sync: `scripts/sync-brand.sh` says which copies are out of date. All 24 match (2026-12-23).
 - [x] Root docs list AI, Learn, AI Frameworks and Dev as live.
 - [ ] AI Vault: add our own `promptuary-*` skills as entries.
-- [ ] Old addresses: do what D4 decides.
 
 ### Step 3: Improve every app (one at a time)
 
@@ -109,7 +107,7 @@ Each round: run the audit, pick from the table, build, verify, release. Suggeste
 | 4 | **Draw** | 1.0.0 (D7) | A trash for boards, explain a diagram on the device |
 | 5 | **PDF** | Summarise and translate a document on the device | A list of past invoices |
 | 6 | **Tasks** | Rename and reorder tasks, choose the number of sessions | A weekly chart of focus time |
-| 7 | **Newsletter** | Email (D5) | Test on real phones and in Gmail, Outlook and Apple Mail |
+| 7 | **Newsletter** | Test on real phones | Email, if D5 is ever reopened |
 | 8 | **Blog** | Search inside posts | Series of posts |
 | 9 | **Markdown** | Split the very large `src/App.jsx` | The desktop app in `markdown/desktop-app-plan.md` |
 | 10 | **AI Frameworks** | Offline lessons | Recheck lessons when a framework changes |
@@ -128,9 +126,13 @@ Each round: run the audit, pick from the table, build, verify, release. Suggeste
 - [ ] Real screenshots or short recordings on the app pages.
 - [ ] Measure Lighthouse. Targets: Performance 90 or more, the other three 100.
 
-### Step 5: New apps
+### Step 5: A design review of everything (later)
 
-One at a time, from section 6, after at least the first three apps in step 3 have had their round.
+Look at all apps, courses and the hub side by side, and decide the look of the whole family, AI and Learn included (D10). Until then, keep each design as it is and fix only what is broken.
+
+### Step 6: New apps (on hold)
+
+On hold since 2026-12-23: first we refine what we have (D11). Later, one at a time, from section 6.
 
 ---
 
@@ -138,16 +140,18 @@ One at a time, from section 6, after at least the first three apps in step 3 hav
 
 | Risk | What we do |
 |---|---|
-| Too many apps, none excellent | One new app at a time, and only if it passes the test in section 6 |
+| Too many apps, none excellent | No new apps until the ones we have are refined (D11) |
 | Scheduled posts publish a mistake with nobody watching | Checks before every deploy. Read a sample each week |
 | Lessons go out of date, the ones on AI fastest | Every lesson shows when it was checked. Recheck the AI ones each quarter |
-| Users lose data when an address changes | Notice and Export on the old address (D4) |
+| Users lose data when an address changes | From now on, a notice and an export on the old address before any move |
 | Brand copies drift apart | Sync script and CI check (step 2) |
 | Two apps grow the same feature | Section 6 says which app owns what |
 
 ---
 
 ## 6. What else we can build
+
+**On hold.** These are ideas to keep, not work to start. Refining what we have comes first (D11).
 
 ### The test
 
@@ -218,7 +222,6 @@ These ideas come from what we already have and where the gaps are. **Demand has 
 
 ## 7. Next actions
 
-1. **You:** turn on Enforce HTTPS for AI, Learn and Dev, and answer D4, D5, D10 and D11.
-2. Finish Dev's new tools, release them, and update the hub.
-3. Do the loose ends in step 2.
-4. Start the app rounds with AI Vault.
+1. Finish Dev's new tools, release them, and update the hub.
+2. Do the loose ends in step 2.
+3. Start the app rounds with AI Vault.

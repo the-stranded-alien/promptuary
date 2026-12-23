@@ -20,6 +20,7 @@ Promptuary/
 │   │   ├── echarts-theme.js    ← ECharts themes 'promptuary' / 'promptuary-dark'
 │   │   └── motion.js           ← anime.js v4 presets
 │   ├── logos/              ← each app's own logo, built by logos/build.mjs (SVG + install icons)
+│   ├── share/              ← the picture shown when a link is shared, built by share/build.mjs (--copy sends it to the hub and apps)
 │   └── templates/
 │       ├── icons.jsx           ← IconPark wrapper (the only way to use icons)
 │       └── components.json     ← shadcn config with @react-bits and @kokonutui registries
@@ -29,6 +30,7 @@ Promptuary/
 │   ├── UI-LIBRARIES.md     ← IconPark, Watermelon UI, Kokonut UI, React Bits, ECharts, anime.js, uistyleguide.com
 │   └── SKILLS.md           ← every skill, when to use it, precedence, security notes
 ├── skills-lock.json        ← pinned versions of community skills (npx skills)
+├── scripts/sync-brand.sh   ← says which apps have an outdated copy of the brand files (--write updates them)
 ├── scripts/link-skills.sh  ← makes the root skills available inside an app folder
 ├── .claude/skills/         ← promptuary and promptuary-* skills (below)
 ├── website/                ← hub site → promptuary.in (deployed by .github/workflows/pages.yml)
