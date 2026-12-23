@@ -23,7 +23,7 @@
 .dark{--bg-app:#14121D;--surface:#1F1C2E;--surface-2:#262338;--surface-3:#2E2A44;--code-bg:#191627;--ink-line:#F3F1FF;--hard:var(--pr-amber)}
 
 /* Sepia: warm paper, for long reading. It works with both looks. */
-.theme-sepia{--bg-app:#EFE3CB;--surface:#FBF5E8;--surface-2:#F6EDDA;--surface-3:#EBDDC0;--code-bg:#F8F0DF;--accent-ink:#7A4A00;--border:#DDD0B4;--border-light:#E8DEC8}.theme-sepia:not(.high-contrast){--text-1:#2B1E0E;--text-2:#47361F;--text-3:#5E4A33;--border-strong:#BCA987}
+.theme-sepia{--bg-app:#EFE3CB;--surface:#FBF5E8;--surface-2:#F6EDDA;--surface-3:#F1E7D1;--code-bg:#F8F0DF;--accent-ink:#7A4A00;--border:#DDD0B4;--border-light:#E8DEC8}.theme-sepia:not(.high-contrast){--text-1:#2B1E0E;--text-2:#47361F;--text-3:#5E4A33;--border-strong:#BCA987}
 
 /* Settings, Reading */
 main,.reading-preview{--s:1;--font-sans:var(--read);--font-display:var(--read-head,var(--read));--fs-2xs:calc(11px*var(--s));--fs-xs:calc(12px*var(--s));--fs-sm:calc(13px*var(--s));--fs-md:calc(14px*var(--s));--fs-lg:calc(16px*var(--s));--fs-2xl:calc(24px*var(--s));font:var(--fs-lg)/var(--lh,1.65) var(--font-sans)}
