@@ -94,7 +94,8 @@ Sections, in this order. Leave out what doesn't apply, and put the app's own sec
 | Section | Holds |
 |---|---|
 | **Workspace** | What opens at start, defaults for new things |
-| **Appearance** | Theme cards, additional themes, default theme, high contrast, compact layout |
+| **Appearance** | Theme cards, additional themes, default theme, compact layout. High contrast, in an app without the next section |
+| **Accessibility** | High contrast, reduce motion and reduce transparency, each System, On or Off. Leave one out when the app has nothing for it to change. Content apps and courses have this section; tools get it when they are next worked on |
 | *the app's own* | Draw: Canvas, Library. Tasks: Timer, Sound. Newsletter: Your view. Blog: Reading |
 | **Features** | One switch per optional feature: Hide AI features, Show tips, Lite mode |
 | **Storage** | Space used, Keep my data, Back up, Restore, Delete everything |
@@ -111,7 +112,7 @@ A setting is a row: label (13px/600), one sentence saying what it does (12.5px, 
 | Set | Themes | Who |
 |---|---|---|
 | Base | System, Light, Dark, and High contrast on top of any of them | every app |
-| Reading | Sepia (Paper in the Newsletter) | apps for reading or writing |
+| Reading | Sepia (Paper in the Newsletter) | apps for reading or writing, and the courses |
 | Additional, behind a switch | Ocean, Forest, Sun, Monokai, Nord, Solarized, Marble, Neon (pink, blue, green, purple, rainbow) | level 3 |
 
 - A new visitor gets **System**. An existing visitor keeps what they had.

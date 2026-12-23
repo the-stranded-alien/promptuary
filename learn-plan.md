@@ -169,16 +169,16 @@ Sizes compare the phases with each other: **S**, **M**, **L**. Every phase leave
 | Section | Holds, in all three |
 |---|---|
 | Appearance | **Look: Calm or Bold**, with a small preview of each. Theme: System, Light, Dark, Sepia |
-| Accessibility | High contrast, reduce motion, reduce transparency (System, On, Off) |
+| Accessibility | High contrast, reduce motion (System, On, Off). No “reduce transparency”: nothing in the courses is see-through |
 | Reading | Text font, code font, size, spacing, column width, justify, a live preview |
-| Features | Hide AI features, voice and speed, translate into, remember what I read |
+| Features | Voice and speed. Hide AI features and translate into come with phase 7, where those features come |
 | Storage | Space used, keep my progress, offline copy, back up, restore, delete, reset settings |
 | App | Install, or how to in this browser |
 | Versions, About | As in the family standard |
 
-- [ ] The Look choice ships with phase 3. The rest of the sections come here. A setting appears only when its feature works.
-- [ ] Old choices carry over: each course reads its old names and keeps them.
-- [ ] Add the Accessibility section to the standard in `look.md`.
+- [x] The Look choice ships with phase 3. The rest of the sections come here. A setting appears only when its feature works.
+- [x] Old choices carry over: each course reads its old names and keeps them.
+- [x] Add the Accessibility section to the standard in `look.md`.
 
 **Done when:** one test script runs through Settings in all three, and no page flashes the wrong look or theme.
 
