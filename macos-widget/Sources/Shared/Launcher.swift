@@ -105,7 +105,7 @@ struct LauncherBoard: View {
 extension LauncherBoard.Layout {
     static let medium = Self(
         padding: 8, gap: 6, radius: 14, inset: 5, icon: 29, name: 8, header: 8,
-        rows: [[(.apps, 5), (.tools, 3)], [(.learn, 4), (.websites, 2), (.hub, 2)]])
+        rows: [[(.apps, 5), (.tools, 3)], [(.learn, 3), (.websites, 3), (.hub, 2)]])
     static let large = Self(
         padding: 11, gap: 8, radius: 16, inset: 8, icon: 44, name: 10.5, header: 10,
         rows: [[(.apps, 5)], [(.learn, 3), (.websites, 2)], [(.tools, 3), (.hub, 2)]])
@@ -164,6 +164,8 @@ private struct AppTile: View {
                     .modifier(Tone(.primary))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
+                    // The same height for names that shrink, so icons in a row stay level.
+                    .frame(height: size * 1.25)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
