@@ -73,6 +73,7 @@ For a better deck, end the lesson in `content/NN-*.md` with one block:
 - When the block has none, a first slide with the lesson’s name and a last slide are added. The last one takes the lesson’s last `!!!`, or its lead when it has none.
 - A module deck begins each lesson with a chapter slide, in place of that first slide.
 - To record: `/<lesson>/?present=module&slide=12&clean=1` opens slide 12 of the module without any buttons. `present=lesson` is one lesson.
+- **Hide Promptuary branding** in the dialog is remembered (`plain` in the settings for slides). It takes the logo and the name off every slide, and out of the PowerPoint file, its name and the link on its first slide. The name of the course stays. Links inside a lesson stay too.
 
 ## Files that belong to a lesson
 
