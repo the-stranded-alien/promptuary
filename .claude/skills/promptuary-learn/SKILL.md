@@ -30,6 +30,8 @@ Do this for all three. A copy inside a course (`site/kit`, `web/static/kit`, `to
 | A correction readers should see | `corrections` in the course's `config.js` | |
 | Help | `TOPICS` in `learn-kit/page/find.js` for all, `help` in `config.js` for one course | |
 | The page around a lesson | `learn-kit/tools/page.template.html` | any `index.html` |
+| The slides of a lesson | the `@slides` block at its end, in `content/NN-*.md` | `site/slides/` |
+| A file to download with a lesson | `site/files/`, linked as `[Name](files/name.xlsx)` | |
 | Icons | `learn-kit/tools/build-icons.mjs`, then `npm run assets` | `icons.js` |
 
 ## Add a lesson
@@ -39,6 +41,16 @@ Do this for all three. A copy inside a course (`site/kit`, `web/static/kit`, `to
 3. Put it in a path if it belongs in one. The build stops when a path has it before something it needs.
 4. Add a pair to `links.json` if another course has a lesson on a related subject.
 5. Update the number of lessons on the hub (`website/index.html` and the course's page there) and in `PLAN.md`.
+
+## Slides
+
+Every lesson can be presented and downloaded as slides. Without a `@slides` block the deck is made from the lesson in the browser, so **a lesson needs no slides to have some**. Write a block when the lesson will be recorded. The format and all rules are in `learn-kit/README.md`, two examples are at the end of `agent-safety` and `human-in-the-loop` in `ai/content/19-agents.md`.
+
+- One idea for each slide. The slide has the few words people remember, the notes have what is said.
+- At most 5 points of 14 words, 6 rows, one drawing or chart. The build stops at more. Shorten the text; never make the font smaller.
+- Prefer a drawing of the lesson to a list, and one demo to three slides about it.
+- Notes are public. No names, no plans, no “cut this later”.
+- After a change to `kit.css`, drawings or charts, run the group `use`: it measures every slide of the course.
 
 ## Add a feature to all three
 
