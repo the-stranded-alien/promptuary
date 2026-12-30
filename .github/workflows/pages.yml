@@ -28,6 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # Browsers keep a file for ten minutes: a new address keeps a new page from being drawn with old styles
+      - name: Give styles and scripts a new address
+        run: |
+          find website -name '*.html' -exec sed -i -E "s#((styles|scripts)/[a-z]+\.(css|js))\"#\1?v=${GITHUB_SHA::8}\"#g" {} +
+          grep -q "styles/site.css?v=${GITHUB_SHA::8}\"" website/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: website

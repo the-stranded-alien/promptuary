@@ -12,7 +12,7 @@ Times are Asia/Kolkata. They are Claude cloud scheduled tasks, on Claude's serve
 | Blog | 07:00 daily | writes and publishes one or two technical posts | `blogs/.claude/skills/promptuary-blog-post/SKILL.md` |
 | Research | 09:30 on Monday, Wednesday, Friday | looks for new papers, explains one only if it is good enough | `research/.claude/skills/promptuary-research-paper/SKILL.md` |
 | Top Shelf | 08:00 daily, and 10:00 if that was missed | collects stories, ranks the topics, refreshes GitHub projects, commits `data/`, deploys | `top-shelf/CLAUDE.md` and its `deploy.yml` |
-| Top Shelf, curator | 09:30 daily | takes out what is useless or misplaced, finds what the script missed, writes "What matters now" and "Worth your time" | `top-shelf/.claude/skills/curate-shelf/SKILL.md` |
+| Top Shelf, curator | 09:30 daily | takes out what is useless or misplaced, finds what the script missed, looks for new topics on every run, keeps the skills and tools, writes "What matters now" and "Worth your time" | `top-shelf/.claude/skills/curate-shelf/SKILL.md` |
 | every other app | never | content doesn't age, so nothing publishes by itself | |
 
 The user manages them at [Newsletter task](https://claude.ai/code/routines/trig_01CvQu7qCq6dnmVBM8JxFRqs), [Blog task](https://claude.ai/code/routines/trig_01JwXPQidwWHGGuxHqXHS4da) , [Research task](https://claude.ai/code/routines/trig_01KXjMkq8gUVDyDLSfKtS9zJ) and [Top Shelf task](https://claude.ai/code/routines/trig_01QDeSJZ2CZTxPHAjcb5W1Vs). Don't create, change, pause or run a scheduled task unless the user asks.

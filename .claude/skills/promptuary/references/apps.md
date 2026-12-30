@@ -42,7 +42,7 @@ Done in every app on 2026-12-23: the tab says the app's name, each has its own l
 | Dev | 2 (0.1) | full | yes | yes | yes, settings | all |
 | Blog | 2 (2.2.0) | full | yes | yes | yes | all |
 | Research | 2 (0.1.0) | full | yes | yes | yes | all |
-| Top Shelf | 2 (0.4.0) | full | yes | yes | yes | all |
+| Top Shelf | 2 (0.5.0) | full | yes | yes | yes | all |
 | Notes | 2 (0.3.0) | full | yes | yes | yes | all |
 | Tasks | 2 (0.3.0) | full | yes | yes | yes | all |
 
@@ -71,7 +71,7 @@ Grew from the Blog's shell, with one look (squared paper) and System, Light, Dar
 2. Pages from the start are `depth: brief`, written from the main parts of each paper. New ones are `deep`, and the checks refuse anything else.
 3. Later: rewrite the most important brief pages in depth, series of papers on one subject.
 
-### Top Shelf (amber, content): 0.4, at level 2
+### Top Shelf (amber, content): 0.5, at level 2
 Grew from Research's shell. The shelf of books at the top is its look. Its ranking is a script with no AI in it (`scripts/core.mjs`).
 1. GitHub Actions commits `data/` every morning. Pull before working and again before pushing.
 2. A topic's address can never change. A Claude task curates every day at 09:30 by `curate-shelf`, and publishes only through `npm run curate:publish`: the model for a scheduled task that a script keeps within its limits.
