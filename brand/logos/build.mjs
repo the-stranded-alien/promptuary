@@ -38,6 +38,8 @@ export const APPS = {
   blog:       { facet: 'amber',   name: 'Blog',       ink: '<path fill="G" stroke="none" d="M496 436C462 402 408 390 352 396a10 10 0 0 0-10 10V612a10 10 0 0 0 10 10C408 618 462 628 496 660ZM528 436C562 402 616 390 672 396a10 10 0 0 1 10 10V612a10 10 0 0 1-10 10C616 618 562 628 528 660Z"/>' },
   // A flask: two walls, a level line and one bubble
   research:   { facet: 'amber',   name: 'Research',   ink: '<path fill="G" stroke="none" d="M448 350a20 20 0 0 1 20-20h88a20 20 0 0 1 0 40h-6v94l106 172a32 32 0 0 1-27 48H395a32 32 0 0 1-27-48l106-172v-94h-6a20 20 0 0 1-20-20Z"/>', cut: '<path d="M428 572H596" stroke-width="30"/>' },
+  // Three books on a board, the last one leaning
+  'top-shelf': { facet: 'amber', name: 'Top Shelf',  ink: '<g fill="G" stroke="none"><rect x="376" y="356" width="70" height="248" rx="12"/><rect x="460" y="404" width="62" height="200" rx="12"/><rect x="552" y="392" width="62" height="214" rx="12" transform="rotate(-14 583 606)"/><rect x="346" y="622" width="332" height="44" rx="14"/></g>' },
   // The Learn section: each course in it is amber
   'ai-frameworks': { facet: 'amber', name: 'AI Frameworks', ink: '<g fill="G" stroke="none"><path d="M512 336a22 22 0 0 1 10 2L676 415a14 14 0 0 1 0 25L522 517a22 22 0 0 1-20 0L348 440a14 14 0 0 1 0-25L502 338a22 22 0 0 1 10-2Z"/></g><path d="M364 514 512 588 660 514M364 602 512 676 660 602" stroke-width="42"/>' },
   // Planned: the two courses

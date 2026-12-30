@@ -75,6 +75,9 @@ function audit([key, app]) {
   const native = code.filter(([, t]) => /(?:window\.|[^.\w])(?:alert|confirm)\(\s*["'`]/.test(t))
   add('Look', 'no browser dialogs', !native.length, native.map(([f]) => f).slice(0, 2).join(', '))
 
+  const own = code.filter(([, t]) => /<select\b|\btype=\{?["'](?:date|time|month|week|datetime-local|color)["']/.test(t))
+  add('Look', 'own dropdowns and date pickers', !own.length, `${own.length} files: ${own.map(([f]) => f).slice(0, 2).join(', ')}`)
+
   // ---- Shell
   const settings = code.filter(([f]) => /settings|sections|storage(panel|section)|kit\/shell/i.test(f)).map(([, t]) => t).join('\n')
   const sections = ['Appearance', 'Storage', 'Versions', 'About'].filter((s) => !new RegExp(`(label|title)[:=]\\s*["']${s}["']|\\["[a-z]+", "${s}"`).test(settings))

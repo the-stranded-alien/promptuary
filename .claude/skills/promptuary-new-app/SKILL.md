@@ -38,6 +38,7 @@ npm i -D tailwindcss @tailwindcss/vite vitest jsdom @testing-library/react @test
    - `brand/tokens/motion.js` → `src/lib/motion.ts` (add types)
    - `brand/tokens/echarts-theme.js` → `src/lib/` (if charts are used)
    - `brand/templates/icons.jsx` → `src/icons.tsx`
+   - `brand/templates/pickers/` → `src/components/` (dropdown and date picker; its CSS goes into the main CSS)
    - `brand/templates/components.json` → `./components.json`
    - the app's logo: add it to `brand/logos/build.mjs`, run that with `--png`, and copy the files as the `promptuary` skill says (`references/look.md`)
 2. In the main CSS: the import order from the `promptuary-ui` skill, plus the fonts import.

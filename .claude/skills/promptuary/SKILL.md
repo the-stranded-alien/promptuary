@@ -36,7 +36,7 @@ Every app has a `kind` in `brand/tokens/tokens.json`: **tool** (Markdown, Draw, 
 - [ ] The 760px Settings dialog with a side list, including Appearance, Storage, Versions and About
 - [ ] Light, Dark and System, plus High contrast as a separate switch
 - [ ] Current brand tokens, the app's facet, IconPark icons through the wrapper, self-hosted fonts
-- [ ] No browser `alert`, `confirm` or `prompt`; no `title=` tooltips
+- [ ] No browser `alert`, `confirm` or `prompt`; no browser dropdowns or date pickers; no `title=` tooltips
 - [ ] No accessibility violations, and no sideways scrolling at 320px and up
 - [ ] "Runs on your device. Nothing is uploaded." (where true) and a link to the other apps
 - [ ] CI that lints, type-checks, tests, builds and checks in Chrome before it deploys

@@ -23,6 +23,7 @@ Promptuary/
 │   ├── share/              ← the picture shown when a link is shared, built by share/build.mjs (--copy sends it to the hub and apps)
 │   └── templates/
 │       ├── icons.jsx           ← IconPark wrapper (the only way to use icons)
+│       ├── pickers/            ← our dropdown and date picker (never the browser's own)
 │       └── components.json     ← shadcn config with @react-bits and @kokonutui registries
 ├── PLAN.md                 ← where every project stands, open decisions, the order of work, new ideas
 ├── docs/
@@ -42,6 +43,7 @@ Promptuary/
 ├── ai_vault/               ← Promptuary AI Vault (prompts, skills, commands), own repo
 ├── facet/                  ← Promptuary Newsletter (editions, reading list, composer), own repo
 ├── research/               ← Promptuary Research (papers explained in plain words), own repo
+├── top-shelf/              ← Promptuary Top Shelf (AI topics ranked by buzz every day), own repo
 ├── ai/                     ← AI course (AI and data science), own repo
 ├── learn/                  ← Learn course (software engineering), own repo
 ├── ai-frame/               ← AI Frameworks course (part of Learn), own repo

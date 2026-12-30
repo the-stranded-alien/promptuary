@@ -27,7 +27,7 @@ The logo is an isometric cube folded around a **P**. Five coloured facets meet a
 | Facet | Logo hex | Pillar | Used by |
 |---|---|---|---|
 | **Violet** | `#581CF9` | **AI skills**. Also the primary brand colour | Hub website, Markdown, AI Vault, AI features in every app |
-| **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter, Blog, Research |
+| **Amber** | `#FEAA02` | **Knowledge**: notes, docs, reading, newsletter | Notes, Newsletter, Blog, Research, Top Shelf |
 | **Teal** | `#21A98D` | **Dev tools**: utilities, data, builders | Todos, PDF, Dev |
 | **Coral** | `#F75153` | **Focus**: time, tasks, attention | Tasks (Pomodoro) |
 | **Magenta** | `#EB2C87` | **Create**: drawing, design, media | Draw |
@@ -116,6 +116,7 @@ Scale: 11 · 12 · 13 · 14 · 16 · 20 · 24 · 32 · 44 · 60 · 76.
 - **4px grid.** Spacing tokens `--space-1` to `--space-24`.
 - **Radius:** 6 (chips, kbd), 8 (inputs, small buttons), 12 (cards, menus, toasts), 18 (panels, dialogs), 28 (hero cards, bento tiles, slides), 999 (pills, icon-button hovers).
 - **Elevation:** `--shadow-sm` for resting cards, `--shadow-md` for hover and popovers, `--shadow-lg` for dialogs, `--shadow-xl` for hero mockups. Shadows are tinted violet, never black, in light mode.
+- **Controls:** dropdowns, date pickers, checkboxes and sliders are ours, never the browser's default look (`brand/templates/pickers/`).
 - **Density:** app UIs support `data-density="comfortable|compact"`.
 
 ---
@@ -189,6 +190,7 @@ We picked styles from <https://uistyleguide.com> by product type. Its guidance a
 | `facet/` | Newsletter (editions, reading list, composer) | amber | news.promptuary.in | Next.js 16 static export |
 | `blogs/` | Blog (technical posts) | amber | blogs.promptuary.in | React 19 + Vite, prerendered |
 | `research/` | Research (papers explained in plain words) | amber | research.promptuary.in | React 19 + Vite, prerendered |
+| `top-shelf/` | Top Shelf (AI topics ranked by buzz, every day) | amber | top.promptuary.in | React 19 + Vite, prerendered |
 | `ai-frame/` | AI Frameworks (part of Learn: Pydantic AI, LangChain, LangGraph, Temporal) | amber | ai-frameworks.promptuary.in | Static HTML + JS modules, no build; optional local FastAPI backend |
 | `ai/` | AI (a course on AI and data science) | amber | ai.promptuary.in | Static HTML + JS modules, built from Markdown by a small script |
 | `learn/` | Learn (a course on software engineering, from programming to system design) | amber | learn.promptuary.in | Static HTML + JS modules, the same engine as AI |

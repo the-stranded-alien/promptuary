@@ -30,6 +30,7 @@ Serve the build (`npm run preview`, or a static server on `out/`), then drive **
 - [ ] axe: zero violations in each theme (wait about 400ms for entrance animations; exclude `:disabled` from contrast).
 - [ ] No element has a computed colour of `rgb(10, 11, 1–4)` (unmapped IconPark slots).
 - [ ] 1280, 1100, 900px: header items don't overlap. 390px: no horizontal scroll.
+- [ ] No control has the browser's own look: dropdowns, date pickers, checkboxes, sliders. Each one was seen **open** in a screenshot.
 - [ ] Every new menu, dialog and tooltip opens near both viewport edges, stays on screen, and closes with Escape. Focus returns.
 - [ ] Icon buttons keep a round hover. Each has an aria-label and a tooltip with the same words.
 - [ ] The tab shows only the app's name, with the app's own icon. `node ../.claude/skills/promptuary/scripts/family-check.mjs <app>=<local address>` reports nothing new.

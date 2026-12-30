@@ -1,0 +1,19 @@
+/* ---------- Dropdowns and date pickers (brand/templates/pickers) ---------- */
+.picker { display: inline-flex; align-items: center; gap: 8px; min-width: 0; } .picker-label { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.picker-anchor { position: relative; min-width: 0; flex: 1; }
+.picker-button { display: flex; align-items: center; gap: 8px; width: 100%; height: 40px; padding: 0 12px; font: 600 14px/1 var(--font-sans); color: var(--text-1); white-space: nowrap; text-align: left; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 12px; cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+.picker-button:hover { background: var(--surface-3); }
+.picker-button > span:not(.i-icon) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+.picker-arrow { flex: none; display: inline-flex; transition: transform var(--dur-fast) var(--ease-out); } [aria-expanded="true"] > .picker-arrow { transform: rotate(180deg); }
+.picker-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; padding: 6px; color: var(--text-1); background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-lg); animation: picker-in var(--dur-fast) var(--ease-out); }
+@keyframes picker-in { from { opacity: 0; } }
+.picker-list { min-width: 100%; width: max-content; max-width: calc(100vw - 20px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.picker-group { position: sticky; top: -6px; z-index: 1; padding: 8px 10px 5px; font-size: 12px; font-weight: 700; color: var(--text-3); background: var(--surface); }
+.picker-option { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 36px; padding: 6px 10px; font-size: 14px; font-weight: 500; line-height: 1.35; border-radius: 8px; cursor: pointer; }
+.picker-option.is-active { background: var(--surface-3); } .picker-option[aria-selected="true"] { font-weight: 700; }
+.high-contrast .picker-option.is-active { outline: 2px solid var(--text-1); outline-offset: -2px; }
+.picker-head { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; } .picker-head .picker { flex: 1; } .picker-head .picker-button { height: 36px; background: none; border-color: transparent; } .picker-head .picker-button:hover { background: var(--surface-3); }
+.picker-days table { border-collapse: collapse; } .picker-days th { width: 40px; height: 28px; font-size: 12px; font-weight: 600; color: var(--text-3); } .picker-days td { padding: 1px; }
+.picker-days td button { width: 38px; height: 38px; font: 500 14px/1 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-1); background: none; border: 0; border-radius: 10px; cursor: pointer; }
+.picker-days td button:hover:not(:disabled) { background: var(--surface-3); } .picker-days td button[aria-current] { font-weight: 750; color: var(--bg-app); background: var(--text-1); } .picker-days td button:disabled { color: var(--text-4); opacity: .55; cursor: default; }
+@media (pointer: coarse) { .picker-option { min-height: 44px; font-size: 16px; } }

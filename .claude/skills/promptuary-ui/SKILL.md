@@ -35,6 +35,13 @@ Read the Promptuary root files first (from an app folder, the root is `../`):
 - **Cards:** `bg-surface border border-line rounded-card shadow-sm`, hover `shadow-md`. Hero and bento tiles: radius 28.
 - **Focus:** `:focus-visible` is a 2px accent outline, offset 2px. Never remove it.
 - **No `alert`/`confirm`/`prompt`.** Use a toast with Undo, `askConfirm()` or `askText()`.
+- **Dropdowns, date pickers and every other control are ours, never the browser's.** No `<select>`, `<datalist>` or `<input type="date | time | month | week | datetime-local | color">`: their arrow, list and calendar can't follow our themes. Copy `brand/templates/pickers/` (`Select.tsx`, `DayPicker.tsx`, `usePanel.ts`, and `pickers.css` into the app's CSS). Rules for any control that opens something:
+  - The arrow is `ChevronDown` from the icons wrapper, inside the button, with the same 12px to the edge as the text on the other side. It turns when open.
+  - The list has our surface, border, radius 12 and shadow, a highlight on the row you are on, and a check on the chosen one. Long lists get group headings.
+  - It opens where there is room, stays on screen at 320px, and closes on Escape, on a choice and on a click elsewhere. Focus returns to the button.
+  - Arrows, Home, End, Enter and typing the first letters work. A visible label, or `hideLabel` when the place makes it clear.
+  - Checkboxes, radios, sliders and file buttons may be native underneath, but are styled: never the browser's default look.
+  - **Look at a screenshot of it open**, in light, dark and high contrast, at 1280 and 390. A closed control that looks right says nothing about the open one.
 - **Menus, dialogs, palette, tooltips:** follow `docs/ENGINEERING.md` §3 (ARIA roles, Escape, viewport clamping).
 - **Glass** (`.pr-glass`) only on floating chrome over colourful backgrounds. It has a built-in `prefers-reduced-transparency` fallback.
 
@@ -65,7 +72,7 @@ Placement: React Bits effects go on marketing pages, empty states and onboarding
 ## Checks
 
 - **Contrast:** `node <root>/.claude/skills/promptuary-ui/scripts/contrast.mjs '#57537A' '#EFEDF8'` prints the ratio. It must be ≥ 4.5 for text and ≥ 3 for UI boundaries and large text.
-- **Brand audit:** `node <root>/.claude/skills/promptuary-ui/scripts/brand-audit.mjs <app>/src` lists hard-coded colours, direct icon-library imports, native dialogs and `title=` tooltips. Fix them or report them.
+- **Brand audit:** `node <root>/.claude/skills/promptuary-ui/scripts/brand-audit.mjs <app>/src` lists hard-coded colours, direct icon-library imports, native dialogs, browser dropdowns and date pickers, and `title=` tooltips. Fix them or report them.
 - In the browser: scan for unmapped IconPark slot colours (`rgb(10, 11, 1–4)`), run axe in each theme, and check 390px for horizontal scroll.
 
 ## Pair with

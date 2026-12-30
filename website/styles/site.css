@@ -1292,6 +1292,17 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
 .headlines .gist { display: block; margin-top: 6px; font-size: 16px; color: var(--text-2); }
 .more { margin-top: 28px; }
 
+/* Top Shelf mock: books on a shelf, taller is higher up */
+.ts-band { padding: 18px 20px 0; background: #FEAA02; border-bottom: 8px solid #13111F; }
+.ts-band strong { color: #13111F; }
+.ts-books { display: flex; align-items: flex-end; gap: 6px; height: 168px; margin-top: 14px; }
+.ts-books span { flex: 1; min-width: 0; height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 0 7px; background: var(--c); border: 2px solid #13111F; border-bottom: 0; border-radius: 6px 6px 0 0; color: #13111F; overflow: hidden; }
+.ts-books span[style*="violet"] { color: #fff; }
+.ts-books b { writing-mode: vertical-rl; rotate: 180deg; font: 750 14px/1.1 var(--font-display); white-space: nowrap; }
+.ts-books i { font: 600 12px/1 var(--font-mono); font-style: normal; }
+.ts-now > b { display: block; margin-top: 12px; font: 750 14px/1.2 var(--font-display); color: var(--text-1); }
+.ts-now b + p { margin-top: 4px; }
+
 /* Pictures on the Newsletter page */
 .nw-saved { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
 [data-style="brutal"] .nw-saved { border: 2px solid var(--ink-line); }
@@ -1458,7 +1469,7 @@ h1 .hl { animation: land 560ms var(--ease-spring) 380ms both; }
 [data-style="brutal"] .apps-panel { border: 3px solid var(--ink-line); border-radius: 16px; box-shadow: 6px 6px 0 var(--hard); }
 [data-style="retro"] .apps-panel { border-radius: 8px; box-shadow: 0 0 0 1px var(--accent-border), 0 18px 50px -12px var(--accent); }
 .am-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.am-wide { grid-column: auto / -1; }
+.am-wide { grid-column: 1; }
 .am-row, .am-all { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 88px; padding: 12px; border-radius: 14px; transition: background-color 160ms var(--ease-out); }
 .am-row:hover, .am-row:focus-within, .am-all:hover { background: var(--accent-soft); }
 [data-style="brutal"] :is(.am-row:hover, .am-row:focus-within, .am-all:hover) { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }

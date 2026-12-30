@@ -2,7 +2,7 @@
 // Read-only brand audit for a Promptuary app source folder.
 // Usage: node brand-audit.mjs <src-dir> [--json]
 // Reports: hard-coded colours in components, Tailwind palette classes,
-// direct icon-library imports, native dialogs, and native title tooltips.
+// direct icon-library imports, native dialogs, browser dropdowns and date pickers, and native title tooltips.
 // Token files (promptuary.css, tailwind-theme.css, *theme*.js, icons.*) are skipped.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, basename } from 'node:path'
@@ -21,6 +21,7 @@ const RULES = [
   { id: 'tw-palette', re: /\b(?:bg|text|border|from|via|to|ring|fill|stroke)-(?:slate|gray|zinc|neutral|stone|red|orange|yellow|lime|green|emerald|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|teal|amber)-\d{2,3}\b/g, why: 'Tailwind palette class; use bg-surface / text-ink-* / bg-accent etc.' },
   { id: 'icon-import', re: /from\s+['"](lucide-react|@icon-park\/react|react-icons[^'"]*|@heroicons[^'"]*)['"]/g, only: /\.(jsx?|tsx?)$/, why: 'Import icons from the app icons wrapper (IconPark), not the library' },
   { id: 'native-dialog', re: /\b(?:window\.)?(?:alert|confirm|prompt)\s*\(/g, only: /\.(jsx?|tsx?)$/, why: 'Native dialog; use toast / askConfirm / askText' },
+  { id: 'browser-control', re: /<select\b|<datalist\b|\btype=\{?["'](?:date|time|month|week|datetime-local|color)["']/g, only: /\.(jsx|tsx|html)$/, why: "The browser's own dropdown, date or colour picker; use brand/templates/pickers or a component of ours" },
   { id: 'title-tooltip', re: /<[a-z][\w-]*\b[^>]*\stitle=\{?["'`]/g, only: /\.(jsx|tsx|html)$/, why: 'Native title tooltip; use data-tooltip / data-tip' },
 ]
 

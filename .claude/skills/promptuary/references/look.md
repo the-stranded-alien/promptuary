@@ -20,6 +20,7 @@ Every app has its own mark: the Promptuary cube in shades of the app's colour, w
 | Newsletter | amber | envelope | `brand/logos/newsletter.svg` |
 | Blog | amber | open book | `brand/logos/blog.svg` |
 | Research | amber | flask | `brand/logos/research.svg` |
+| Top Shelf | amber | books on a shelf | `brand/logos/top-shelf.svg` |
 | AI Frameworks (part of Learn) | amber | three layers | `brand/logos/ai-frameworks.svg` |
 | AI | amber | spark | `brand/logos/ai.svg` |
 | Learn | amber | graduation cap | `brand/logos/learn.svg` |
@@ -168,6 +169,7 @@ Build once per app, use everywhere. Markdown's versions are the reference (`mark
 |---|---|
 | Button | 32–36px tall, radius 8. One primary per view: flat `--accent` with `--on-accent`. Danger in `--danger`. Labels are verbs |
 | Menu | `role="menu"`, arrows, Home and End, type to find, Escape returns focus, stays on screen, one open at a time |
+| Dropdown, date picker | `Select` and `DayPicker` from `brand/templates/pickers/`, never `<select>` or a browser date, time or colour field. Reference: Top Shelf. Rules in the `promptuary-ui` skill |
 | Dialog | `role="dialog"`, `aria-modal`, named, focus kept inside and given back, Escape and backdrop close the top one only. Reference: `useDialogKeys.js` |
 | Confirm, ask for text | `askConfirm()`, `askText()`. The dangerous button names the action ("Delete 3 notes") and Cancel has focus |
 | Toast | bottom centre, `role="status"`, one line and at most one action. Undo stays 8 seconds, or until dismissed for anything big |
